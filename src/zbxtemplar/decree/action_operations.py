@@ -172,6 +172,17 @@ class AddHostOperation:
         return cls()
 
 
+class RemoveHostOperation:
+    operationtype = 3
+
+    def to_dict(self) -> dict:
+        return {"operationtype": self.operationtype}
+
+    @classmethod
+    def from_dict(cls, data: dict):
+        return cls()
+
+
 class AddToGroupOperation:
     operationtype = 4
 
@@ -190,6 +201,10 @@ class AddToGroupOperation:
         return cls(group)
 
 
+class RemoveFromGroupOperation(AddToGroupOperation):
+    operationtype = 5
+
+
 class LinkTemplateOperation:
     operationtype = 6
 
@@ -206,6 +221,10 @@ class LinkTemplateOperation:
     def from_dict(cls, data: dict):
         template = data.get("optemplate", [{}])[0].get("templateid")
         return cls(template)
+
+
+class UnlinkTemplateOperation(LinkTemplateOperation):
+    operationtype = 7
 
 
 class EnableHostOperation:
@@ -251,6 +270,29 @@ class SetInventoryModeOperation:
         return cls(mode)
 
 
+class AddHostTagOperation:
+    operationtype = 13
+
+    def __init__(self, tag: str, value: str = ""):
+        self.tag = tag
+        self.value = value
+
+    def to_dict(self) -> dict:
+        return {
+            "operationtype": self.operationtype,
+            "optag": [{"tag": self.tag, "value": self.value}],
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict):
+        entry = data.get("optag", [{}])[0]
+        return cls(entry.get("tag"), entry.get("value", ""))
+
+
+class RemoveHostTagOperation(AddHostTagOperation):
+    operationtype = 14
+
+
 class AutoregistrationOperations:
     """Host provisioning and notification steps for AutoregistrationAction.operations."""
 
@@ -274,14 +316,39 @@ class AutoregistrationOperations:
         self._ops.append(AddHostOperation())
         return self
 
+    def remove_host(self) -> Self:
+        """Remove the host from Zabbix."""
+        self._ops.append(RemoveHostOperation())
+        return self
+
     def add_to_group(self, group: HostGroup | str) -> Self:
         """Add host to a host group. Accepts HostGroup object or name string."""
         self._ops.append(AddToGroupOperation(group))
         return self
 
+    def remove_from_group(self, group: HostGroup | str) -> Self:
+        """Remove host from a host group. Accepts HostGroup object or name string."""
+        self._ops.append(RemoveFromGroupOperation(group))
+        return self
+
     def link_template(self, template: Template | str) -> Self:
         """Link a template to the host. Accepts Template object or name string."""
         self._ops.append(LinkTemplateOperation(template))
+        return self
+
+    def unlink_template(self, template: Template | str) -> Self:
+        """Unlink a template from the host. Accepts Template object or name string."""
+        self._ops.append(UnlinkTemplateOperation(template))
+        return self
+
+    def add_host_tag(self, tag: str, value: str = "") -> Self:
+        """Add a tag to the host."""
+        self._ops.append(AddHostTagOperation(tag, value))
+        return self
+
+    def remove_host_tag(self, tag: str, value: str = "") -> Self:
+        """Remove a tag from the host."""
+        self._ops.append(RemoveHostTagOperation(tag, value))
         return self
 
     def enable_host(self) -> Self:
@@ -308,16 +375,25 @@ class AutoregistrationOperations:
         mapping = {
             0: SendMessageOperation,
             2: AddHostOperation,
+            3: RemoveHostOperation,
             4: AddToGroupOperation,
+            5: RemoveFromGroupOperation,
             6: LinkTemplateOperation,
+            7: UnlinkTemplateOperation,
             8: EnableHostOperation,
             9: DisableHostOperation,
             10: SetInventoryModeOperation,
+            13: AddHostTagOperation,
+            14: RemoveHostTagOperation,
         }
         for d in data:
             op_cls = mapping.get(d.get("operationtype"))
-            if op_cls:
-                obj._ops.append(op_cls.from_dict(d))
+            if not op_cls:
+                continue
+            # Zabbix may group several targets in one op; load one op per target.
+            key = next((k for k in ("opgroup", "optemplate", "optag") if k in d), None)
+            for entry in (d[key] if key else [None]):
+                obj._ops.append(op_cls.from_dict({**d, key: [entry]} if key else d))
         return obj
 
 

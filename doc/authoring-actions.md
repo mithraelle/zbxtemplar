@@ -205,9 +205,10 @@ action.update_operations.send_message(groups=["Operations"])
 AutoregistrationAction
 └── operations    (AutoregistrationOperations)
     ├── send_message()
-    ├── add_host()
-    ├── add_to_group()
-    ├── link_template()
+    ├── add_host() / remove_host()
+    ├── add_to_group() / remove_from_group()
+    ├── link_template() / unlink_template()
+    ├── add_host_tag() / remove_host_tag()
     ├── enable_host() / disable_host()
     └── set_inventory_mode()
 ```
@@ -273,7 +274,7 @@ For the full picture of the name-based contract across all decree sections, see 
 Implemented today:
 
 - Trigger actions: send-message operations (main, recovery, update)
-- Autoregistration actions: send-message, add-host, add-to-group, link-template, enable/disable-host, set-inventory-mode
+- Autoregistration actions: send-message, add/remove-host, add-to/remove-from-group, link/unlink-template, add/remove-host-tag, enable/disable-host, set-inventory-mode
 
 Not yet implemented as first-class types:
 

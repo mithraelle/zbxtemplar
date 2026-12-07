@@ -132,6 +132,14 @@ actions:
   - operationtype: 10
     opinventory:
       inventory_mode: 1
+  - operationtype: 13
+    optag:
+    - tag: env
+      value: test
+  - operationtype: 13
+    optag:
+    - tag: autoregistered
+      value: ''
   - operationtype: 0
     opmessage:
       default_msg: 0

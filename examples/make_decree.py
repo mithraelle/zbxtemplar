@@ -73,6 +73,7 @@ class SampleDecree(DecreeModule):
         test_registration.operations.add_host().add_to_group(test_host_group)
         test_registration.operations.link_template(test_template)
         test_registration.operations.set_inventory_mode(SetInventoryModeOperation.AUTOMATIC)
+        test_registration.operations.add_host_tag("env", "test").add_host_tag("autoregistered")
         test_registration.operations.send_message(groups=[ops_group], message="Registered")
         test_registration.set_conditions(HostMetadataCondition("test", HostMetadataCondition.Op.CONTAINS))
         test_registration.set_state(enabled=False)
