@@ -300,6 +300,8 @@ zabbix_export:
               host: Super Template
               name: Umbrella Graph
   host_groups:
+  - name: Empty Host Group
+    uuid: 34ab245eeb9f4a09b5befbf437301428
   - name: Templar Hosts
     uuid: 06fa0ec20ab54eb4843996f8589df4ea
   hosts:

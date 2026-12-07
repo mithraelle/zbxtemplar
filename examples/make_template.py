@@ -18,6 +18,8 @@ class SampleTemplate(TemplarModule):
     def compose(self):
         self.add_macro("TEMPLAR_GLOBAL_MACRO", 1, "Global macro")
 
+        self.add_host_group("Empty Host Group")
+
         template_group = TemplateGroup("Templar Templates")
         host_group = HostGroup("Templar Hosts")
 

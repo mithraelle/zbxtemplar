@@ -15,6 +15,7 @@ class TemplarModule(BaseModule):
     def __init__(self, **kwargs):
         self.templates: list[Template] = []
         self.hosts: list[Host] = []
+        self.host_groups: list[HostGroup] = []
         super().__init__(**kwargs)
 
     def add_template(self, name: str, groups: list[TemplateGroup]) -> Template:
@@ -47,6 +48,22 @@ class TemplarModule(BaseModule):
         self.hosts.append(host)
         return host
 
+    def add_host_group(self, group: HostGroup | str) -> HostGroup:
+        """Register a host group, exported even if no host belongs to it.
+        Raises ValueError on duplicate name.
+
+        Args:
+            group: HostGroup object or host group name.
+        """
+        if isinstance(group, str):
+            group = HostGroup(group)
+        if any(g.name == group.name for g in self.host_groups):
+            raise ValueError(
+                f"{type(self).__name__}: duplicate host group '{group.name}'"
+            )
+        self.host_groups.append(group)
+        return group
+
     def _export_templates(self, zx: dict):
         if not self.templates:
             return
@@ -60,16 +77,16 @@ class TemplarModule(BaseModule):
         zx["templates"] = [t.to_dict() for t in self.templates]
 
     def _export_hosts(self, zx: dict):
-        if not self.hosts:
-            return
-        groups = {}
+        groups = {g.name: g for g in self.host_groups}
         for h in self.hosts:
             if not h.groups:
                 raise ValueError(f"Host '{h.name}' has no groups. Add at least one HostGroup.")
             for g in h.groups:
                 groups[g.name] = g
-        zx["host_groups"] = [g.to_dict() for g in sorted(groups.values(), key=lambda g: g.name)]
-        zx["hosts"] = [h.to_dict() for h in self.hosts]
+        if groups:
+            zx["host_groups"] = [g.to_dict() for g in sorted(groups.values(), key=lambda g: g.name)]
+        if self.hosts:
+            zx["hosts"] = [h.to_dict() for h in self.hosts]
 
     def _export_extras(self, zx: dict, entities: list):
         triggers = [tr for entity in entities for tr in entity.triggers]

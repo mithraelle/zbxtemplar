@@ -145,6 +145,50 @@ def test_add_host_rejects_duplicate_name():
         module.add_host("Duplicate Host", groups=[HostGroup("Other Hosts")])
 
 
+def test_add_host_group_rejects_duplicate_name():
+    module = EmptyTemplar()
+    module.add_host_group("Autoregistered")
+
+    with pytest.raises(ValueError, match="duplicate host group 'Autoregistered'"):
+        module.add_host_group("Autoregistered")
+
+
+def test_add_host_group_accepts_object():
+    module = EmptyTemplar()
+    group = HostGroup("Autoregistered")
+
+    assert module.add_host_group(group) is group
+    assert module.host_groups == [group]
+
+
+def test_empty_host_group_exported_without_hosts():
+    module = EmptyTemplar()
+    module.add_host_group("Autoregistered")
+
+    zx = module.export_hosts()["zabbix_export"]
+
+    assert [g["name"] for g in zx["host_groups"]] == ["Autoregistered"]
+    assert "hosts" not in zx
+
+
+def test_registered_host_group_shared_with_host_exported_once():
+    module = EmptyTemplar()
+    group = module.add_host_group("Templar Hosts")
+    module.add_host("Standalone Host", groups=[group])
+    module.add_host("Other Host", groups=[HostGroup("Templar Hosts")])
+
+    zx = module.export_hosts()["zabbix_export"]
+
+    assert [g["name"] for g in zx["host_groups"]] == ["Templar Hosts"]
+
+
+def test_no_hosts_no_groups_exports_nothing():
+    zx = EmptyTemplar().export_hosts()["zabbix_export"]
+
+    assert "host_groups" not in zx
+    assert "hosts" not in zx
+
+
 def test_item_pattern_set_color_form():
     ds = dashGraph.ItemPatternSet(label="Colored", color="1A7C11")
     ds.add_pattern(ItemPattern("item"))

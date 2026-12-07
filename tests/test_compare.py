@@ -4,7 +4,7 @@ import pytest
 
 from zbxtemplar.decree.UserGroup import GuiAccess, Permission, PermissionGroup, UsersStatus
 from zbxtemplar.inquest import Diff, RawDiff, SchemaDiff, render
-from zbxtemplar.zabbix import TriggerPriority
+from zbxtemplar.zabbix import HostGroup, TriggerPriority
 from zbxtemplar.modules import APIContext, Context
 
 from tests.paths import FIXTURES_DIR
@@ -34,6 +34,7 @@ def _mirror(ctx):
     r._users = deepcopy(ctx._users)
     r._saml = deepcopy(ctx._saml)
     r._host_encryptions = deepcopy(ctx._host_encryptions)
+    r._host_groups = deepcopy(ctx._host_groups)
     return r
 
 
@@ -67,15 +68,19 @@ def test_local_full_remote_empty(show):
         Diff("user_group", ["Templar Disabled", "Templar Users"], None),
         Diff("user", ["zbx-admin", "zbx-service"], None),
         Diff("encryption", ["Templar Host"], None),
+        Diff("host_group", ["Linux servers", "Templar Hosts", "Virtual machines"], None),
         Diff("saml", local._saml, None),
     ]
     assert text == "\n".join([
-        "", HEADER, "  4 diffs across 4 entities", "",
+        "", HEADER, "  5 diffs across 5 entities", "",
         "  MISS   user_group        Templar Disabled",
         "  MISS   user_group        Templar Users",
         "  MISS   user              zbx-admin",
         "  MISS   user              zbx-service",
         "  MISS   encryption        Templar Host",
+        "  MISS   host_group        Linux servers",
+        "  MISS   host_group        Templar Hosts",
+        "  MISS   host_group        Virtual machines",
         "  MISS   saml            ",
         "",
         LEGEND, "",
@@ -269,6 +274,32 @@ def test_pull_actions_names_trigger_condition_by_host_and_name():
     api_ctx = APIContext(api).pull_actions(["Notify"])
 
     assert api_ctx.get_action("Notify").to_dict()["filter"]["conditions"][0]["value"] == "web02/CPU high"
+
+
+def test_pull_host_groups_registers_found_names():
+    from unittest.mock import MagicMock
+
+    api = MagicMock()
+    api.hostgroup.get.return_value = [{"groupid": "7", "name": "Empty Host Group"}]
+
+    api_ctx = APIContext(api).pull_host_groups(["Empty Host Group", "Absent"])
+
+    api.hostgroup.get.assert_called_once_with(output=["name"], filter={"name": ["Empty Host Group", "Absent"]})
+    assert list(api_ctx._host_groups) == ["Empty Host Group"]
+
+
+def test_host_group_missing_on_remote(show):
+    local = Context()
+    local._host_groups = {"Empty Host Group": HostGroup("Empty Host Group")}
+    diffs = RawDiff().compare(local, APIContext(api=None))
+    show(_render(diffs))
+    assert diffs == [Diff("host_group", ["Empty Host Group"], None)]
+
+
+def test_host_group_present_on_remote():
+    local = Context()
+    local._host_groups = {"Empty Host Group": HostGroup("Empty Host Group")}
+    assert RawDiff().compare(local, _mirror(local)) == []
 
 
 def test_render_shows_entity_content():

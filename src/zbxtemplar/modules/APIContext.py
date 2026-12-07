@@ -10,6 +10,7 @@ from zbxtemplar.decree.User import User
 from zbxtemplar.decree.UserGroup import UserGroup
 from zbxtemplar.dicts.ZabbixExport import ZabbixExport
 from zbxtemplar.modules import Context
+from zbxtemplar.zabbix.Host import HostGroup
 from zbxtemplar.zabbix.Template import Template
 from zbxtemplar.zabbix.ZbxEntity import YesNo
 
@@ -28,6 +29,7 @@ class APIContext:
         self._host_encryptions: dict[str, HostEncryption] = {}
         self._actions: dict[str, Action] = {}
         self._templates: dict[str, Template] = {}
+        self._host_groups: dict[str, HostGroup] = {}
 
         self._api_id_name: dict[tuple, dict[str, str]] = {}
 
@@ -47,6 +49,8 @@ class APIContext:
             api_ctx.pull_actions(list(ctx._actions))
         if ctx._templates:
             api_ctx.pull_templates(list(ctx._templates))
+        if ctx._host_groups:
+            api_ctx.pull_host_groups(list(ctx._host_groups))
         return api_ctx
 
     def _id_name_map(self, api_name: str, id_field: str, name_field: str = "name") -> dict[str, str]:
@@ -326,6 +330,14 @@ class APIContext:
             zx = ZabbixExport.from_data(data)
             for t in zx.templates or []:
                 self._templates[t.name] = t
+        return self
+
+    def pull_host_groups(self, groups: list[str] | None = None):
+        params: dict = {"output": ["name"]}
+        if groups is not None:
+            params["filter"] = {"name": groups}
+        for row in self._api.hostgroup.get(**params):
+            self._host_groups[row["name"]] = HostGroup(row["name"])
         return self
 
     def get_template(self, name: str) -> Template:
