@@ -46,7 +46,7 @@ def _run(args, comparator, comparator_name: str) -> int:
     try:
         api = _make_api(args)
         target = _target_host(args)
-        inquest = Inquest(args.files)
+        inquest = Inquest(args.files, api)
         diffs = inquest.check(comparator, api)
     except Exception as e:
         _emit_error(args, e)

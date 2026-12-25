@@ -4,7 +4,7 @@ from typing import Self
 from zbxtemplar import modules
 from zbxtemplar.decree import saml
 from zbxtemplar.dicts.Decree import Decree as BaseDecree
-from zbxtemplar.dicts.Schema import field
+from zbxtemplar.dicts.Schema import FieldPolicy, field
 from zbxtemplar.dicts.Scroll import Scroll as BaseScroll
 
 
@@ -13,12 +13,15 @@ class SamlProvider(saml.SamlProvider):
 
     idp_certificate: str | None = field(
         description="Identity provider certificate (PEM text).",
+        api_key="idp_certificate_hash", api_default="", policy=FieldPolicy.MD5,
     )
     sp_certificate: str | None = field(
         description="Service provider certificate (PEM text). Zabbix requires it when any signing or encryption flag is on.",
+        api_key="sp_certificate_hash", api_default="", policy=FieldPolicy.MD5,
     )
     sp_private_key: str | None = field(
         description="Service provider private key (PEM text). Zabbix requires it when any signing or encryption flag is on.",
+        api_key="sp_private_key_hash", api_default="", policy=FieldPolicy.MD5,
     )
 
     def set_certificates(

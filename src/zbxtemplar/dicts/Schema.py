@@ -28,6 +28,7 @@ def _strip_none(anno):
 class FieldPolicy(Enum):
     STRICT = "strict"
     IGNORE = "ignore"
+    MD5 = "md5"  # the API returns only an md5 of the value
 
 
 @dataclass(frozen=True)

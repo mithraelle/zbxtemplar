@@ -156,14 +156,17 @@ class SamlProvider(DecreeEntity):
     group_name: str | None = field(
         description="SAML attribute carrying group membership.",
         default=None,
+        api_default="",
     )
     user_username: str | None = field(
         description="SAML attribute to use as the user's first name.",
         default=None,
+        api_default="",
     )
     user_lastname: str | None = field(
         description="SAML attribute to use as the user's last name.",
         default=None,
+        api_default="",
     )
     disabled_user_group: str | None = field(
         str_type="UserGroup",

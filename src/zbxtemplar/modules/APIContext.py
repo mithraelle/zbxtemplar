@@ -42,7 +42,7 @@ class APIContext:
             tokens = {name: u.token.name for name, u in ctx._users.items() if u.token}
             api_ctx.pull_users(list(ctx._users), tokens)
         if ctx._saml is not None:
-            api_ctx.pull_saml()
+            api_ctx.pull_saml(type(ctx._saml))
         if ctx._host_encryptions:
             api_ctx.pull_host_encryption(list(ctx._host_encryptions))
         if ctx._actions:
@@ -146,7 +146,7 @@ class APIContext:
             raise ValueError(f"User '{name}' not found in API context")
         return self._users[name]
 
-    def pull_saml(self):
+    def pull_saml(self, saml_class=SamlProvider):
         raw = self._api.userdirectory.get(
             filter={"idp_type": _SAML_IDP_TYPE},
             output="extend",
@@ -162,7 +162,7 @@ class APIContext:
         mediatype_names = self._id_name_map("mediatype", "mediatypeid")
         ugroup_names = self._id_name_map("usergroup", "usrgrpid")
 
-        for field in SamlProvider._SCHEMA:
+        for field in saml_class._SCHEMA:
             if field.type is YesNo and field.key in raw_saml:
                 raw_saml[field.key] = "YES" if str(raw_saml[field.key]) == "1" else "NO"
 
@@ -185,7 +185,7 @@ class APIContext:
         if cs is not None:
             raw_saml["saml_case_sensitive"] = "YES" if str(cs) == "1" else "NO"
 
-        self._saml = SamlProvider.from_api(raw_saml)
+        self._saml = saml_class.from_api(raw_saml)
         return self
 
     def get_saml(self) -> SamlProvider:

@@ -6,7 +6,7 @@ from zabbix_utils.types import APIVersion
 from zbxtemplar.dicts.Decree import Decree
 from zbxtemplar.dicts.Scroll import Scroll
 from zbxtemplar.executor.DecreeExecutor import DecreeExecutor
-from zbxtemplar.executor_main import _schema_for
+from zbxtemplar.versions import schema_for
 
 
 def _api_with_lookups():
@@ -158,7 +158,7 @@ def _api_of_version(version):
 def test_saml_8_0_sends_certificates():
     api = _api_with_lookups()
     api.userdirectory.get.return_value = []
-    decree = _schema_for(Decree, _api_of_version("8.0.1")).from_dict({"saml": _provider_with_certificate()})
+    decree = schema_for(Decree, _api_of_version("8.0.1")).from_dict({"saml": _provider_with_certificate()})
 
     DecreeExecutor(decree, api).execute(only_action="saml")
 
@@ -168,10 +168,10 @@ def test_saml_8_0_sends_certificates():
 
 
 def test_scroll_8_0_loads_certificates():
-    scroll = _schema_for(Scroll, _api_of_version("8.0.1")).from_data({"decree": {"saml": _provider_with_certificate()}})
+    scroll = schema_for(Scroll, _api_of_version("8.0.1")).from_data({"decree": {"saml": _provider_with_certificate()}})
     assert scroll.decree.saml.idp_certificate == "PEM"
 
 
 def test_certificates_rejected_for_7_4_server():
     with pytest.raises(ValueError, match="unknown key 'idp_certificate'"):
-        _schema_for(Decree, _api_of_version("7.4.17")).from_dict({"saml": _provider_with_certificate()})
+        schema_for(Decree, _api_of_version("7.4.17")).from_dict({"saml": _provider_with_certificate()})

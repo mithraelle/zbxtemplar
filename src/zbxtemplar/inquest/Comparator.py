@@ -1,6 +1,7 @@
+import hashlib
 from enum import Enum
 
-from zbxtemplar.dicts.Schema import FieldPolicy, SchemaField, SubsetBy
+from zbxtemplar.dicts.Schema import FieldPolicy, Schema, SchemaField, SubsetBy
 from zbxtemplar.inquest import Diff
 from zbxtemplar.modules import Context, APIContext
 
@@ -86,6 +87,8 @@ class Comparator:
             lv = local[key] if isinstance(local, dict) else getattr(local, key, None)
             rv = remote[key] if isinstance(remote, dict) else getattr(remote, key, None)
             child = f"{path}.{key}"
+            if field.policy == FieldPolicy.MD5 and lv:
+                lv = self._md5(lv)
             if not self._should_compare(lv, rv, field):
                 continue
             if isinstance(lv, list):
@@ -100,6 +103,15 @@ class Comparator:
                 diffs += self._compare_entity(lv, rv, child)
         return diffs
 
+    @staticmethod
+    def _md5(value: str) -> str:
+        """Hash a value as Zabbix does. A ``${VAR}`` that is not set here is returned as is."""
+        try:
+            value = Schema._resolve_env(value)
+        except ValueError:
+            return value
+        return hashlib.md5(value.encode()).hexdigest()
+
     def _should_compare(self, local, remote, field: SchemaField) -> bool:
         raise NotImplementedError
 
@@ -113,6 +125,8 @@ class SchemaDiff(Comparator):
     def _should_compare(self, local, remote, field: SchemaField) -> bool:
         if field.policy == FieldPolicy.IGNORE:
             return False
+        if field.policy == FieldPolicy.MD5 and "${" in (local or ""):
+            return False  # secret not available here, nothing to compare
         d = field.api_default
         if d is not None and local in (None, "") and (
             set(remote) == set(d) if isinstance(remote, list) else remote == d

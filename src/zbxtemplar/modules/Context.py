@@ -16,6 +16,7 @@ from zbxtemplar.dicts.Schema import Schema
 from zbxtemplar.dicts.ZabbixExport import ZabbixExport
 from zbxtemplar.dicts.Decree import Decree
 from zbxtemplar.dicts.Scroll import Scroll
+from zbxtemplar.versions import schema_for
 
 
 class Context:
@@ -102,14 +103,18 @@ class Context:
         else:
             registry[key] = obj
 
-    def load(self, filename: str):
+    def load(self, filename: str, api=None):
+        """Load a YAML file. With ``api``, use the schema of that server's Zabbix version."""
         path = os.path.abspath(filename)
         prev_base = Schema._base_dir
         Schema._base_dir = os.path.dirname(path)
         try:
             entity_cls = Schema.detect_type(filename)
             data = Schema._load_yaml(path)
-            getattr(self, self._FORMATS[entity_cls])(entity_cls.from_data(data))
+            merge = getattr(self, self._FORMATS[entity_cls])
+            if api is not None:
+                entity_cls = schema_for(entity_cls, api)
+            merge(entity_cls.from_data(data))
             return self
         finally:
             Schema._base_dir = prev_base

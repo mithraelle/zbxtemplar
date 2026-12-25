@@ -18,12 +18,12 @@ class Diff:
 
 
 class Inquest:
-    def __init__(self, files: list[str]):
+    def __init__(self, files: list[str], api=None):
         from zbxtemplar.modules import Context
         self._ctx = Context()
         self._api_ctx = None
         for f in files:
-            self._ctx.load(f)
+            self._ctx.load(f, api)
 
     def check(self, comparator, api) -> list[Diff]:
         from zbxtemplar.modules import APIContext
