@@ -8,6 +8,10 @@ jobs:
   integration-test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        zabbix: ["7.4", "8.0"]
 
     steps:
       - uses: actions/checkout@v4
@@ -29,4 +33,4 @@ jobs:
         run: docker compose version
 
       - name: Run integration checker
-        run: python scripts/integration_test.py
+        run: python scripts/integration_test.py --version ${{ matrix.zabbix }}
