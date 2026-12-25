@@ -2,6 +2,7 @@ from zabbix_utils import APIRequestError
 
 from zbxtemplar.decree import Severity
 from zbxtemplar.decree.saml import SamlProvider
+from zbxtemplar.dicts.Schema import ApiStrEnum
 from zbxtemplar.executor.Executor import Executor
 from zbxtemplar.executor.exceptions import ExecutorApiError
 from zbxtemplar.executor.log import log
@@ -10,15 +11,8 @@ from zbxtemplar.zabbix.ZbxEntity import YesNo
 
 _IDP_TYPE_SAML = 2
 
-_OPTIONAL_STR_FIELDS = (
-    "slo_url", "nameid_format",
-    "group_name", "user_username", "user_lastname",
-)
-_YESNO_FIELDS = (
-    "encrypt_nameid", "encrypt_assertions",
-    "sign_assertions", "sign_authn_requests", "sign_messages",
-    "sign_logout_requests", "sign_logout_responses",
-)
+# Resolved to Zabbix ids below, or applied via authentication.update
+_NOT_COPIED = {"provision_groups", "provision_media", "disabled_user_group", "saml_case_sensitive"}
 
 
 class SamlOperation(Executor):
@@ -74,25 +68,16 @@ class SamlOperation(Executor):
         params = {
             "name": "SAML",
             "idp_type": _IDP_TYPE_SAML,
-            "idp_entityid": provider.idp_entityid,
-            "sp_entityid": provider.sp_entityid,
-            "sso_url": provider.sso_url,
-            "username_attribute": provider.username_attribute,
         }
-        for field in _OPTIONAL_STR_FIELDS:
-            value = getattr(provider, field, None)
-            if value is not None:
-                params[field] = value
-
-        for field in _YESNO_FIELDS:
-            v = self._yesno(getattr(provider, field, None))
-            if v is not None:
-                params[field] = v
-
-        if provider.provision_status is not None:
-            params["provision_status"] = provider.provision_status.api
-        if provider.scim_status is not None:
-            params["scim_status"] = provider.scim_status.api
+        for f in provider._SCHEMA:
+            value = getattr(provider, f.key)
+            if f.key in _NOT_COPIED or value is None:
+                continue
+            if isinstance(value, YesNo):
+                value = self._yesno(value)
+            elif isinstance(value, ApiStrEnum):
+                value = value.api
+            params[f.key] = value
 
         if provider.provision_groups:
             params["provision_groups"] = self._build_provision_groups(provider, roles, ugroups)

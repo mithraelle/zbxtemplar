@@ -1,0 +1,31 @@
+user_group:
+- name: Templar Users
+  gui_access: INTERNAL
+- name: Templar Disabled
+  gui_access: DISABLED
+  users_status: DISABLED
+saml:
+  idp_entityid: http://www.okta.com/example
+  sp_entityid: zabbix
+  sso_url: https://example.okta.com/sso/saml
+  username_attribute: usrEmail
+  encrypt_nameid: 'NO'
+  encrypt_assertions: 'YES'
+  sign_messages: 'NO'
+  sign_assertions: 'YES'
+  sign_authn_requests: 'NO'
+  sign_logout_requests: 'NO'
+  sign_logout_responses: 'NO'
+  provision_status: ENABLED
+  group_name: groups
+  disabled_user_group: Templar Disabled
+  provision_groups:
+  - name: zabbix-admins
+    role: Super admin role
+    user_groups:
+    - Templar Users
+  scim_status: DISABLED
+  saml_case_sensitive: 'YES'
+  idp_certificate: ${SAML_IDP_CERT}
+  sp_certificate: ${SAML_SP_CERT}
+  sp_private_key: ${SAML_SP_KEY}

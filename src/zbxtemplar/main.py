@@ -54,6 +54,8 @@ def load_module(filename: str, params: dict = None, context: Context = None) -> 
     params = params or {}
     result = {}
     for name, obj in inspect.getmembers(mod, inspect.isclass):
+        if obj.__module__.startswith("zbxtemplar."):
+            continue  # an imported base class, not a user module
         for base in _BASE_CLASSES:
             if issubclass(obj, base) and obj is not base:
                 sig = inspect.signature(obj.compose)

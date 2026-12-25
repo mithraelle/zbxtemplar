@@ -21,7 +21,7 @@ classifiers = [
 ]
 dependencies = [
     "pyyaml>=6.0",
-    "zabbix_utils>=2.0",
+    "zabbix_utils>=2.0.5",
 ]
 
 [project.optional-dependencies]

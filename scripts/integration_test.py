@@ -5,7 +5,8 @@ Usage:
     python scripts/integration_test.py [--version 8.0] [--no-docker] [--keep]
 
 Requires: Docker with Compose v2 plugin, zbxtemplar and zbxtemplar-exec installed.
-Generated artifacts are written to examples/ and referenced by examples/sample_scroll.yml.
+Generated artifacts are written to examples/ and referenced by examples/sample_scroll.yml
+(sample_scroll8.yml for Zabbix 8).
 """
 import argparse
 import json
@@ -21,15 +22,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = Path(__file__).resolve().parent
 EXAMPLES = ROOT / "examples"
+FIXTURES = ROOT / "tests" / "fixtures"
 COMPOSE = SCRIPTS / "docker-compose.test.yml"
 COMPOSE_PROJECT = "zbxtemplar-test"
-SCROLL = EXAMPLES / "sample_scroll.yml"
 ZBX_URL = f"http://127.0.0.1:{os.environ.get('ZBX_TEST_HTTP_PORT', '8888')}"
 
 os.environ.setdefault("ZBX_ADMIN_PASSWORD", "TestSuper1234!")
 os.environ.setdefault("ZBX_SERVICE_PASSWORD", "TestService1234!")
 os.environ.setdefault("ZBX_ENCRYPTED_PSK", "0123456789abcdef" * 4)
 os.environ.setdefault("ZBX_DB_PASSWORD", "TestMySQL1234!")
+# Zabbix 8 only accepts valid PEM here. Throwaway self-signed pair, used for tests only.
+os.environ.setdefault("SAML_IDP_CERT", (FIXTURES / "saml_test_cert.pem").read_text())
+os.environ.setdefault("SAML_SP_CERT", (FIXTURES / "saml_test_cert.pem").read_text())
+os.environ.setdefault("SAML_SP_KEY", (FIXTURES / "saml_test_key.pem").read_text())
 
 
 def run(*cmd, label=None):
@@ -41,13 +46,18 @@ def run(*cmd, label=None):
         sys.exit(result.returncode)
 
 
-def generate():
+def generate(v8):
     run("zbxtemplar", str(EXAMPLES / "make_template.py"),
         "-o", str(EXAMPLES / "sample_combined.yml"),
         "--templates-output", str(EXAMPLES / "sample_templates.yml"),
         "--hosts-output", str(EXAMPLES / "sample_hosts.yml"),
         "--macros-output", str(EXAMPLES / "sample_global_macro.yml"),
         label="Generate template + hosts")
+    if v8:
+        run("zbxtemplar", str(EXAMPLES / "make_decree8.py"),
+            "-o", str(EXAMPLES / "sample_decree8.yml"),
+            label="Generate decree")
+        return
     run("zbxtemplar", str(EXAMPLES / "make_decree.py"),
         "--param", "admin_slack=#ops-alerts",
         "--context", str(EXAMPLES / "sample_global_macro.yml"),
@@ -103,19 +113,19 @@ def wait_zabbix(timeout=120):
     sys.exit(1)
 
 
-def apply():
+def apply(scroll):
     shutil.rmtree(EXAMPLES / ".secrets", ignore_errors=True)
-    run("zbxtemplar-exec", "apply", str(SCROLL),
+    run("zbxtemplar-exec", "apply", str(scroll),
         "--url", ZBX_URL, "--user", "Admin", "--password", "zabbix",
         label="Apply scroll")
 
 
-def inquest():
+def inquest(decree):
     run("zbxtemplar-inquest",
         "--url", ZBX_URL,
         "--user", "TemplarAdmin",
         "--password", os.environ["ZBX_ADMIN_PASSWORD"],
-        "schema", str(EXAMPLES / "sample_decree.yml"), str(EXAMPLES / "sample_templates.yml"),
+        "schema", str(decree), str(EXAMPLES / "sample_templates.yml"),
         label="Inquest (schema)")
 
 
@@ -135,8 +145,8 @@ def main():
     parser.add_argument("--keep", action="store_true",
                         help="Keep the test environment running after execution")
     parser.add_argument("--version",
-                        help="Zabbix version to start, e.g. 8.0 (default: ZBX_TEST_VERSION or 7.4); "
-                             "no effect with --no-docker")
+                        help="Zabbix version to test, e.g. 8.0 (default: ZBX_TEST_VERSION or 7.4); "
+                             "with --no-docker only selects the sample decree")
     args = parser.parse_args()
 
     if args.version:
@@ -146,13 +156,16 @@ def main():
         docker_down()
         return
 
-    generate()
+    v8 = os.environ.get("ZBX_TEST_VERSION", "7.4").startswith("8.")
+    suffix = "8" if v8 else ""
+
+    generate(v8)
     try:
         if not args.no_docker:
             docker_up()
         wait_zabbix()
-        apply()
-        inquest()
+        apply(EXAMPLES / f"sample_scroll{suffix}.yml")
+        inquest(EXAMPLES / f"sample_decree{suffix}.yml")
     finally:
         # Never tear down an environment this run did not bring up.
         if not args.keep and not args.no_docker:

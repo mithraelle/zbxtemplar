@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 
 from zabbix_utils import ZabbixAPI
 
+from zbxtemplar import zabbix_8_0
 from zbxtemplar.dicts.Decree import Decree
 from zbxtemplar.dicts.Schema import Schema
 from zbxtemplar.dicts.Scroll import Scroll
@@ -70,6 +71,13 @@ def _set_token(args, api):
     ScrollExecutor(scroll, api).execute(only_action="set_token")
 
 
+def _schema_for(entity_cls, api):
+    """Return the variant of a YAML schema class that matches the live server version."""
+    if api.api_version() >= 8.0:
+        return getattr(zabbix_8_0, entity_cls.__name__, entity_cls)
+    return entity_cls
+
+
 def _apply(args, api):
     path = os.path.abspath(args.file)
     base_dir = os.path.dirname(path)
@@ -104,7 +112,7 @@ def _apply(args, api):
         executor = ImportOperation([path], api, base_dir)
         executor.execute()
     else:
-        executor = executor_cls(entity_cls.from_file(path), api, base_dir)
+        executor = executor_cls(_schema_for(entity_cls, api).from_file(path), api, base_dir)
         executor.execute(from_action=args.from_action, only_action=args.only_action)
 
 

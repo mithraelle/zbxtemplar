@@ -17,6 +17,8 @@ class DecreeModule(BaseModule):
     Usage: subclass, implement ``compose()``, instantiate to run it.
     """
 
+    saml_class = SamlProvider
+
     def __init__(self, **kwargs):
         self.user_groups: list[UserGroup] = []
         self.saml: SamlProvider | None = None
@@ -83,7 +85,7 @@ class DecreeModule(BaseModule):
             raise ValueError(
                 f"{type(self).__name__}: SAML provider already configured"
             )
-        provider = SamlProvider(
+        provider = self.saml_class(
             idp_entityid=idp_entityid,
             sp_entityid=sp_entityid,
             sso_url=sso_url,
