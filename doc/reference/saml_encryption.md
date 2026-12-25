@@ -26,7 +26,7 @@ saml = self.set_saml(
 
 ### Security flags
 
-All default to `False`.
+All default to `False`, also on Zabbix 8.0, where Zabbix itself turns the signing flags on by default.
 
 ```python
 saml.set_security(
@@ -40,6 +40,18 @@ saml.set_security(
 
 # NameID format and encryption are configured separately:
 saml.set_nameid("urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress", encrypt=False)
+```
+
+### Certificates (Zabbix 8.0)
+
+Available when `DecreeModule` is imported from `zbxtemplar.zabbix_8_0`. Values are PEM text, not file paths.
+
+```python
+saml.set_certificates(
+    idp_certificate="${SAML_IDP_CERT}",   # required
+    sp_certificate="${SAML_SP_CERT}",     # required when any signing/encryption flag is on
+    sp_private_key="${SAML_SP_KEY}",      # required when any signing/encryption flag is on
+)
 ```
 
 ### Username case sensitivity

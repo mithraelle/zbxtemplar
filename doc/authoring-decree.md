@@ -125,6 +125,36 @@ saml.set_security(sign_assertions=True, encrypt_assertions=True)
 saml.set_case_sensitive(True)
 ```
 
+### Certificates (Zabbix 8.0)
+
+Zabbix 8.0 by default keeps SAML certificates in its database, so they are part of the decree. Import `DecreeModule` from `zbxtemplar.zabbix_8_0`; its `set_saml()` returns a provider with `set_certificates()`:
+
+```python
+from zbxtemplar.zabbix_8_0 import DecreeModule
+
+saml.set_certificates(
+    idp_certificate="${SAML_IDP_CERT}",
+    sp_certificate="${SAML_SP_CERT}",
+    sp_private_key="${SAML_SP_KEY}",
+)
+```
+
+Values are PEM text, not file paths. Keep them out of git with `${ENV_VAR}` placeholders, and load the files into the environment before running `zbxtemplar-exec`:
+
+```bash
+export SAML_IDP_CERT="$(cat idp.crt)"
+export SAML_SP_CERT="$(cat sp.crt)"
+export SAML_SP_KEY="$(cat sp.key)"
+```
+
+`idp_certificate` is always required. `sp_certificate` and `sp_private_key` are required when any signing or encryption flag is on in `set_security()` or `set_nameid()`. Zabbix checks only that the text is valid PEM, not that the key belongs to the certificate, so test a login after changing them.
+
+Zabbix 8.0 itself turns the signing flags on by default, but `zbxtemplar` always applies the values from the decree, where they default to off. Turn on the ones you need with `set_security()`.
+
+`zbxtemplar-inquest` reports certificates and keys that differ from the server. It skips the ones whose environment variable is not set.
+
+On Zabbix 7.4 the certificates are files on the web server, so keep using `DecreeModule` from `zbxtemplar.modules`.
+
 ### JIT provisioning rules
 
 ```python
