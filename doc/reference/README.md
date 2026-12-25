@@ -6,7 +6,7 @@ Compact, task-oriented lookup tables for writing zbxtemplar modules — the quic
 - [Authoring Decree](../authoring-decree.md)
 - [Authoring Actions](../authoring-actions.md)
 
-Version-dependent vocabularies (trigger functions, inventory fields, media type and user role names) are imported from `zbxtemplar.catalog.zabbix_7_4`. Only Zabbix 7.4 is currently supported; upgrading is a one-line import change when a newer catalog ships.
+Version-dependent vocabularies (trigger functions, inventory fields, media type and user role names) are imported from a versioned catalog: `zbxtemplar.catalog.zabbix_7_4` or `zbxtemplar.catalog.zabbix_8_0`. The examples here use 7.4; for 8.0, change the import path (see [Versioned Catalog](../architecture.md#versioned-catalog)).
 
 | File | Covers |
 |---|---|

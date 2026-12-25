@@ -1,0 +1,5648 @@
+[
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get disk group statistics",
+        "uuid": "3615a9e1eb854403b4c64c6acfaca2cf",
+        "key": "hpe.msa.disks.get.groups.statistics",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get controllers",
+        "uuid": "79722c8bfce645a196749eb0568b9b26",
+        "key": "hpe.msa.get.controllers",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get controller statistics",
+        "uuid": "581d6873b3a24f72bf321436f9fab0e2",
+        "key": "hpe.msa.get.controller_statistics",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get data",
+        "uuid": "fbc0cf66c466455c98f648d8e182bbc9",
+        "key": "hpe.msa.get.data",
+        "type": "SCRIPT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get disks",
+        "uuid": "b1ba0592dc2e4e58a2568e83873b0227",
+        "key": "hpe.msa.get.disks",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get disk groups",
+        "uuid": "51ce0bc071fe433cbcb2ea058ca0a124",
+        "key": "hpe.msa.get.disks.groups",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get enclosures",
+        "uuid": "12443c97f1104bab9e8f212c21b4a7b9",
+        "key": "hpe.msa.get.enclosures",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "errors"
+          }
+        ],
+        "name": "Get method errors",
+        "uuid": "50e367ee23a04e6581c1e89f131b9d93",
+        "key": "hpe.msa.get.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "HPE MSA 2040 Storage: There are errors in method requests to API",
+            "uuid": "f5b5cf9a77b1463da769132a3709bab6",
+            "expression": "length(last(/HPE MSA 2040 Storage by HTTP/hpe.msa.get.errors))>0",
+            "priority": "AVERAGE",
+            "description": "There are errors in method requests to API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get fans",
+        "uuid": "f4fccc88806c46faa1191252f2811850",
+        "key": "hpe.msa.get.fans",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get FRU",
+        "uuid": "67f0a3bba574418fb226543985833ca7",
+        "key": "hpe.msa.get.fru",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get pools",
+        "uuid": "e3736d2325a2412faacd86caecbf0472",
+        "key": "hpe.msa.get.pools",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get ports",
+        "uuid": "8d943c82db3f460591e3ab9fb47a8b5f",
+        "key": "hpe.msa.get.ports",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get power supplies",
+        "uuid": "3b968e1097574013b6aefe7c742dc8ee",
+        "key": "hpe.msa.get.power_supplies",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get system",
+        "uuid": "a3a0b59a5b84496d9bba11717cf0f291",
+        "key": "hpe.msa.get.system",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get volumes",
+        "uuid": "6653f01a3de840d48b36950ed7e03040",
+        "key": "hpe.msa.get.volumes",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get volume statistics",
+        "uuid": "16dcf9fff6e045648607e20fdb800576",
+        "key": "hpe.msa.get.volumes.statistics",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System contact",
+        "uuid": "c882fcd2553c4963bc3d25bd33197950",
+        "key": "hpe.msa.system.contact",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "CONTACT"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System health",
+        "uuid": "209a16cd6cdb4270ace83bd5b80f8336",
+        "key": "hpe.msa.system.health",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "HPE MSA 2040 Storage: System health is in degraded state",
+            "uuid": "d25989c6940e48deb9e7454f5e8dd47b",
+            "expression": "last(/HPE MSA 2040 Storage by HTTP/hpe.msa.system.health)=1",
+            "priority": "WARNING",
+            "description": "System health is in degraded state."
+          },
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "HPE MSA 2040 Storage: System health is in fault state",
+            "uuid": "b9ff6c1897bd457eb418c912409f5737",
+            "expression": "last(/HPE MSA 2040 Storage by HTTP/hpe.msa.system.health)=2",
+            "priority": "AVERAGE",
+            "description": "System health is in fault state."
+          },
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "HPE MSA 2040 Storage: System health is in unknown state",
+            "uuid": "e8bda52339084ef2a703b73009e4d556",
+            "expression": "last(/HPE MSA 2040 Storage by HTTP/hpe.msa.system.health)=3",
+            "priority": "INFO",
+            "description": "System health is in unknown state."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System information",
+        "uuid": "e8ac3b48d45e499ab2285bc1301e4a8d",
+        "key": "hpe.msa.system.info",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "NOTES"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System location",
+        "uuid": "738ac37acf394ac7853a4c1a5682b0ed",
+        "key": "hpe.msa.system.location",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "LOCATION"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System name",
+        "uuid": "787746411aed42b2b67c8ef15541309c",
+        "key": "hpe.msa.system.name",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "NAME"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Product ID",
+        "uuid": "9db3002371bf4a3294597e6b85ce33bd",
+        "key": "hpe.msa.system.product_id",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "MODEL"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Vendor name",
+        "uuid": "ccedb0dc68c040648ae1a807a19250d8",
+        "key": "hpe.msa.system.vendor_name",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "VENDOR"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "Service ping",
+        "uuid": "e783af4b964a4bfc81eec1c98bfdbc92",
+        "key": "net.tcp.service[\"{$HPE.MSA.API.SCHEME}\",\"{$HPE.MSA.API.HOST}\",\"{$HPE.MSA.API.PORT}\"]",
+        "type": "SIMPLE",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "HPE MSA 2040 Storage: Service is down or unavailable",
+            "uuid": "49e323af73674742a7c51c8c2a406c93",
+            "expression": "max(/HPE MSA 2040 Storage by HTTP/net.tcp.service[\"{$HPE.MSA.API.SCHEME}\",\"{$HPE.MSA.API.HOST}\",\"{$HPE.MSA.API.PORT}\"],5m)=0",
+            "priority": "HIGH",
+            "description": "HTTP/HTTPS service is down or unable to establish TCP connection."
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/SAN"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$HPE.MSA.API.HOST}",
+        "type": "TEXT",
+        "value": "",
+        "description": "The hostname or IP address of the API host."
+      },
+      {
+        "macro": "{$HPE.MSA.API.PASSWORD}",
+        "type": "SECRET_TEXT",
+        "value": "",
+        "description": "Specify password for API."
+      },
+      {
+        "macro": "{$HPE.MSA.API.PORT}",
+        "type": "TEXT",
+        "value": "443",
+        "description": "Connection port for API."
+      },
+      {
+        "macro": "{$HPE.MSA.API.SCHEME}",
+        "type": "TEXT",
+        "value": "https",
+        "description": "Connection scheme for API."
+      },
+      {
+        "macro": "{$HPE.MSA.API.USERNAME}",
+        "type": "TEXT",
+        "value": "zabbix",
+        "description": "Specify user name for API."
+      },
+      {
+        "macro": "{$HPE.MSA.CONTROLLER.CPU.UTIL.CRIT}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "The critical threshold of the CPU utilization expressed in %."
+      },
+      {
+        "macro": "{$HPE.MSA.DATA.TIMEOUT}",
+        "type": "TEXT",
+        "value": "30s",
+        "description": "Response timeout for API."
+      },
+      {
+        "macro": "{$HPE.MSA.DISKS.GROUP.PUSED.MAX.CRIT}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "The critical threshold of the disk group space utilization in %."
+      },
+      {
+        "macro": "{$HPE.MSA.DISKS.GROUP.PUSED.MAX.WARN}",
+        "type": "TEXT",
+        "value": "80",
+        "description": "The warning threshold of the disk group space utilization in %."
+      },
+      {
+        "macro": "{$HPE.MSA.POOL.PUSED.MAX.CRIT}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "The critical threshold of the pool space utilization in %."
+      },
+      {
+        "macro": "{$HPE.MSA.POOL.PUSED.MAX.WARN}",
+        "type": "TEXT",
+        "value": "80",
+        "description": "The warning threshold of the pool space utilization in %."
+      },
+      {
+        "macro": "{$HTTP.TLS.VERIFY}",
+        "type": "TEXT",
+        "value": "full",
+        "description": "TLS certificate verification for the script item: \"none\" - disabled, \"peer\" - verify the certificate chain and expiration, \"full\" - full verification. Any other value enables full verification. To override the setting for this template only, define the macro with the context \"HPE MSA 2040 Storage\", e.g. {$HTTP.TLS.VERIFY:\"HPE MSA 2040 Storage\"}."
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "storage"
+      },
+      {
+        "tag": "subclass",
+        "value": "server"
+      },
+      {
+        "tag": "target",
+        "value": "msa-2040"
+      }
+    ],
+    "name": "HPE MSA 2040 Storage by HTTP",
+    "uuid": "750808f3df7b461ab85217f64505bc34",
+    "template": "HPE MSA 2040 Storage by HTTP"
+  },
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get disk group statistics",
+        "uuid": "0c5091ac6570427580a55f7682d67024",
+        "key": "hpe.msa.disks.get.groups.statistics",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get controllers",
+        "uuid": "f8fa5beabc09478783938aeacdc30a2b",
+        "key": "hpe.msa.get.controllers",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get controller statistics",
+        "uuid": "e5f3b5573b554bcfbb0c1c7fdf0d008f",
+        "key": "hpe.msa.get.controller_statistics",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get data",
+        "uuid": "efcf1dfa196e4525a2207e1ee49e4e57",
+        "key": "hpe.msa.get.data",
+        "type": "SCRIPT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get disks",
+        "uuid": "a26759094a064d4f800a8668a736869d",
+        "key": "hpe.msa.get.disks",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get disk groups",
+        "uuid": "8dfd872ff2cf46028b140802a6921cf2",
+        "key": "hpe.msa.get.disks.groups",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get enclosures",
+        "uuid": "937d370366774b579dc8ae762e450c48",
+        "key": "hpe.msa.get.enclosures",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "errors"
+          }
+        ],
+        "name": "Get method errors",
+        "uuid": "de852dbed8c84bd688ab6060b8a233ea",
+        "key": "hpe.msa.get.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "HPE MSA 2060 Storage: There are errors in method requests to API",
+            "uuid": "963124e0eeda403383bc7b11080fa600",
+            "expression": "length(last(/HPE MSA 2060 Storage by HTTP/hpe.msa.get.errors))>0",
+            "priority": "AVERAGE",
+            "description": "There are errors in method requests to API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get fans",
+        "uuid": "bf4c06bdaba64954b215aa5c67e8376e",
+        "key": "hpe.msa.get.fans",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get FRU",
+        "uuid": "30cf21b1d66c42aaa1fa3d9fd34512ed",
+        "key": "hpe.msa.get.fru",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get pools",
+        "uuid": "f480c16a279a42579f565d627d5d2ff6",
+        "key": "hpe.msa.get.pools",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get ports",
+        "uuid": "4e326cc5b89440e8b698e71abdb46674",
+        "key": "hpe.msa.get.ports",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get power supplies",
+        "uuid": "3187964a8a804e7d80bc3ffd384fca30",
+        "key": "hpe.msa.get.power_supplies",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get system",
+        "uuid": "71eaab21dd9e4d96a12e0a10220dd5aa",
+        "key": "hpe.msa.get.system",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get volumes",
+        "uuid": "95d1bccfaa8c4bf1aa566f44e1375e71",
+        "key": "hpe.msa.get.volumes",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get volume statistics",
+        "uuid": "b3c1bd3428ef47d0a4d154a51449b9f8",
+        "key": "hpe.msa.get.volumes.statistics",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System contact",
+        "uuid": "d17898260068452e98808cd454740a7e",
+        "key": "hpe.msa.system.contact",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "CONTACT"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System health",
+        "uuid": "8d10ba722e594a3ea580636b99bfd4a9",
+        "key": "hpe.msa.system.health",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "HPE MSA 2060 Storage: System health is in degraded state",
+            "uuid": "d49ee16b35a94e0787b116fab0ffb8ae",
+            "expression": "last(/HPE MSA 2060 Storage by HTTP/hpe.msa.system.health)=1",
+            "priority": "WARNING",
+            "description": "System health is in degraded state."
+          },
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "HPE MSA 2060 Storage: System health is in fault state",
+            "uuid": "425e2bd65cf849f5ae3c66e041dd40b5",
+            "expression": "last(/HPE MSA 2060 Storage by HTTP/hpe.msa.system.health)=2",
+            "priority": "AVERAGE",
+            "description": "System health is in fault state."
+          },
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "HPE MSA 2060 Storage: System health is in unknown state",
+            "uuid": "5d73900de02e452e865ed66ec34eb389",
+            "expression": "last(/HPE MSA 2060 Storage by HTTP/hpe.msa.system.health)=3",
+            "priority": "INFO",
+            "description": "System health is in unknown state."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System information",
+        "uuid": "c0937530a1e64a64916f75906e794f99",
+        "key": "hpe.msa.system.info",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "NOTES"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System location",
+        "uuid": "876862c264de4ef79b56dddeaa503836",
+        "key": "hpe.msa.system.location",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "LOCATION"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System name",
+        "uuid": "f0d03ec6c0c34928b1dd781eef02710d",
+        "key": "hpe.msa.system.name",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "NAME"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Product ID",
+        "uuid": "182fd636157c4c49a51131efd603b66d",
+        "key": "hpe.msa.system.product_id",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "MODEL"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Vendor name",
+        "uuid": "c144dce953e2424f88df5722bb2ecb7d",
+        "key": "hpe.msa.system.vendor_name",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "VENDOR"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "Service ping",
+        "uuid": "4c95615aa028452ebbab708a9f8f0964",
+        "key": "net.tcp.service[\"{$HPE.MSA.API.SCHEME}\",\"{$HPE.MSA.API.HOST}\",\"{$HPE.MSA.API.PORT}\"]",
+        "type": "SIMPLE",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "HPE MSA 2060 Storage: Service is down or unavailable",
+            "uuid": "aebfbba6fb224e01ae136a6fa1936779",
+            "expression": "max(/HPE MSA 2060 Storage by HTTP/net.tcp.service[\"{$HPE.MSA.API.SCHEME}\",\"{$HPE.MSA.API.HOST}\",\"{$HPE.MSA.API.PORT}\"],5m)=0",
+            "priority": "HIGH",
+            "description": "HTTP/HTTPS service is down or unable to establish TCP connection."
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/SAN"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$HPE.MSA.API.HOST}",
+        "type": "TEXT",
+        "value": "",
+        "description": "The hostname or IP address of the API host."
+      },
+      {
+        "macro": "{$HPE.MSA.API.PASSWORD}",
+        "type": "SECRET_TEXT",
+        "value": "",
+        "description": "Specify password for API."
+      },
+      {
+        "macro": "{$HPE.MSA.API.PORT}",
+        "type": "TEXT",
+        "value": "443",
+        "description": "Connection port for API."
+      },
+      {
+        "macro": "{$HPE.MSA.API.SCHEME}",
+        "type": "TEXT",
+        "value": "https",
+        "description": "Connection scheme for API."
+      },
+      {
+        "macro": "{$HPE.MSA.API.USERNAME}",
+        "type": "TEXT",
+        "value": "zabbix",
+        "description": "Specify user name for API."
+      },
+      {
+        "macro": "{$HPE.MSA.CONTROLLER.CPU.UTIL.CRIT}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "The critical threshold of the CPU utilization expressed in %."
+      },
+      {
+        "macro": "{$HPE.MSA.DATA.TIMEOUT}",
+        "type": "TEXT",
+        "value": "30s",
+        "description": "Response timeout for API."
+      },
+      {
+        "macro": "{$HPE.MSA.DISKS.GROUP.PUSED.MAX.CRIT}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "The critical threshold of the disk group space utilization in %."
+      },
+      {
+        "macro": "{$HPE.MSA.DISKS.GROUP.PUSED.MAX.WARN}",
+        "type": "TEXT",
+        "value": "80",
+        "description": "The warning threshold of the disk group space utilization in %."
+      },
+      {
+        "macro": "{$HPE.MSA.POOL.PUSED.MAX.CRIT}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "The critical threshold of the pool space utilization in %."
+      },
+      {
+        "macro": "{$HPE.MSA.POOL.PUSED.MAX.WARN}",
+        "type": "TEXT",
+        "value": "80",
+        "description": "The warning threshold of the pool space utilization in %."
+      },
+      {
+        "macro": "{$HTTP.TLS.VERIFY}",
+        "type": "TEXT",
+        "value": "full",
+        "description": "TLS certificate verification for the script item: \"none\" - disabled, \"peer\" - verify the certificate chain and expiration, \"full\" - full verification. Any other value enables full verification. To override the setting for this template only, define the macro with the context \"HPE MSA 2060 Storage\", e.g. {$HTTP.TLS.VERIFY:\"HPE MSA 2060 Storage\"}."
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "storage"
+      },
+      {
+        "tag": "subclass",
+        "value": "server"
+      },
+      {
+        "tag": "target",
+        "value": "msa-2060"
+      }
+    ],
+    "name": "HPE MSA 2060 Storage by HTTP",
+    "uuid": "2b20965812154632b41afb8f82b1f2ab",
+    "template": "HPE MSA 2060 Storage by HTTP"
+  },
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "storage"
+          }
+        ],
+        "name": "Disks total",
+        "uuid": "3ab333e5cc894b5684e2001f6fcb3bff",
+        "key": "hpe.primera.disks.total",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get CPGs data",
+        "uuid": "41763e88e7004f9daab600d47ca721bf",
+        "key": "hpe.primera.get.cpgs",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get data",
+        "uuid": "853bfa3fe2a7444dad177d36f7e80841",
+        "key": "hpe.primera.get.data",
+        "type": "SCRIPT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get disks data",
+        "uuid": "3f878fe8641549eeaf765343c5207105",
+        "key": "hpe.primera.get.disks",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get errors",
+        "uuid": "a52bf274b59448f3973d0a456e75e7be",
+        "key": "hpe.primera.get.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "HPE Primera: There are errors in requests to WSAPI",
+            "uuid": "e1511e1dbe704a69a4488e5466f1477b",
+            "expression": "length(last(/HPE Primera by HTTP/hpe.primera.get.errors))>0",
+            "priority": "AVERAGE",
+            "description": "Zabbix has received errors in requests to WSAPI."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get hosts data",
+        "uuid": "519fbaee86834757a688938381c106ba",
+        "key": "hpe.primera.get.hosts",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get ports data",
+        "uuid": "b3ff3935c03f45e7a475259d16c5df38",
+        "key": "hpe.primera.get.ports",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get system data",
+        "uuid": "bd918786680349a197f8a47198c7d40d",
+        "key": "hpe.primera.get.system",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get tasks data",
+        "uuid": "11053bb310d1445f88bffc483b0a3fd3",
+        "key": "hpe.primera.get.tasks",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get volumes data",
+        "uuid": "db44a990d8874a7b97f32c6630757130",
+        "key": "hpe.primera.get.volumes",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Capacity allocated",
+        "uuid": "8bda27c392234ec9b23fa34af930790c",
+        "key": "hpe.primera.system.capacity.allocated",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Capacity failed",
+        "uuid": "fbcf6c0e4dfa4d1c98cc7a605c29b5e5",
+        "key": "hpe.primera.system.capacity.failed",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Capacity free",
+        "uuid": "f4a4ab59adeb4f14a08c13eaaa3e250b",
+        "key": "hpe.primera.system.capacity.free",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Capacity total",
+        "uuid": "dfca203377a64a20a49a1eabc541a122",
+        "key": "hpe.primera.system.capacity.total",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Chunklet size",
+        "uuid": "09bd64300b164d9d92158ef2c912c081",
+        "key": "hpe.primera.system.chunklet.size",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System contact",
+        "uuid": "c649e7c5ca414644bd4ea6585a624eff",
+        "key": "hpe.primera.system.contact",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "CONTACT"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System location",
+        "uuid": "80ef3988b2fb46c6bbe605613e3be841",
+        "key": "hpe.primera.system.location",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "LOCATION"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Model",
+        "uuid": "50a82696b20a464c9ea314d3d034d672",
+        "key": "hpe.primera.system.model",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "MODEL"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System name",
+        "uuid": "47c38d2226344935ba94dd4e5b63387c",
+        "key": "hpe.primera.system.name",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "NAME"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Nodes online",
+        "uuid": "a10ae5abb8da4229891f8d6b63fd68e6",
+        "key": "hpe.primera.system.nodes.online",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Nodes total",
+        "uuid": "378b5791ac984b13ad0f384d77d700f4",
+        "key": "hpe.primera.system.nodes.total",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Serial number",
+        "uuid": "eb3b63c41b954aa1b6d9a704124e4fb6",
+        "key": "hpe.primera.system.serial_number",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "SERIALNO_A"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Software version number",
+        "uuid": "d3fba20317ee486d872d3eb407df5b74",
+        "key": "hpe.primera.system.sw_version",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "Service ping",
+        "uuid": "ec04f847c6744935bcac935f46c306b5",
+        "key": "net.tcp.service[\"{$HPE.PRIMERA.API.SCHEME}\",\"{$HPE.PRIMERA.API.HOST}\",\"{$HPE.PRIMERA.API.PORT}\"]",
+        "type": "SIMPLE",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "HPE Primera: Service is unavailable",
+            "uuid": "495ff16566694a75af38f51bd9876082",
+            "expression": "max(/HPE Primera by HTTP/net.tcp.service[\"{$HPE.PRIMERA.API.SCHEME}\",\"{$HPE.PRIMERA.API.HOST}\",\"{$HPE.PRIMERA.API.PORT}\"],5m)=0",
+            "priority": "HIGH"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/SAN"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$HPE.PRIMERA.API.HOST}",
+        "type": "TEXT",
+        "value": "",
+        "description": "The hostname or IP address of the API host."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.API.PASSWORD}",
+        "type": "SECRET_TEXT",
+        "value": "",
+        "description": "Specify password for WSAPI."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.API.PORT}",
+        "type": "TEXT",
+        "value": "443",
+        "description": "The WSAPI port."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.API.SCHEME}",
+        "type": "TEXT",
+        "value": "https",
+        "description": "The WSAPI scheme (http/https)."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.API.USERNAME}",
+        "type": "TEXT",
+        "value": "zabbix",
+        "description": "Specify user name for WSAPI."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.CPG.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "This macro is used in filters of CPGs discovery rule."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.CPG.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "This macro is used in filters of CPGs discovery rule."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.DATA.TIMEOUT}",
+        "type": "TEXT",
+        "value": "15s",
+        "description": "Response timeout for WSAPI."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.LLD.FILTER.TASK.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter of discoverable tasks by name."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.LLD.FILTER.TASK.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter to exclude discovered tasks by name."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.LLD.FILTER.TASK.TYPE.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable tasks by type."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.LLD.FILTER.TASK.TYPE.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discovered tasks by type."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.VOLUME.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "This macro is used in filters of volume discovery rule."
+      },
+      {
+        "macro": "{$HPE.PRIMERA.VOLUME.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "^(admin|.srdata|.mgmtdata)$",
+        "description": "This macro is used in filters of volume discovery rule."
+      },
+      {
+        "macro": "{$HTTP.TLS.VERIFY}",
+        "type": "TEXT",
+        "value": "full",
+        "description": "TLS certificate verification for the script item: \"none\" - disabled, \"peer\" - verify the certificate chain and expiration, \"full\" - full verification. Any other value enables full verification. To override the setting for this template only, define the macro with the context \"HPE Primera\", e.g. {$HTTP.TLS.VERIFY:\"HPE Primera\"}."
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "storage"
+      },
+      {
+        "tag": "subclass",
+        "value": "server"
+      },
+      {
+        "tag": "target",
+        "value": "primera"
+      }
+    ],
+    "name": "HPE Primera by HTTP",
+    "uuid": "cbdbd264c7534baab2d9de3bf8145abf",
+    "template": "HPE Primera by HTTP"
+  },
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Status",
+        "uuid": "d0aeb8318b0c4ac99edf67415edb0c7b",
+        "key": "huawei.5300.v5[status]",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "storage"
+          }
+        ],
+        "name": "Capacity total",
+        "uuid": "9f012af4c0f94bc1909a5ef50c75e090",
+        "key": "huawei.5300.v5[totalCapacity]",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "storage"
+          }
+        ],
+        "name": "Capacity used",
+        "uuid": "4fbe75480d8547818154d6d842b4752c",
+        "key": "huawei.5300.v5[usedCapacity]",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Version",
+        "uuid": "d119fac902a046b6a28d6fd9fd264120",
+        "key": "huawei.5300.v5[version]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "Huawei OceanStor 5300 V5: Storage version has been changed",
+            "uuid": "8c30aa427b76404a8259c2849866e5ba",
+            "expression": "last(/Huawei OceanStor 5300 V5 by SNMP/huawei.5300.v5[version],#1)<>last(/Huawei OceanStor 5300 V5 by SNMP/huawei.5300.v5[version],#2) and length(last(/Huawei OceanStor 5300 V5 by SNMP/huawei.5300.v5[version]))>0",
+            "priority": "INFO",
+            "description": "OceanStor 5300 V5 version has changed. Acknowledge to close the problem manually."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "ICMP ping",
+        "uuid": "b386ab5e627845e6943d784b62a1eb90",
+        "key": "icmpping",
+        "type": "SIMPLE",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Huawei OceanStor 5300 V5: Unavailable by ICMP ping",
+            "uuid": "a30a20a09623458ea732ba57461dbabd",
+            "expression": "max(/Huawei OceanStor 5300 V5 by SNMP/icmpping,#3)=0",
+            "priority": "HIGH",
+            "description": "Last three attempts returned timeout. Please check device connectivity."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "ICMP loss",
+        "uuid": "25e7677821454f5488c31a968b954609",
+        "key": "icmppingloss",
+        "type": "SIMPLE",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "Huawei OceanStor 5300 V5: High ICMP ping loss",
+            "uuid": "7a9b62c643bb4254990321e6ac0de716",
+            "expression": "min(/Huawei OceanStor 5300 V5 by SNMP/icmppingloss,5m)>{$ICMP_LOSS_WARN} and min(/Huawei OceanStor 5300 V5 by SNMP/icmppingloss,5m)<100",
+            "priority": "WARNING",
+            "description": "ICMP packets loss detected."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "ICMP response time",
+        "uuid": "3ae45a8d7ad642b9b2bd5078374ac2b7",
+        "key": "icmppingsec",
+        "type": "SIMPLE",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "Huawei OceanStor 5300 V5: High ICMP ping response time",
+            "uuid": "3eb8c50e181e4137825a2bb46ee0c8b7",
+            "expression": "avg(/Huawei OceanStor 5300 V5 by SNMP/icmppingsec,5m)>{$ICMP_RESPONSE_TIME_WARN}",
+            "priority": "WARNING",
+            "description": "Average ICMP response time is too high."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "SNMP traps (fallback)",
+        "uuid": "08cf3ab82ab64cffa0a48d09951d80c9",
+        "key": "snmptrap.fallback",
+        "type": "SNMP_TRAP",
+        "value_type": "LOG",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System contact details",
+        "uuid": "fdb578f7f551407da46ae206231baa9a",
+        "key": "system.contact[sysContact.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "CONTACT"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System description",
+        "uuid": "8e3e345e3000456799614f3f6f90e113",
+        "key": "system.descr[sysDescr.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Uptime (hardware)",
+        "uuid": "63dc2a8de6cc47a7a28fd332253f8140",
+        "key": "system.hw.uptime[hrSystemUptime.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System location",
+        "uuid": "1bf2cc82a0894ab7aaff5810ced94c27",
+        "key": "system.location[sysLocation.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "LOCATION"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System name",
+        "uuid": "2f5fd453f3d448599bb876f0a0618a07",
+        "key": "system.name",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "security"
+              }
+            ],
+            "name": "Huawei OceanStor 5300 V5: System name has changed",
+            "uuid": "b019fd59851545278a35eafe60338f76",
+            "expression": "last(/Huawei OceanStor 5300 V5 by SNMP/system.name,#1)<>last(/Huawei OceanStor 5300 V5 by SNMP/system.name,#2) and length(last(/Huawei OceanStor 5300 V5 by SNMP/system.name))>0",
+            "priority": "INFO",
+            "description": "The name of the system has changed. Acknowledge to close the problem manually."
+          }
+        ],
+        "inventory_link": "NAME"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Uptime (network)",
+        "uuid": "3008814dfdc94b63b8835bb3f64968b0",
+        "key": "system.net.uptime[sysUpTime.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System object ID",
+        "uuid": "78081657504e4d9984dac4c6d20ce404",
+        "key": "system.objectid[sysObjectID.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "SNMP agent availability",
+        "uuid": "fcdfd0eab3794eb595adb3f4d035a5c9",
+        "key": "zabbix[host,snmp,available]",
+        "type": "INTERNAL",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Huawei OceanStor 5300 V5: No SNMP data collection",
+            "uuid": "cdcd16dd86344132a76b91b0a1738936",
+            "expression": "max(/Huawei OceanStor 5300 V5 by SNMP/zabbix[host,snmp,available],{$SNMP.TIMEOUT})=0",
+            "priority": "WARNING",
+            "description": "SNMP is not available for polling. Please check device connectivity and SNMP settings."
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/SAN"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$CPU.UTIL.CRIT}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "The critical threshold of the CPU utilization expressed in %."
+      },
+      {
+        "macro": "{$HUAWEI.5300.DISK.TEMP.MAX.TIME}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "The time during which temperature of disk may exceed the threshold."
+      },
+      {
+        "macro": "{$HUAWEI.5300.DISK.TEMP.MAX.WARN}",
+        "type": "TEXT",
+        "value": "45",
+        "description": "Maximum temperature of disk. Can be used with {#MODEL} as context."
+      },
+      {
+        "macro": "{$HUAWEI.5300.LUN.IO.TIME.MAX.TIME}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "The time during which average I/O response time of LUN may exceed the threshold."
+      },
+      {
+        "macro": "{$HUAWEI.5300.LUN.IO.TIME.MAX.WARN}",
+        "type": "TEXT",
+        "value": "100",
+        "description": "Maximum average I/O response time of LUN in milliseconds."
+      },
+      {
+        "macro": "{$HUAWEI.5300.MEM.MAX.TIME}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "The time during which memory usage may exceed the threshold."
+      },
+      {
+        "macro": "{$HUAWEI.5300.MEM.MAX.WARN}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "Maximum percentage of memory used"
+      },
+      {
+        "macro": "{$HUAWEI.5300.NODE.IO.DELAY.MAX.TIME}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "The time during which average I/O latency of node may exceed the threshold."
+      },
+      {
+        "macro": "{$HUAWEI.5300.NODE.IO.DELAY.MAX.WARN}",
+        "type": "TEXT",
+        "value": "20",
+        "description": "Maximum average I/O latency of node in milliseconds."
+      },
+      {
+        "macro": "{$HUAWEI.5300.POOL.CAPACITY.THRESH.TIME}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "The time during which free capacity may exceed the {#THRESHOLD} from hwInfoStoragePoolFullThreshold."
+      },
+      {
+        "macro": "{$HUAWEI.5300.TEMP.MAX.TIME}",
+        "type": "TEXT",
+        "value": "3m",
+        "description": "The time during which temperature of enclosure may exceed the threshold."
+      },
+      {
+        "macro": "{$HUAWEI.5300.TEMP.MAX.WARN}",
+        "type": "TEXT",
+        "value": "35",
+        "description": "Maximum temperature of enclosure"
+      },
+      {
+        "macro": "{$ICMP_LOSS_WARN}",
+        "type": "TEXT",
+        "value": "20",
+        "description": "Warning threshold of ICMP packet loss in %."
+      },
+      {
+        "macro": "{$ICMP_RESPONSE_TIME_WARN}",
+        "type": "TEXT",
+        "value": "0.15",
+        "description": "Warning threshold of the average ICMP response time in seconds."
+      },
+      {
+        "macro": "{$SNMP.TIMEOUT}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "Time interval for the SNMP availability trigger."
+      },
+      {
+        "macro": "{$SNMP.UPTIME.WARN}",
+        "type": "TEXT",
+        "value": "10m",
+        "description": "Uptime threshold above which the \"Host has been restarted\" problem auto-resolves."
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "storage"
+      },
+      {
+        "tag": "subclass",
+        "value": "server"
+      },
+      {
+        "tag": "target",
+        "value": "huawei-oceanstor-5300-v5"
+      }
+    ],
+    "name": "Huawei OceanStor 5300 V5 by SNMP",
+    "uuid": "b1519b83678647f095706c0fc5f6fb35",
+    "template": "Huawei OceanStor 5300 V5 by SNMP"
+  },
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "BBU SNMP walk",
+        "uuid": "7b15daf387b3472f9304ca2238523de1",
+        "key": "huawei.dorado.bbu.snmp.walk",
+        "type": "SNMP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "storage"
+          }
+        ],
+        "name": "Capacity total",
+        "uuid": "8d4d1886f08e46d5b569c2aece2773cc",
+        "key": "huawei.dorado.capacity.total",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "storage"
+          }
+        ],
+        "name": "Capacity used",
+        "uuid": "36de0a0fdd7f4afaba3d7df6645ed3f9",
+        "key": "huawei.dorado.capacity.used",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Controller SNMP walk",
+        "uuid": "6bdb749ec0e84f8cb09c1734b9605b0a",
+        "key": "huawei.dorado.controller.snmp.walk",
+        "type": "SNMP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Disk SNMP walk",
+        "uuid": "109dd13b1faa4e8da13b40d17f0b6d63",
+        "key": "huawei.dorado.disk.snmp.walk",
+        "type": "SNMP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Enclosure SNMP walk",
+        "uuid": "6f2fa598160545b097ebb7478c435377",
+        "key": "huawei.dorado.enclosure.snmp.walk",
+        "type": "SNMP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Fan SNMP walk",
+        "uuid": "3dff0880e6af4c27af38af2c962ac415",
+        "key": "huawei.dorado.fan.snmp.walk",
+        "type": "SNMP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "LUN SNMP walk",
+        "uuid": "940e6f2e48f84a168516911ad52ad4ba",
+        "key": "huawei.dorado.lun.snmp.walk",
+        "type": "SNMP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Node SNMP walk",
+        "uuid": "8e97c8967fcd49fcbe5e263d48c2e455",
+        "key": "huawei.dorado.node.snmp.walk",
+        "type": "SNMP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Storage pool SNMP walk",
+        "uuid": "2c8b35e762fe41398094a0ed7bda161f",
+        "key": "huawei.dorado.pool.snmp.walk",
+        "type": "SNMP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Status",
+        "uuid": "bbc4d864651f40d29a5898f28ebe6f5c",
+        "key": "huawei.dorado.status",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Version",
+        "uuid": "791cdb58ce894f1594a5aaca596acf8d",
+        "key": "huawei.dorado.version",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "Huawei Dorado: Storage version has changed",
+            "uuid": "47e55d956ff24927a02a6c2254ee3575",
+            "expression": "last(/Huawei OceanStor Dorado by SNMP/huawei.dorado.version,#1)<>last(/Huawei OceanStor Dorado by SNMP/huawei.dorado.version,#2) and length(last(/Huawei OceanStor Dorado by SNMP/huawei.dorado.version))>0",
+            "priority": "INFO"
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "ICMP ping",
+        "uuid": "462bdba604474687a5224e3da70902a8",
+        "key": "icmpping",
+        "type": "SIMPLE",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Huawei Dorado: Unavailable by ICMP ping",
+            "uuid": "539cb876ecf94a95b3daabd13e095e9e",
+            "expression": "max(/Huawei OceanStor Dorado by SNMP/icmpping,#3)=0",
+            "priority": "HIGH",
+            "description": "Last three attempts returned timeout. Please check device connectivity."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "ICMP loss",
+        "uuid": "5d51dba2f40947a59fa49205e57fae5b",
+        "key": "icmppingloss",
+        "type": "SIMPLE",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "Huawei Dorado: High ICMP ping loss",
+            "uuid": "79d9b0edc61c4ef0bab2b9678e097c29",
+            "expression": "min(/Huawei OceanStor Dorado by SNMP/icmppingloss,5m)>{$ICMP_LOSS_WARN} and min(/Huawei OceanStor Dorado by SNMP/icmppingloss,5m)<100",
+            "priority": "WARNING",
+            "description": "ICMP packets loss detected."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "ICMP response time",
+        "uuid": "7a818ccb675c460d8b00fb4eb6076c03",
+        "key": "icmppingsec",
+        "type": "SIMPLE",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "Huawei Dorado: High ICMP ping response time",
+            "uuid": "993753d12dbd41c881b3c90672316394",
+            "expression": "avg(/Huawei OceanStor Dorado by SNMP/icmppingsec,5m)>{$ICMP_RESPONSE_TIME_WARN}",
+            "priority": "WARNING",
+            "description": "Average ICMP response time is too high."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "SNMP traps (fallback)",
+        "uuid": "fa37474786184d98aedc4aa5e3ea7959",
+        "key": "snmptrap.fallback",
+        "type": "SNMP_TRAP",
+        "value_type": "LOG",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System contact details",
+        "uuid": "0905d0e91d13409fb63208666d049b9b",
+        "key": "system.contact[sysContact.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "CONTACT"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System description",
+        "uuid": "609f75018c6a4b6481190f1085665ea4",
+        "key": "system.descr[sysDescr.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Uptime (hardware)",
+        "uuid": "0ec30b037a274267a61074fe7bc7e16c",
+        "key": "system.hw.uptime[hrSystemUptime.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System location",
+        "uuid": "3d1bee88dfe6436cb9a1f75e01f3774d",
+        "key": "system.location[sysLocation.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "LOCATION"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System name",
+        "uuid": "08c65b956f2547c4b931a77171a82d46",
+        "key": "system.name",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "security"
+              }
+            ],
+            "name": "Huawei Dorado: System name has changed",
+            "uuid": "44c7978f9ace4c7da869b32208b3454a",
+            "expression": "last(/Huawei OceanStor Dorado by SNMP/system.name,#1)<>last(/Huawei OceanStor Dorado by SNMP/system.name,#2) and length(last(/Huawei OceanStor Dorado by SNMP/system.name))>0",
+            "priority": "INFO",
+            "description": "The name of the system has changed. Acknowledge to close the problem manually."
+          }
+        ],
+        "inventory_link": "NAME"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Uptime (network)",
+        "uuid": "bfee291a0910476fbcc88b0e8060f88a",
+        "key": "system.net.uptime[sysUpTime.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System object ID",
+        "uuid": "71d0b07954bf46548ef32513c5db32d0",
+        "key": "system.objectid[sysObjectID.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "SNMP agent availability",
+        "uuid": "670f22e3e972465f8939cfc55296e162",
+        "key": "zabbix[host,snmp,available]",
+        "type": "INTERNAL",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Huawei Dorado: No SNMP data collection",
+            "uuid": "3bfe3898e6f0441fa7975efa85c70dfe",
+            "expression": "max(/Huawei OceanStor Dorado by SNMP/zabbix[host,snmp,available],{$SNMP.TIMEOUT})=0",
+            "priority": "WARNING",
+            "description": "SNMP is not available for polling. Please check device connectivity and SNMP settings."
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/SAN"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$CPU.UTIL.CRIT}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "The critical threshold of CPU utilization expressed in %."
+      },
+      {
+        "macro": "{$HUAWEI.DORADO.DISK.TEMP.MAX.TIME}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "The time during which the disk temperature may exceed the threshold."
+      },
+      {
+        "macro": "{$HUAWEI.DORADO.DISK.TEMP.MAX.WARN}",
+        "type": "TEXT",
+        "value": "45",
+        "description": "Maximum disk temperature. Can be used with `{#MODEL}` as context."
+      },
+      {
+        "macro": "{$HUAWEI.DORADO.LUN.IO.TIME.MAX.TIME}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "The time during which the average I/O response time of a LUN may exceed the threshold."
+      },
+      {
+        "macro": "{$HUAWEI.DORADO.LUN.IO.TIME.MAX.WARN}",
+        "type": "TEXT",
+        "value": "0.0001",
+        "description": "Maximum average I/O response time of a LUN in seconds."
+      },
+      {
+        "macro": "{$HUAWEI.DORADO.MEM.MAX.TIME}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "The time during which memory usage may exceed the threshold."
+      },
+      {
+        "macro": "{$HUAWEI.DORADO.MEM.MAX.WARN}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "Maximum percentage of memory used."
+      },
+      {
+        "macro": "{$HUAWEI.DORADO.TEMP.MAX.TIME}",
+        "type": "TEXT",
+        "value": "3m",
+        "description": "The time during which the enclosure temperature may exceed the threshold."
+      },
+      {
+        "macro": "{$HUAWEI.DORADO.TEMP.MAX.WARN}",
+        "type": "TEXT",
+        "value": "35",
+        "description": "Maximum enclosure temperature."
+      },
+      {
+        "macro": "{$ICMP_LOSS_WARN}",
+        "type": "TEXT",
+        "value": "20",
+        "description": "Warning threshold of ICMP packet loss in %."
+      },
+      {
+        "macro": "{$ICMP_RESPONSE_TIME_WARN}",
+        "type": "TEXT",
+        "value": "0.15",
+        "description": "Warning threshold of the average ICMP response time in seconds."
+      },
+      {
+        "macro": "{$SNMP.TIMEOUT}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "Time interval for the SNMP availability trigger."
+      },
+      {
+        "macro": "{$SNMP.UPTIME.WARN}",
+        "type": "TEXT",
+        "value": "10m",
+        "description": "Uptime threshold above which the \"Host has been restarted\" problem auto-resolves."
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "storage"
+      },
+      {
+        "tag": "subclass",
+        "value": "server"
+      },
+      {
+        "tag": "target",
+        "value": "huawei-oceanstor-dorado"
+      }
+    ],
+    "name": "Huawei OceanStor Dorado by SNMP",
+    "uuid": "5788ccf367ec4aefbed422d1c0a7cb63",
+    "template": "Huawei OceanStor Dorado by SNMP"
+  },
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get chassis",
+        "uuid": "f04e1c510ec3491e94f74d371e6828b9",
+        "key": "netapp.chassis.get",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get cluster",
+        "uuid": "835ebde7a8da426ca933c43e82eb0bb6",
+        "key": "netapp.cluster.get",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "cluster"
+          }
+        ],
+        "name": "Cluster location",
+        "uuid": "8deb83df17f44f7db2a8a6462eb9aa54",
+        "key": "netapp.cluster.location",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "cluster"
+          }
+        ],
+        "name": "Cluster name",
+        "uuid": "1919b6fa2d6740d5a6f1314a2a81a761",
+        "key": "netapp.cluster.name",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "iops"
+          }
+        ],
+        "name": "Cluster IOPS, other rate",
+        "uuid": "90997b035d554647b32f6e94db1a8d02",
+        "key": "netapp.cluster.statistics.iops.other.rate",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "iops"
+          }
+        ],
+        "name": "Cluster IOPS, read rate",
+        "uuid": "8a5b26c5f6da4a75a3fad8fc0200a5f1",
+        "key": "netapp.cluster.statistics.iops.read.rate",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "iops"
+          }
+        ],
+        "name": "Cluster IOPS, total rate",
+        "uuid": "d387b338f29941b090b73e7ff3da6113",
+        "key": "netapp.cluster.statistics.iops.total.rate",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "iops"
+          }
+        ],
+        "name": "Cluster IOPS, write rate",
+        "uuid": "fb009a96aabb4888bd2cc47884ae6edf",
+        "key": "netapp.cluster.statistics.iops.write.rate",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "iops"
+          }
+        ],
+        "name": "Cluster IOPS raw, other",
+        "uuid": "60c527c7155c4e8c932febe043892dbe",
+        "key": "netapp.cluster.statistics.iops_raw.other",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "iops"
+          }
+        ],
+        "name": "Cluster IOPS raw, read",
+        "uuid": "bc4df2faec664296a6eec48197b48f2b",
+        "key": "netapp.cluster.statistics.iops_raw.read",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "iops"
+          }
+        ],
+        "name": "Cluster IOPS raw, total",
+        "uuid": "c8397a3d9d764bf1af8e86693aa66378",
+        "key": "netapp.cluster.statistics.iops_raw.total",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "iops"
+          }
+        ],
+        "name": "Cluster IOPS raw, write",
+        "uuid": "daff28646bb947a48d44365d4bd18ef9",
+        "key": "netapp.cluster.statistics.iops_raw.write",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "latency"
+          }
+        ],
+        "name": "Cluster latency, other",
+        "uuid": "ea14b147d47a4553bea518fd2cefa75a",
+        "key": "netapp.cluster.statistics.latency.other",
+        "type": "CALCULATED",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "latency"
+          }
+        ],
+        "name": "Cluster latency, read",
+        "uuid": "005ac36d08cc43bd9caffeee0195bb56",
+        "key": "netapp.cluster.statistics.latency.read",
+        "type": "CALCULATED",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "latency"
+          }
+        ],
+        "name": "Cluster latency, total",
+        "uuid": "184e215b65224f2cb43580afffb42c7a",
+        "key": "netapp.cluster.statistics.latency.total",
+        "type": "CALCULATED",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "latency"
+          }
+        ],
+        "name": "Cluster latency, write",
+        "uuid": "ec3d92ec3c334ff994e64b1fe080a49f",
+        "key": "netapp.cluster.statistics.latency.write",
+        "type": "CALCULATED",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "latency"
+          }
+        ],
+        "name": "Cluster latency raw, other",
+        "uuid": "93f4384e129f46a1954e60ff96a11206",
+        "key": "netapp.cluster.statistics.latency_raw.other",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "latency"
+          }
+        ],
+        "name": "Cluster latency raw, read",
+        "uuid": "2e9d45f475494753a8f0b5afba026844",
+        "key": "netapp.cluster.statistics.latency_raw.read",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "latency"
+          }
+        ],
+        "name": "Cluster latency raw, total",
+        "uuid": "d546ba907ddd40c4b8f6d9f452f2f143",
+        "key": "netapp.cluster.statistics.latency_raw.total",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "latency"
+          }
+        ],
+        "name": "Cluster latency raw, write",
+        "uuid": "2f0f3180c80e40e3a8570026314ff469",
+        "key": "netapp.cluster.statistics.latency_raw.write",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "throughput"
+          }
+        ],
+        "name": "Cluster throughput, other rate",
+        "uuid": "7b78eb5ff0824b188e8cff5415ef1092",
+        "key": "netapp.cluster.statistics.throughput.other.rate",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "throughput"
+          }
+        ],
+        "name": "Cluster throughput, read rate",
+        "uuid": "5349d6257e374bf38d55b8d651725d29",
+        "key": "netapp.cluster.statistics.throughput.read.rate",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "throughput"
+          }
+        ],
+        "name": "Cluster throughput, total rate",
+        "uuid": "d3fa6d352b2746bc9cc5cb9887b643ea",
+        "key": "netapp.cluster.statistics.throughput.total.rate",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "throughput"
+          }
+        ],
+        "name": "Cluster throughput, write rate",
+        "uuid": "9515ea4b2711475fb203025beb0c7643",
+        "key": "netapp.cluster.statistics.throughput.write.rate",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "cluster"
+          }
+        ],
+        "name": "Cluster status",
+        "uuid": "40d555603965481f8d7bba80d7e15b9b",
+        "key": "netapp.cluster.status",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "NetApp AFF A700: Cluster status is abnormal",
+            "uuid": "479ce6df59ab47aa8f3e299be321c2f1",
+            "expression": "(last(/NetApp AFF A700 by HTTP/netapp.cluster.status)<>\"ok\")",
+            "priority": "AVERAGE",
+            "description": "Any errors associated with the sample. For example, if the aggregation of data over multiple nodes fails then any of the partial errors might be returned, “ok” on success, or “error” on any internal uncategorized failure. Whenever a sample collection is missed but done at a later time, it is back filled to the previous 15 second timestamp and tagged with \"backfilled_data\". “Inconsistent_ delta_time” is encountered when the time between two collections is not the same for all nodes. Therefore, the aggregated value might be over or under inflated. “Negative_delta” is returned when an expected monotonically increasing value has decreased in value. “Inconsistent_old_data” is returned when one or more nodes do not have the latest data."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Cluster software version",
+        "uuid": "63f3e27eee084819a1dae1eb95b6ea88",
+        "key": "netapp.cluster.version",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "NetApp AFF A700: Version has changed",
+            "uuid": "b7e699d1db7f4c2b83e4cbf5dbf79a67",
+            "expression": "last(/NetApp AFF A700 by HTTP/netapp.cluster.version,#1)<>last(/NetApp AFF A700 by HTTP/netapp.cluster.version,#2) and length(last(/NetApp AFF A700 by HTTP/netapp.cluster.version))>0",
+            "priority": "INFO",
+            "description": "The NetApp AFF A700 version has changed. Acknowledge to close the problem manually."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get disks",
+        "uuid": "5699a598667d4847be93841f70bdf351",
+        "key": "netapp.disks.get",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get FRUs",
+        "uuid": "b67db1b7647a405b9cb71749a2e4e386",
+        "key": "netapp.frus.get",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get LUNs",
+        "uuid": "446ca66e845845b5b3e2f5dc7040dc28",
+        "key": "netapp.luns.get",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get nodes",
+        "uuid": "dd3d387af01d49fab784fbd1dda2b883",
+        "key": "netapp.nodes.get",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get ethernet ports",
+        "uuid": "2d9b8dfac42d49419d3eb52cf2193480",
+        "key": "netapp.ports.eth.get",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get FC ports",
+        "uuid": "bba37fca822840c1b3ebb16d67ce0b65",
+        "key": "netapp.ports.fc.get",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get SVMs",
+        "uuid": "cdd5381345a34edca63d2e7aea1eada8",
+        "key": "netapp.svms.get",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get volumes",
+        "uuid": "d8379729bad24a8eac95cac3151bde41",
+        "key": "netapp.volumes.get",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/SAN"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$NETAPP.HTTP.AGENT.TIMEOUT}",
+        "type": "TEXT",
+        "value": "5s",
+        "description": "The HTTP agent timeout to wait for a response from AFF700."
+      },
+      {
+        "macro": "{$NETAPP.PASSWORD}",
+        "type": "SECRET_TEXT",
+        "value": "",
+        "description": "AFF700 user password."
+      },
+      {
+        "macro": "{$NETAPP.URL}",
+        "type": "TEXT",
+        "value": "",
+        "description": "AFF700 cluster URL address."
+      },
+      {
+        "macro": "{$NETAPP.USERNAME}",
+        "type": "TEXT",
+        "value": "",
+        "description": "AFF700 user name."
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "storage"
+      },
+      {
+        "tag": "target",
+        "value": "netapp-aff-a700"
+      }
+    ],
+    "name": "NetApp AFF A700 by HTTP",
+    "uuid": "4a0fcdd7105b451ebca7e563a3d8d30a",
+    "template": "NetApp AFF A700 by HTTP"
+  },
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "storage"
+          }
+        ],
+        "name": "Failed disks count",
+        "uuid": "f05913d36a5e48cbae724111782a24d1",
+        "key": "fas3220.disk[diskFailedCount]",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "storage"
+          }
+        ],
+        "name": "Failed disks message",
+        "uuid": "315c47e734234b30bd584b8e3213c5dc",
+        "key": "fas3220.disk[diskFailedMessage]",
+        "type": "SNMP_AGENT",
+        "value_type": "TEXT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Product firmware version",
+        "uuid": "6af57d92b81149e2b23107516329895b",
+        "key": "fas3220.inventory[productFirmwareVersion]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Product version",
+        "uuid": "415627cbc45a463e85aee46b2773ca6e",
+        "key": "fas3220.inventory[productVersion]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "ICMP ping",
+        "uuid": "eb119f6962ed4382a36f9156786f02ff",
+        "key": "icmpping",
+        "type": "SIMPLE",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "NetApp FAS3220: Unavailable by ICMP ping",
+            "uuid": "d833e222af914d1aafe2a2b5e97b74f1",
+            "expression": "max(/NetApp FAS3220 by SNMP/icmpping,#3)=0",
+            "priority": "HIGH",
+            "description": "Last three attempts returned timeout. Please check device connectivity."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "ICMP loss",
+        "uuid": "4f683654bc684b089ea3d0784c2745f1",
+        "key": "icmppingloss",
+        "type": "SIMPLE",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "NetApp FAS3220: High ICMP ping loss",
+            "uuid": "44388d9c2c124d8e8bb651e3b55d87eb",
+            "expression": "min(/NetApp FAS3220 by SNMP/icmppingloss,5m)>{$ICMP_LOSS_WARN} and min(/NetApp FAS3220 by SNMP/icmppingloss,5m)<100",
+            "priority": "WARNING",
+            "description": "ICMP packets loss detected."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "ICMP response time",
+        "uuid": "6abe2ce4617942c9ac7047104aad2a90",
+        "key": "icmppingsec",
+        "type": "SIMPLE",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "NetApp FAS3220: High ICMP ping response time",
+            "uuid": "a8d8502e9ba94414879fdffbd5d88138",
+            "expression": "avg(/NetApp FAS3220 by SNMP/icmppingsec,5m)>{$ICMP_RESPONSE_TIME_WARN}",
+            "priority": "WARNING",
+            "description": "Average ICMP response time is too high."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "SNMP traps (fallback)",
+        "uuid": "21bacde25cfe468698ea762f3c2a4e9b",
+        "key": "snmptrap.fallback",
+        "type": "SNMP_TRAP",
+        "value_type": "LOG",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System contact details",
+        "uuid": "0f9873481c664b66a3dd147048e8a85a",
+        "key": "system.contact[sysContact.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "CONTACT"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System description",
+        "uuid": "155e868b80314013aeee8b6c7db4e046",
+        "key": "system.descr[sysDescr.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Uptime (hardware)",
+        "uuid": "e0820d5ac89a4d84b8e66c474256011e",
+        "key": "system.hw.uptime[hrSystemUptime.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System location",
+        "uuid": "13ef664d7bf74bf69e4b7de084b3fbe8",
+        "key": "system.location[sysLocation.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "LOCATION"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System name",
+        "uuid": "e02654f38ed040c5b5dea0a48ebae4b1",
+        "key": "system.name",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "security"
+              }
+            ],
+            "name": "NetApp FAS3220: System name has changed",
+            "uuid": "38a88f3163ff463c847d39f017d1975c",
+            "expression": "last(/NetApp FAS3220 by SNMP/system.name,#1)<>last(/NetApp FAS3220 by SNMP/system.name,#2) and length(last(/NetApp FAS3220 by SNMP/system.name))>0",
+            "priority": "INFO",
+            "description": "The name of the system has changed. Acknowledge to close the problem manually."
+          }
+        ],
+        "inventory_link": "NAME"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Uptime (network)",
+        "uuid": "5fe9f82f10d841b5abdbfbc56cb2e3e2",
+        "key": "system.net.uptime[sysUpTime.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System object ID",
+        "uuid": "ad3cde570e524fd0b40b93aa431309e7",
+        "key": "system.objectid[sysObjectID.0]",
+        "type": "SNMP_AGENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "SNMP agent availability",
+        "uuid": "47f71983f43d4911baa26e60c8b7fb9d",
+        "key": "zabbix[host,snmp,available]",
+        "type": "INTERNAL",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "NetApp FAS3220: No SNMP data collection",
+            "uuid": "91f4744edac84b02a296f1a03646c5d6",
+            "expression": "max(/NetApp FAS3220 by SNMP/zabbix[host,snmp,available],{$SNMP.TIMEOUT})=0",
+            "priority": "WARNING",
+            "description": "SNMP is not available for polling. Please check device connectivity and SNMP settings."
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/SAN"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$CPU.UTIL.CRIT}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "The critical threshold of the CPU utilization expressed in %."
+      },
+      {
+        "macro": "{$FAS3220.FS.AVAIL.MIN.CRIT}",
+        "type": "TEXT",
+        "value": "10G",
+        "description": "Minimum available space on the disk. Can be used with {#FSNAME} as context."
+      },
+      {
+        "macro": "{$FAS3220.FS.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "This macro is used in filesystems discovery. Can be overridden on the host or linked template level."
+      },
+      {
+        "macro": "{$FAS3220.FS.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "snapshot",
+        "description": "This macro is used in filesystems discovery. Can be overridden on the host or linked template level."
+      },
+      {
+        "macro": "{$FAS3220.FS.PUSED.MAX.CRIT}",
+        "type": "TEXT",
+        "value": "90",
+        "description": "Maximum percentage of disk used. Can be used with {#FSNAME} as context."
+      },
+      {
+        "macro": "{$FAS3220.FS.TIME}",
+        "type": "TEXT",
+        "value": "10m",
+        "description": "The time during which disk usage may exceed the threshold. Can be used with {#FSNAME} as context."
+      },
+      {
+        "macro": "{$FAS3220.FS.TYPE.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "This macro is used in filesystems discovery. Can be overridden on the host or linked template level.\nValue should be integer:\n  2 - flexibleVolume,\n  3 - aggregate,\n  4 - stripedAggregate,\n  5 - stripedVolume."
+      },
+      {
+        "macro": "{$FAS3220.FS.TYPE.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "This macro is used in filesystems discovery. Can be overridden on the host or linked template level.\nValue should be integer:\n  2 - flexibleVolume,\n  3 - aggregate,\n  4 - stripedAggregate,\n  5 - stripedVolume."
+      },
+      {
+        "macro": "{$FAS3220.FS.USE.PCT}",
+        "type": "TEXT",
+        "value": "1",
+        "description": "Macro define what threshold will be used for disk space trigger:\n  0 - use Bytes ({$FAS3220.FS.AVAIL.MIN.CRIT})\n  1 - use percents ({$FAS3220.FS.PUSED.MAX.CRIT})\nCan be used with {#FSNAME} as context."
+      },
+      {
+        "macro": "{$FAS3220.NET.PORT.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "This macro is used in net ports discovery. Can be overridden on the host or linked template level."
+      },
+      {
+        "macro": "{$FAS3220.NET.PORT.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "This macro is used in net ports discovery. Can be overridden on the host or linked template level."
+      },
+      {
+        "macro": "{$FAS3220.NET.PORT.ROLE.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "This macro is used in net ports discovery. Can be overridden on the host or linked template level.\n{#ROLE} is integer. Possible values:\n  0 - undef\n  1 - cluster\n  2 - data\n  3 - node-mgmt\n  4 - intercluster\n  5 - cluster-mgmt"
+      },
+      {
+        "macro": "{$FAS3220.NET.PORT.ROLE.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "This macro is used in net ports discovery. Can be overridden on the host or linked template level.\n{#ROLE} is integer. Possible values:\n  0 - undef\n  1 - cluster\n  2 - data\n  3 - node-mgmt\n  4 - intercluster\n  5 - cluster-mgmt"
+      },
+      {
+        "macro": "{$FAS3220.NET.PORT.TYPE.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "This macro is used in net ports discovery. Can be overridden on the host or linked template level.\n{#TYPE} is integer. Possible values: physical, if-group, vlan, undef."
+      },
+      {
+        "macro": "{$FAS3220.NET.PORT.TYPE.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "This macro is used in net ports discovery. Can be overridden on the host or linked template level.\n{#TYPE} is integer. Possible values: physical, if-group, vlan, undef."
+      },
+      {
+        "macro": "{$ICMP_LOSS_WARN}",
+        "type": "TEXT",
+        "value": "20",
+        "description": "Warning threshold of ICMP packet loss in %."
+      },
+      {
+        "macro": "{$ICMP_RESPONSE_TIME_WARN}",
+        "type": "TEXT",
+        "value": "0.15",
+        "description": "Warning threshold of the average ICMP response time in seconds."
+      },
+      {
+        "macro": "{$IF.ERRORS.WARN}",
+        "type": "TEXT",
+        "value": ""
+      },
+      {
+        "macro": "{$IF.UTIL.MAX}",
+        "type": "TEXT",
+        "value": "95"
+      },
+      {
+        "macro": "{$SNMP.TIMEOUT}",
+        "type": "TEXT",
+        "value": "5m",
+        "description": "Time interval for the SNMP availability trigger."
+      },
+      {
+        "macro": "{$SNMP.UPTIME.WARN}",
+        "type": "TEXT",
+        "value": "10m",
+        "description": "Uptime threshold above which the \"Host has been restarted\" problem auto-resolves."
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "storage"
+      },
+      {
+        "tag": "target",
+        "value": "netapp-fas3220"
+      }
+    ],
+    "name": "NetApp FAS3220 by SNMP",
+    "uuid": "67a554c5999c4e2197861460c690d881",
+    "template": "NetApp FAS3220 by SNMP"
+  },
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array capacity",
+        "uuid": "7c114e76c2ab43c484766ef3a70d133f",
+        "key": "purestorage.flasharray.array.capacity",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array data reduction",
+        "uuid": "18bcd3d74e2245b29383ef7afb4f510f",
+        "key": "purestorage.flasharray.array.drr",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage array item errors",
+        "uuid": "24800019aa2b4901b09d496abc5338d1",
+        "key": "purestorage.flasharray.array.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get storage array data' metric",
+            "uuid": "d667b1e7b2eb4034842d80b424497a20",
+            "expression": "length(last(/Pure Storage FlashArray v1 by HTTP/purestorage.flasharray.array.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get array data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get array data",
+        "uuid": "105c81fac9dd4e61994a1b0e56bc8070",
+        "key": "purestorage.flasharray.array.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array hostname",
+        "uuid": "63da740afe804698a378e6fbcb95b8e1",
+        "key": "purestorage.flasharray.array.hostname",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array parity",
+        "uuid": "7d6fb9d892294f70bf9a009f7ebaec26",
+        "key": "purestorage.flasharray.array.parity",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array bytes read per second",
+        "uuid": "3ca6971afbf14ff0b2a8fa7cb95402bf",
+        "key": "purestorage.flasharray.array.read_bytes.rate",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array read requests per second",
+        "uuid": "718e67462dd049f593275bd77f47fdd6",
+        "key": "purestorage.flasharray.array.read_requests.rate",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array shared space",
+        "uuid": "485ec3b4650d4d6b828289a3a1a982b3",
+        "key": "purestorage.flasharray.array.shared_space",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array snapshots size",
+        "uuid": "4350943a8d9e4d4db1ab1d6f7fa56f48",
+        "key": "purestorage.flasharray.array.snapshots_size",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array system size",
+        "uuid": "80f81c3679654c47909a49a96ef4ec25",
+        "key": "purestorage.flasharray.array.system_size",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array thin provisioning",
+        "uuid": "ee381f31e5a64ae9ac1e8e9cfe3ec731",
+        "key": "purestorage.flasharray.array.thin_provisioning",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array total data reduction",
+        "uuid": "bd8065cfc20c4ecfb38b4599f8e9d05b",
+        "key": "purestorage.flasharray.array.total_drr",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array microseconds per operation",
+        "uuid": "3ed44fd06b1f4e8eb2fab56b3b23eba0",
+        "key": "purestorage.flasharray.array.usec_per_op",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array microseconds per read",
+        "uuid": "abf7f965690241199212177ba8f01d70",
+        "key": "purestorage.flasharray.array.usec_per_read",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array microseconds per write",
+        "uuid": "213b4618411f465fb3818860ae46e0e5",
+        "key": "purestorage.flasharray.array.usec_per_write",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array used space",
+        "uuid": "d339b1373b1c45fa83e6425f5e21b93b",
+        "key": "purestorage.flasharray.array.used_space",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array version",
+        "uuid": "420e1d646a1c40b7b5fb8c00a55a0743",
+        "key": "purestorage.flasharray.array.version",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array volumes size",
+        "uuid": "bd4eb29c24b94ce8b0229d45c84df2c7",
+        "key": "purestorage.flasharray.array.volumes_size",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array write requests per second",
+        "uuid": "ec340acedc82490796203892846b9c9d",
+        "key": "purestorage.flasharray.array.write_requests.rate",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array bytes written per second",
+        "uuid": "3d643adf630b4ce1ad28d451fd327072",
+        "key": "purestorage.flasharray.array.written_bytes.rate",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Authentication",
+        "uuid": "05955c876d73478484ca1b0d717b1bfd",
+        "key": "purestorage.flasharray.auth",
+        "type": "SCRIPT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Authentication item errors",
+        "uuid": "88a9836e0dd44dad869fd0e2f490ab81",
+        "key": "purestorage.flasharray.auth.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: Authentication has failed",
+            "uuid": "8d26197da6b6489f9c6c96e0e93a6450",
+            "expression": "length(last(/Pure Storage FlashArray v1 by HTTP/purestorage.flasharray.auth.errors))>0",
+            "priority": "AVERAGE",
+            "description": "An error occurred when trying to perform authentication in the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Certificates item errors",
+        "uuid": "f289ec57ae8c4670b45c575317cf17cc",
+        "key": "purestorage.flasharray.certificates.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get certificates' metric",
+            "uuid": "936a861310cd495fa3bd04dd806677ab",
+            "expression": "length(last(/Pure Storage FlashArray v1 by HTTP/purestorage.flasharray.certificates.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get certificate data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get certificates",
+        "uuid": "1f1379f470b540a18a4c5892c362cc93",
+        "key": "purestorage.flasharray.certificates.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage hardware item errors",
+        "uuid": "8bd4ed4b28e844938462d2a9e8df4d23",
+        "key": "purestorage.flasharray.hardware.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get hardware data' metric",
+            "uuid": "a4be9121e63b4067910673ee5b1bd2f0",
+            "expression": "length(last(/Pure Storage FlashArray v1 by HTTP/purestorage.flasharray.hardware.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get hardware data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get hardware data",
+        "uuid": "f093300628a842eb8472e38bbd59ade4",
+        "key": "purestorage.flasharray.hardware.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage hosts item errors",
+        "uuid": "7f88fe7f77674a8d960cd00fb391ab2b",
+        "key": "purestorage.flasharray.hosts.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get hosts' metric",
+            "uuid": "f4209f0bc849459481885a5af147f556",
+            "expression": "length(last(/Pure Storage FlashArray v1 by HTTP/purestorage.flasharray.hosts.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get host data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get hosts",
+        "uuid": "a832f9b5ac2347f5ad9c797abfeeb6fd",
+        "key": "purestorage.flasharray.hosts.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage network interfaces item errors",
+        "uuid": "ccd318ac848c4ca39b91518f2118b003",
+        "key": "purestorage.flasharray.net_ifs.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get network interfaces' metric",
+            "uuid": "9b6a09c93828433586e338f0cd504c1c",
+            "expression": "length(last(/Pure Storage FlashArray v1 by HTTP/purestorage.flasharray.net_ifs.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get network interface data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get network interfaces",
+        "uuid": "160f7f16bc8d4006989cd2f4fedc7f2f",
+        "key": "purestorage.flasharray.net_ifs.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Phone home status",
+        "uuid": "57178c1776d74788a2ea6bf397181337",
+        "key": "purestorage.flasharray.phone_home.status",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: Phone Home has been disabled",
+            "uuid": "2803f1c66b7f4e2b8d62365281553edb",
+            "expression": "last(/Pure Storage FlashArray v1 by HTTP/purestorage.flasharray.phone_home.status)=0",
+            "priority": "WARNING",
+            "description": "Phone Home connects to the Pure1 service and uploads logs for continuous health monitoring."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage pods item errors",
+        "uuid": "98aaa7053fce4c50be205da9b8f23558",
+        "key": "purestorage.flasharray.pods.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get pods' metric",
+            "uuid": "9a283b35c1ae4ec8af9b4c877b134e2c",
+            "expression": "length(last(/Pure Storage FlashArray v1 by HTTP/purestorage.flasharray.pods.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get pod data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get pods",
+        "uuid": "d7871635198c4e439f0736a7a1cd813c",
+        "key": "purestorage.flasharray.pods.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Remote assist status",
+        "uuid": "0dc9e63e99054f8683c690f7fa80d1de",
+        "key": "purestorage.flasharray.remote_assist.status",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "security"
+              }
+            ],
+            "name": "Pure Storage FlashArray: RemoteAssist has been enabled",
+            "uuid": "66728d5d9e0a474484b4b5cfd3ee25a4",
+            "expression": "last(/Pure Storage FlashArray v1 by HTTP/purestorage.flasharray.remote_assist.status)=1",
+            "priority": "HIGH",
+            "description": "Purity's administrator-controlled RemoteAssist feature enables a Technical Support Engineer to communicate directly with the FlashArray via a secure link, effectively establishing an additional administrative session for the duration of the diagnosis and service."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage volumes item errors",
+        "uuid": "6709a9baf82344998a68129fac9aa3d1",
+        "key": "purestorage.flasharray.volumes.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get volumes' metric",
+            "uuid": "18e714869ba04a1fa89fa0a89eeb50d4",
+            "expression": "length(last(/Pure Storage FlashArray v1 by HTTP/purestorage.flasharray.volumes.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get volume data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get volumes",
+        "uuid": "edbf163bc4374b068cd54ca68e0d1749",
+        "key": "purestorage.flasharray.volumes.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/SAN"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$HTTP.TLS.VERIFY}",
+        "type": "TEXT",
+        "value": "full",
+        "description": "TLS certificate verification for script items and JavaScript preprocessing: \"none\" - disabled, \"peer\" - verify the certificate chain and expiration, \"full\" - full verification. Any other value enables full verification. To override the setting for this template only, define the macro with the context \"Pure Storage FlashArray v1\", e.g. {$HTTP.TLS.VERIFY:\"Pure Storage FlashArray v1\"}."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.API.PASSWORD}",
+        "type": "SECRET_TEXT",
+        "value": "",
+        "description": "Pure Storage FlashArray Web interface password."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.API.TOKEN}",
+        "type": "SECRET_TEXT",
+        "value": "",
+        "description": "Pure Storage FlashArray API token."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.API.URL}",
+        "type": "TEXT",
+        "value": "",
+        "description": "Pure Storage FlashArray Web interface URL."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.API.USERNAME}",
+        "type": "SECRET_TEXT",
+        "value": "",
+        "description": "Pure Storage FlashArray Web interface username."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.API.VERSION}",
+        "type": "TEXT",
+        "value": "1.19",
+        "description": "Pure Storage FlashArray API version."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.CERT.EXPIRY.WARN}",
+        "type": "TEXT",
+        "value": "7",
+        "description": "Number of days until the certificate expires."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.CERT.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable certificates by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.CERT.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable certificates by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.CTRL.LLD.FILTER.INDEX.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable controllers by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.CTRL.LLD.FILTER.INDEX.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable controllers by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.DATA.TIMEOUT}",
+        "type": "TEXT",
+        "value": "15s",
+        "description": "Response timeout for the API."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.DRIVE.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable storage drives by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.DRIVE.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable storage drives by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.FAN.LLD.FILTER.INDEX.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable fans by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.FAN.LLD.FILTER.INDEX.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable fans by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.HOST.LLD.FILTER.GROUP.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable hosts by group."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.HOST.LLD.FILTER.GROUP.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable hosts by group."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.HOST.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable hosts by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.HOST.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable hosts by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.HTTP_PROXY}",
+        "type": "TEXT",
+        "value": "",
+        "description": "HTTP proxy for API requests. You can specify it using the format [protocol://][username[:password]@]proxy.example.com[:port]. For more details, see the documentation at https://www.zabbix.com/documentation/8.0/manual/config/items/itemtypes/http"
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.NETIF.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable network interfaces by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.NETIF.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable network interfaces by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.POD.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable storage pods by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.POD.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable storage pods by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.POWER.LLD.FILTER.INDEX.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable power supply components by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.POWER.LLD.FILTER.INDEX.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable power supply components by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.TEMP.LLD.FILTER.INDEX.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable temperature sensors by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.TEMP.LLD.FILTER.INDEX.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable temperature sensors by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.VOLUME.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable storage volumes by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.VOLUME.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable storage volumes by name."
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "storage"
+      },
+      {
+        "tag": "subclass",
+        "value": "backup"
+      },
+      {
+        "tag": "target",
+        "value": "pure-storage"
+      }
+    ],
+    "name": "Pure Storage FlashArray v1 by HTTP",
+    "uuid": "ea6c8d34f4864bb7b710d9d2903591d9",
+    "template": "Pure Storage FlashArray v1 by HTTP"
+  },
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "alerts"
+          }
+        ],
+        "name": "Critical alerts",
+        "uuid": "ad672f7f90434215a9c3bb1ac2c06237",
+        "key": "purestorage.flasharray.alert.critical",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "Pure Storage FlashArray: Critical alerts have been detected",
+            "uuid": "f5fc9974f3374649b7ecd275c3c4d66a",
+            "expression": "last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.alert.critical)>0",
+            "priority": "HIGH",
+            "description": "Recommended to refer to the Pure Storage FlashArray web interface to check the alert details."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Alerts data item errors",
+        "uuid": "ad1ff308c61e4511a69ed9976cca7c0a",
+        "key": "purestorage.flasharray.alert.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get alerts data' metric",
+            "uuid": "aaf89d0a16c24ad38d01bdc517ff1951",
+            "expression": "length(last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.alert.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get alert data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get alerts data",
+        "uuid": "951324c40c11465aaeed83c017077675",
+        "key": "purestorage.flasharray.alert.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "alerts"
+          }
+        ],
+        "name": "Warning alerts",
+        "uuid": "f183bd11dce14c06a3038f1c05233fd6",
+        "key": "purestorage.flasharray.alert.warning",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "Pure Storage FlashArray: Warning alerts have been detected",
+            "uuid": "16d6ab845d5443bab6161bb9f5d75878",
+            "expression": "last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.alert.warning)>0",
+            "priority": "WARNING",
+            "description": "Recommended to refer to the Pure Storage FlashArray web interface to check the alert details."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array capacity",
+        "uuid": "6f1a05a75afb4f3cb9cac31daffd1ac6",
+        "key": "purestorage.flasharray.array.capacity",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array data reduction",
+        "uuid": "54db29234cf04bf2be47d948a62b6121",
+        "key": "purestorage.flasharray.array.drr",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage array item errors",
+        "uuid": "faa01308aeef4c6a9c3f0c92961ccec5",
+        "key": "purestorage.flasharray.array.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get storage array data' metric",
+            "uuid": "d667b1e7b2eb4034842d80b424497a20",
+            "expression": "length(last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.array.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get array data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get array data",
+        "uuid": "872ff1feeaf94922877ce6b72aeea177",
+        "key": "purestorage.flasharray.array.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array hostname",
+        "uuid": "c7cbddde6f7e4bd6bf88fafe4b7f52db",
+        "key": "purestorage.flasharray.array.hostname",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array OS",
+        "uuid": "f26aecec1e24465ebdfec17281862dfc",
+        "key": "purestorage.flasharray.array.os",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array parity",
+        "uuid": "009517c2bea744dbb812597cd63521df",
+        "key": "purestorage.flasharray.array.parity",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array physical size",
+        "uuid": "ffd84f33abbf4c218797c95ca5db360a",
+        "key": "purestorage.flasharray.array.physical_size",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array bytes read per second",
+        "uuid": "7879847458144c05b7acb5b25c94c7d3",
+        "key": "purestorage.flasharray.array.read_bytes.rate",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array read requests per second",
+        "uuid": "0b64e9f7597847cfa7b1428dde3d22c3",
+        "key": "purestorage.flasharray.array.read_requests.rate",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array shared space",
+        "uuid": "32444da495e94f6baefd4691d4cd2e42",
+        "key": "purestorage.flasharray.array.shared_space",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array snapshots size",
+        "uuid": "ac139e77cb5c4320bfd0c403d7eaeb20",
+        "key": "purestorage.flasharray.array.snapshots_size",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array system size",
+        "uuid": "4295e229d45c40979667274657dcf77d",
+        "key": "purestorage.flasharray.array.system_size",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array thin provisioning",
+        "uuid": "13e826a73aab4d90b6593df361aa7b39",
+        "key": "purestorage.flasharray.array.thin_provisioning",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array total data reduction",
+        "uuid": "effc4cac26af4d9a8ea5744d9eaa325d",
+        "key": "purestorage.flasharray.array.total_drr",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array microseconds per operation",
+        "uuid": "21a2bacc117d42e6956f98e47dbca851",
+        "key": "purestorage.flasharray.array.usec_per_op",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array microseconds per read",
+        "uuid": "3639bd9b113c4559be0279ac3cbea919",
+        "key": "purestorage.flasharray.array.usec_per_read",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array microseconds per write",
+        "uuid": "38ce4202c33b48a68d509bd437914ffe",
+        "key": "purestorage.flasharray.array.usec_per_write",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array used space",
+        "uuid": "f3281315ee944d81b93738332a931ad4",
+        "key": "purestorage.flasharray.array.used_space",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array version",
+        "uuid": "004d079911b24c75bc071ede91175e1f",
+        "key": "purestorage.flasharray.array.version",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array write requests per second",
+        "uuid": "b676bab100c445cc98ff89892c30883c",
+        "key": "purestorage.flasharray.array.write_requests.rate",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "array"
+          }
+        ],
+        "name": "Array bytes written per second",
+        "uuid": "a5cfd51a19f34fa4bbf50a9d9902ad7d",
+        "key": "purestorage.flasharray.array.written_bytes.rate",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Authentication",
+        "uuid": "d555e358ca724e51a80f4b0a160fc864",
+        "key": "purestorage.flasharray.auth",
+        "type": "SCRIPT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Authentication item errors",
+        "uuid": "0b3ef7b20e7c4c33a8e0c9a9f12641d0",
+        "key": "purestorage.flasharray.auth.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: Authentication has failed",
+            "uuid": "8d26197da6b6489f9c6c96e0e93a6450",
+            "expression": "length(last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.auth.errors))>0",
+            "priority": "AVERAGE",
+            "description": "An error occurred when trying to perform authentication in the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Certificates item errors",
+        "uuid": "4448045f4b9e453d970b2a9ade2548af",
+        "key": "purestorage.flasharray.certificates.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get certificates' metric",
+            "uuid": "936a861310cd495fa3bd04dd806677ab",
+            "expression": "length(last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.certificates.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get certificate data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get certificates",
+        "uuid": "fbf329beada44072be7a47c477ef5e2c",
+        "key": "purestorage.flasharray.certificates.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage hardware item errors",
+        "uuid": "2f81e000aec1402c9e5cff8f7fb23354",
+        "key": "purestorage.flasharray.hardware.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get hardware data' metric",
+            "uuid": "a4be9121e63b4067910673ee5b1bd2f0",
+            "expression": "length(last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.hardware.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get hardware data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get hardware data",
+        "uuid": "ed7d4c901f1d45b2885793a9f43de122",
+        "key": "purestorage.flasharray.hardware.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage hosts item errors",
+        "uuid": "152bdcfd3cd64ce48810204f52641912",
+        "key": "purestorage.flasharray.hosts.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get hosts' metric",
+            "uuid": "f4209f0bc849459481885a5af147f556",
+            "expression": "length(last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.hosts.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get host data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get hosts",
+        "uuid": "264f7a60ca754a82ba6a8b3d639f74d4",
+        "key": "purestorage.flasharray.hosts.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage network interfaces item errors",
+        "uuid": "49d83adcd21d4ab88250bd9457239076",
+        "key": "purestorage.flasharray.net_ifs.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get network interfaces' metric",
+            "uuid": "9b6a09c93828433586e338f0cd504c1c",
+            "expression": "length(last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.net_ifs.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get network interface data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get network interfaces",
+        "uuid": "d1a9a8d2634f41d2a3a7da321e2fb6f2",
+        "key": "purestorage.flasharray.net_ifs.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "support"
+          }
+        ],
+        "name": "Phone home status",
+        "uuid": "e5159e0f1c6c4a6cb4168c623d39e401",
+        "key": "purestorage.flasharray.phone_home.status",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: Phone Home has been disabled",
+            "uuid": "2803f1c66b7f4e2b8d62365281553edb",
+            "expression": "last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.phone_home.status)=0",
+            "priority": "WARNING",
+            "description": "Phone Home connects to the Pure1 service and uploads logs for continuous health monitoring."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage pods item errors",
+        "uuid": "3239027f8e7b46c4a6f974c83ec26d0d",
+        "key": "purestorage.flasharray.pods.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get pods' metric",
+            "uuid": "9a283b35c1ae4ec8af9b4c877b134e2c",
+            "expression": "length(last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.pods.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get pod data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get pods",
+        "uuid": "5cb8899242d04529a7d98a026b174a38",
+        "key": "purestorage.flasharray.pods.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "support"
+          }
+        ],
+        "name": "Remote assist status",
+        "uuid": "ffa778b6dbc645e395a978f308123466",
+        "key": "purestorage.flasharray.remote_assist.status",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "security"
+              }
+            ],
+            "name": "Pure Storage FlashArray: RemoteAssist has been enabled",
+            "uuid": "66728d5d9e0a474484b4b5cfd3ee25a4",
+            "expression": "last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.remote_assist.status)=1",
+            "priority": "HIGH",
+            "description": "Purity's administrator-controlled RemoteAssist feature enables a Technical Support Engineer to communicate directly with the FlashArray via a secure link, effectively establishing an additional administrative session for the duration of the diagnosis and service."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Support information item errors",
+        "uuid": "fbac85e4259e41989093bc83777a3039",
+        "key": "purestorage.flasharray.support.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get support information' metric",
+            "uuid": "630adb3bf4ae4f7eaf1bf42cef00010a",
+            "expression": "length(last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.support.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get support information from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get support information",
+        "uuid": "bd8ed63e96de495b9a55458e246b7fa5",
+        "key": "purestorage.flasharray.support.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "error"
+          }
+        ],
+        "name": "Storage volumes item errors",
+        "uuid": "e6ae29c71bf54d4daf234f1be663b577",
+        "key": "purestorage.flasharray.volumes.errors",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "1h",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Pure Storage FlashArray: There are errors in the 'Get volumes' metric",
+            "uuid": "18e714869ba04a1fa89fa0a89eeb50d4",
+            "expression": "length(last(/Pure Storage FlashArray v2 by HTTP/purestorage.flasharray.volumes.errors))>0",
+            "priority": "WARNING",
+            "description": "An error occurred when trying to get volume data from the Pure Storage FlashArray API."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get volumes",
+        "uuid": "a60d6c80ccc142079f19bc0e3c8aaac1",
+        "key": "purestorage.flasharray.volumes.get",
+        "type": "DEPENDENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/SAN"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$HTTP.TLS.VERIFY}",
+        "type": "TEXT",
+        "value": "full",
+        "description": "TLS certificate verification for script items and JavaScript preprocessing: \"none\" - disabled, \"peer\" - verify the certificate chain and expiration, \"full\" - full verification. Any other value enables full verification. To override the setting for this template only, define the macro with the context \"Pure Storage FlashArray v2\", e.g. {$HTTP.TLS.VERIFY:\"Pure Storage FlashArray v2\"}."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.API.TOKEN}",
+        "type": "SECRET_TEXT",
+        "value": "",
+        "description": "Pure Storage FlashArray API token."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.API.URL}",
+        "type": "TEXT",
+        "value": "",
+        "description": "Pure Storage FlashArray Web interface URL."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.API.VERSION}",
+        "type": "TEXT",
+        "value": "2.36",
+        "description": "Pure Storage FlashArray API version."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.CERT.EXPIRY.WARN}",
+        "type": "TEXT",
+        "value": "7",
+        "description": "Number of days until the certificate expires."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.CERT.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable certificates by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.CERT.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable certificates by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.CTRL.LLD.FILTER.INDEX.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable controllers by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.CTRL.LLD.FILTER.INDEX.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable controllers by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.DATA.TIMEOUT}",
+        "type": "TEXT",
+        "value": "15s",
+        "description": "Response timeout for the API."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.DRIVE.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable storage drives by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.DRIVE.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable storage drives by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.FAN.LLD.FILTER.INDEX.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable fans by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.FAN.LLD.FILTER.INDEX.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable fans by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.HOST.LLD.FILTER.GROUP.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable hosts by group."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.HOST.LLD.FILTER.GROUP.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable hosts by group."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.HOST.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable hosts by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.HOST.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable hosts by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.HTTP_PROXY}",
+        "type": "TEXT",
+        "value": "",
+        "description": "HTTP proxy for API requests. You can specify it using the format [protocol://][username[:password]@]proxy.example.com[:port]. For more details, see the documentation at https://www.zabbix.com/documentation/8.0/manual/config/items/itemtypes/http"
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.NETIF.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable network interfaces by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.NETIF.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable network interfaces by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.POD.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable storage pods by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.POD.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable storage pods by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.POWER.LLD.FILTER.INDEX.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable power supply components by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.POWER.LLD.FILTER.INDEX.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable power supply components by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.TEMP.LLD.FILTER.INDEX.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable temperature sensors by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.TEMP.LLD.FILTER.INDEX.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable temperature sensors by index."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.VOLUME.LLD.FILTER.NAME.MATCHES}",
+        "type": "TEXT",
+        "value": ".*",
+        "description": "Filter of discoverable storage volumes by name."
+      },
+      {
+        "macro": "{$PURE.FLASHARRAY.VOLUME.LLD.FILTER.NAME.NOT_MATCHES}",
+        "type": "TEXT",
+        "value": "CHANGE_IF_NEEDED",
+        "description": "Filter to exclude discoverable storage volumes by name."
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "storage"
+      },
+      {
+        "tag": "subclass",
+        "value": "backup"
+      },
+      {
+        "tag": "target",
+        "value": "pure-storage"
+      }
+    ],
+    "name": "Pure Storage FlashArray v2 by HTTP",
+    "uuid": "a6decea0b05941ffad41f3e9a14f044e",
+    "template": "Pure Storage FlashArray v2 by HTTP"
+  }
+]

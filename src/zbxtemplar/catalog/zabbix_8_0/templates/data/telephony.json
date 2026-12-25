@@ -1,0 +1,629 @@
+[
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "calls"
+          }
+        ],
+        "name": "Active calls",
+        "uuid": "45dcaec6c9784df8b599f601c9774cd6",
+        "key": "asterisk.active_calls",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "channels"
+          }
+        ],
+        "name": "Active channels",
+        "uuid": "6438e829030d499a882f2d6f96c0afcb",
+        "key": "asterisk.active_channels",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "calls"
+          }
+        ],
+        "name": "Calls processed",
+        "uuid": "874610e522a1470aa4bb473af4f280aa",
+        "key": "asterisk.calls_processed",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "calls"
+          }
+        ],
+        "name": "Calls processed per second",
+        "uuid": "3919d1e7221d4ab1ac1dbc2ae456a049",
+        "key": "asterisk.calls_processed.rate",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get stats",
+        "uuid": "33ebdbacb16846dba3224c1733296d30",
+        "key": "asterisk.get_stats",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "channels"
+          }
+        ],
+        "name": "IAX trunks active channels",
+        "uuid": "9156fd5f14ea43c4a98ff54fdbfef113",
+        "key": "asterisk.iax.active_channels",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "Asterisk: Total number of active channels of IAX trunks is too high",
+            "uuid": "1d4d358c853649938d48cc475faebc51",
+            "expression": "min(/Asterisk by HTTP/asterisk.iax.active_channels,10m)>={$AMI.TRUNK_ACTIVE_CHANNELS_TOTAL.MAX.WARN:\"IAX\"}",
+            "priority": "WARNING",
+            "description": "The IAX trunks may not be able to process new calls."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "IAX offline peers",
+        "uuid": "6f7b94f735f74d759f2fd48f3db31601",
+        "key": "asterisk.iax.offline",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "IAX online peers",
+        "uuid": "dc8e943c7f234e11bf3fd7b8deeeda36",
+        "key": "asterisk.iax.online",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "IAX peers",
+        "uuid": "8de406b40d17466d89981b7400672195",
+        "key": "asterisk.iax.total",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "IAX unmonitored peers",
+        "uuid": "a27ac1f9cb4a42568a2864fa661a047a",
+        "key": "asterisk.iax.unmonitored",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "channels"
+          }
+        ],
+        "name": "PJSIP trunks active channels",
+        "uuid": "253d2c5144ab4fe08f75996dd2b333de",
+        "key": "asterisk.pjsip.active_channels",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "Asterisk: Total number of active channels of PJSIP trunks is too high",
+            "uuid": "dc04c037e7984c829b9d99d797569d16",
+            "expression": "min(/Asterisk by HTTP/asterisk.pjsip.active_channels,10m)>={$AMI.TRUNK_ACTIVE_CHANNELS_TOTAL.MAX.WARN:\"PJSIP\"}",
+            "priority": "WARNING",
+            "description": "The PJSIP trunks may not be able to process new calls."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "PJSIP available endpoints",
+        "uuid": "152c92b314054fd49f42dfc01ddce489",
+        "key": "asterisk.pjsip.available",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "PJSIP endpoints",
+        "uuid": "71b8d9b030b546a1b1a31f460b7a39bc",
+        "key": "asterisk.pjsip.total",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "PJSIP unavailable endpoints",
+        "uuid": "ecf0d46b3eaf416e8e4d76bd8151c3fc",
+        "key": "asterisk.pjsip.unavailable",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "channels"
+          }
+        ],
+        "name": "SIP trunks active channels",
+        "uuid": "f6664982be684e6f9278fb1e17867119",
+        "key": "asterisk.sip.active_channels",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "Asterisk: Total number of active channels of SIP trunks is too high",
+            "uuid": "dd63b28933044f79902a765acc9a20e0",
+            "expression": "min(/Asterisk by HTTP/asterisk.sip.active_channels,10m)>={$AMI.TRUNK_ACTIVE_CHANNELS_TOTAL.MAX.WARN:\"SIP\"}",
+            "priority": "WARNING",
+            "description": "The SIP trunks may not be able to process new calls."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "SIP monitored offline",
+        "uuid": "015b7f0d43314cc9be1a8031e8f95886",
+        "key": "asterisk.sip.monitored_offline",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "SIP monitored online",
+        "uuid": "8b476c753da440288e5d877f74da0eed",
+        "key": "asterisk.sip.monitored_online",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "SIP peers",
+        "uuid": "c35e4d2f48dc4a6b99e0f20e2d3bc218",
+        "key": "asterisk.sip.total",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "SIP unmonitored offline",
+        "uuid": "cb674ffbadf44172a3a3284e8063e242",
+        "key": "asterisk.sip.unmonitored_offline",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "peers"
+          }
+        ],
+        "name": "SIP unmonitored online",
+        "uuid": "50a6ff6be51a445ea485bb7dee0fb620",
+        "key": "asterisk.sip.unmonitored_online",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "queues"
+          }
+        ],
+        "name": "Total queues",
+        "uuid": "a340c71faef34dc5ac97eec753c79ca9",
+        "key": "asterisk.total_queues",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Uptime",
+        "uuid": "643be0a975af441c9a8de2754ea09098",
+        "key": "asterisk.uptime",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Asterisk: Failed to fetch AMI page",
+            "uuid": "9953e43acaa6429bb8515d1e211a867c",
+            "expression": "nodata(/Asterisk by HTTP/asterisk.uptime,30m)=1",
+            "priority": "WARNING",
+            "description": "Zabbix has not received any data for items for the last 30 minutes."
+          },
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "Asterisk: Service has been restarted",
+            "uuid": "fe01f5919b424b5d85fb7ec7c5c39625",
+            "expression": "last(/Asterisk by HTTP/asterisk.uptime)<10m",
+            "priority": "INFO",
+            "description": "Uptime is less than 10 minutes."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Uptime after reload",
+        "uuid": "8cf4fa0fd0624fcda7ad0b9521455a14",
+        "key": "asterisk.uptime_reload",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "Asterisk: Configuration has been reloaded",
+            "uuid": "830998987f7a48d893e2e8bc325d8483",
+            "expression": "last(/Asterisk by HTTP/asterisk.uptime_reload)<10m",
+            "priority": "INFO",
+            "description": "Uptime is less than 10 minutes."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "application"
+          }
+        ],
+        "name": "Version",
+        "uuid": "8fb0df8d23a64f0fb3aa1cb0c9d250fd",
+        "key": "asterisk.version",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "Asterisk: Version has changed",
+            "uuid": "b6bc3dbc0c19426aa078830b81e0a24a",
+            "expression": "last(/Asterisk by HTTP/asterisk.version,#1)<>last(/Asterisk by HTTP/asterisk.version,#2) and length(last(/Asterisk by HTTP/asterisk.version))>0",
+            "priority": "INFO",
+            "description": "The Asterisk version has changed. Acknowledge to close the problem manually."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "Service response time",
+        "uuid": "46fc193474bd4467b1a35f821ccaf537",
+        "key": "net.tcp.service.perf[\"tcp\",\"{$AMI.HOST}\",\"{$AMI.PORT}\"]",
+        "type": "SIMPLE",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "Asterisk: Service response time is too high",
+            "uuid": "c04cc187737a4d5b9cac88e1f8b2ceae",
+            "expression": "min(/Asterisk by HTTP/net.tcp.service.perf[\"tcp\",\"{$AMI.HOST}\",\"{$AMI.PORT}\"],5m)>{$AMI.RESPONSE_TIME.MAX.WARN}",
+            "priority": "WARNING"
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "Service status",
+        "uuid": "19cfc33d21b34e84b6b8711817867df4",
+        "key": "net.tcp.service[\"tcp\",\"{$AMI.HOST}\",\"{$AMI.PORT}\"]",
+        "type": "SIMPLE",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "availability"
+              }
+            ],
+            "name": "Asterisk: Service is down",
+            "uuid": "3de157caa4f34f288bfa42008338b618",
+            "expression": "last(/Asterisk by HTTP/net.tcp.service[\"tcp\",\"{$AMI.HOST}\",\"{$AMI.PORT}\"])=0",
+            "priority": "AVERAGE"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/Telephony"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$AMI.HOST}",
+        "type": "TEXT",
+        "value": "",
+        "description": "The hostname or IP address of the Asterisk Manager API host."
+      },
+      {
+        "macro": "{$AMI.PORT}",
+        "type": "TEXT",
+        "value": "5038",
+        "description": "AMI port number for checking service availability."
+      },
+      {
+        "macro": "{$AMI.QUEUE_CALLERS.MAX.WARN}",
+        "type": "TEXT",
+        "value": "10",
+        "description": "The maximum number of callers in a queue for trigger expression."
+      },
+      {
+        "macro": "{$AMI.RESPONSE_TIME.MAX.WARN}",
+        "type": "TEXT",
+        "value": "10s",
+        "description": "The Asterisk Manager API page maximum response time in seconds for trigger expression."
+      },
+      {
+        "macro": "{$AMI.SECRET}",
+        "type": "SECRET_TEXT",
+        "value": "",
+        "description": "The Asterisk Manager secret."
+      },
+      {
+        "macro": "{$AMI.TRUNK_ACTIVE_CHANNELS.MAX.WARN}",
+        "type": "TEXT",
+        "value": "28",
+        "description": "The maximum number of busy channels of a trunk for trigger expression."
+      },
+      {
+        "macro": "{$AMI.TRUNK_ACTIVE_CHANNELS_TOTAL.MAX.WARN:\"IAX\"}",
+        "type": "TEXT",
+        "value": "28",
+        "description": "The total maximum number of busy channels of IAX trunks for trigger expression."
+      },
+      {
+        "macro": "{$AMI.TRUNK_ACTIVE_CHANNELS_TOTAL.MAX.WARN:\"PJSIP\"}",
+        "type": "TEXT",
+        "value": "28",
+        "description": "The total maximum number of busy channels of PJSIP trunks for trigger expression."
+      },
+      {
+        "macro": "{$AMI.TRUNK_ACTIVE_CHANNELS_TOTAL.MAX.WARN:\"SIP\"}",
+        "type": "TEXT",
+        "value": "28",
+        "description": "The total maximum number of busy channels of SIP trunks for trigger expression."
+      },
+      {
+        "macro": "{$AMI.TRUNK_REGEXP}",
+        "type": "TEXT",
+        "value": "trunk",
+        "description": "The regexp for the identification of trunk peers."
+      },
+      {
+        "macro": "{$AMI.URL}",
+        "type": "TEXT",
+        "value": "http://asterisk:8088/asterisk/rawman",
+        "description": "The Asterisk Manager API URL in the format `<scheme>://<host>:<port>/<prefix>/rawman`."
+      },
+      {
+        "macro": "{$AMI.USERNAME}",
+        "type": "TEXT",
+        "value": "zabbix",
+        "description": "The Asterisk Manager name."
+      },
+      {
+        "macro": "{$HTTP.TLS.VERIFY}",
+        "type": "TEXT",
+        "value": "full",
+        "description": "TLS certificate verification for JavaScript preprocessing: \"none\" - disabled, \"peer\" - verify the certificate chain and expiration, \"full\" - full verification. Any other value enables full verification. To override the setting for this template only, define the macro with the context \"Asterisk\", e.g. {$HTTP.TLS.VERIFY:\"Asterisk\"}."
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "voip"
+      },
+      {
+        "tag": "subclass",
+        "value": "communication"
+      },
+      {
+        "tag": "target",
+        "value": "asterisk"
+      }
+    ],
+    "name": "Asterisk by HTTP",
+    "uuid": "0f1d7c44635f49ae82581f4d73d8865a",
+    "template": "Asterisk by HTTP"
+  }
+]

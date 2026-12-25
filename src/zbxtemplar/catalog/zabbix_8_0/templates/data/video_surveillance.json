@@ -1,0 +1,603 @@
+[
+  {
+    "items": [
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Boot loader released date",
+        "uuid": "f60489673af44e2c8bf9ff5595197c11",
+        "key": "hikvision_cam.boot_released_date",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Boot loader version",
+        "uuid": "986f8099dc5743f8b156bf3feba6d82e",
+        "key": "hikvision_cam.boot_version",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "SOFTWARE_APP_E"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "cpu"
+          }
+        ],
+        "name": "CPU utilization",
+        "uuid": "5508de746aee42daa6ebfe5f786e6c7d",
+        "key": "hikvision_cam.cpu.util",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "Hikvision: High CPU utilization",
+            "uuid": "6821d93e7b7149b39122c30b423b247e",
+            "expression": "min(/Hikvision camera by HTTP/hikvision_cam.cpu.util,5m)>{$CPU.UTIL.CRIT}",
+            "priority": "WARNING",
+            "description": "The CPU utilization is too high. The system might be slow to respond."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Current device time",
+        "uuid": "7b13fb60eb5e4396a6cd9c53984e3ff7",
+        "key": "hikvision_cam.current_device_time",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Device description",
+        "uuid": "a73fc54ce9d549f1a1aac9a97e9b010f",
+        "key": "hikvision_cam.device_description",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "NOTES"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Device ID",
+        "uuid": "11cb84e621f14fcba27c2537e86c52dd",
+        "key": "hikvision_cam.device_id",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Device location",
+        "uuid": "5108d06c86a74f3a8cdd96fb691bbf89",
+        "key": "hikvision_cam.device_location",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "LOCATION"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Device name",
+        "uuid": "7646b1caf14b408d8e862bdd906c2fdb",
+        "key": "hikvision_cam.device_name",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "NAME"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Device type",
+        "uuid": "4831adc97804405981ec914419226481",
+        "key": "hikvision_cam.device_type",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "TYPE"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Encoder released date",
+        "uuid": "9136b5434eb742ec9d535db747a32805",
+        "key": "hikvision_cam.encoder_released_date",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "SOFTWARE_APP_D"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Encoder version",
+        "uuid": "9f1b9add799544249cb311220a602a99",
+        "key": "hikvision_cam.encoder_version",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "SOFTWARE_APP_C"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Firmware released date",
+        "uuid": "f52a829f48a64e7189a73f65a058e8c5",
+        "key": "hikvision_cam.firmware_released_date",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "SOFTWARE_APP_B"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Firmware version",
+        "uuid": "f7d1dbcf297a48ca93626cddc0903c26",
+        "key": "hikvision_cam.firmware_version",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "Hikvision: Version has changed",
+            "uuid": "49bf596950cb4a85aaba2f9e7845e507",
+            "expression": "last(/Hikvision camera by HTTP/hikvision_cam.firmware_version,#1)<>last(/Hikvision camera by HTTP/hikvision_cam.firmware_version,#2) and length(last(/Hikvision camera by HTTP/hikvision_cam.firmware_version))>0",
+            "priority": "INFO",
+            "description": "Hikvision camera version has changed. Acknowledge to close the problem manually."
+          }
+        ],
+        "inventory_link": "SOFTWARE_APP_A"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get device info",
+        "uuid": "e15e8ec0ea834bf086d043a716d58fe1",
+        "key": "hikvision_cam.get_info",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Get device info: Login status",
+        "uuid": "bfa9f03fe04e42338896a022b58dcc5f",
+        "key": "hikvision_cam.get_info.login_status",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get system status",
+        "uuid": "d4a36163b5e74b90a8568646da57b701",
+        "key": "hikvision_cam.get_status",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Get system status: Login status",
+        "uuid": "18ed282667a644ccb5bbf66f1e18c568",
+        "key": "hikvision_cam.get_status.login_status",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "raw"
+          }
+        ],
+        "name": "Get streaming channels",
+        "uuid": "5bc8180ac938412a9f1a3df3dba2b116",
+        "key": "hikvision_cam.get_streaming",
+        "type": "HTTP_AGENT",
+        "value_type": "TEXT",
+        "history": "0",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Get streaming channels: Login status",
+        "uuid": "5bd41755ff26422b81392ebf576b88f7",
+        "key": "hikvision_cam.get_streaming.login_status",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Hardware version",
+        "uuid": "f27444f5950e4421a5cff6b103e00269",
+        "key": "hikvision_cam.hardware_version",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "network"
+          }
+        ],
+        "name": "MACaddress",
+        "uuid": "6a1eb33e849a4e9ea75d3e577738ae77",
+        "key": "hikvision_cam.mac_address",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "MACADDRESS_A"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "memory"
+          }
+        ],
+        "name": "Memory utilization",
+        "uuid": "768dcd3de9294926a9633ea4284e832b",
+        "key": "hikvision_cam.memory.usage",
+        "type": "DEPENDENT",
+        "value_type": "FLOAT",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "performance"
+              }
+            ],
+            "name": "Hikvision: High memory utilization",
+            "uuid": "2a84a9260aca4b6589c675ba71f303d6",
+            "expression": "min(/Hikvision camera by HTTP/hikvision_cam.memory.usage,5m)>{$MEMORY.UTIL.MAX}",
+            "priority": "AVERAGE",
+            "description": "The system is running out of free memory."
+          }
+        ]
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Model",
+        "uuid": "09ba0cca5d91448cb90c4c54369e3299",
+        "key": "hikvision_cam.model",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "MODEL"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Serial number",
+        "uuid": "254c8dc6eed74fee8d4fc51c60adc18f",
+        "key": "hikvision_cam.serial_number",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "Hikvision: Camera has been replaced",
+            "uuid": "e778d65b3805447ebcad4a2505a240db",
+            "expression": "last(/Hikvision camera by HTTP/hikvision_cam.serial_number,#1)<>last(/Hikvision camera by HTTP/hikvision_cam.serial_number,#2) and length(last(/Hikvision camera by HTTP/hikvision_cam.serial_number))>0",
+            "priority": "INFO",
+            "description": "Camera serial number has changed. Acknowledge to close the problem manually."
+          }
+        ],
+        "inventory_link": "SERIALNO_A"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Supported beep",
+        "uuid": "58444617db91471d9fc0efcc5653b471",
+        "key": "hikvision_cam.support_beep",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Supported video loss",
+        "uuid": "63b4488b33544748a22f91e8aef102e8",
+        "key": "hikvision_cam.support_video_loss",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "System contact",
+        "uuid": "d95b3e2c614c46b685f0499841728a8d",
+        "key": "hikvision_cam.system_contact",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d",
+        "inventory_link": "CONTACT"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Telecontrol ID",
+        "uuid": "40d3bbe8f7e1468894f0f3627036ffc7",
+        "key": "hikvision_cam.telecontrol_id",
+        "type": "DEPENDENT",
+        "value_type": "CHAR",
+        "history": "90d",
+        "trends": "365d"
+      },
+      {
+        "tags": [
+          {
+            "tag": "component",
+            "value": "system"
+          }
+        ],
+        "name": "Uptime",
+        "uuid": "5d9feea16620491588067fcb088ac4ec",
+        "key": "hikvision_cam.uptime",
+        "type": "DEPENDENT",
+        "value_type": "UNSIGNED",
+        "history": "90d",
+        "trends": "0",
+        "triggers": [
+          {
+            "tags": [
+              {
+                "tag": "scope",
+                "value": "notice"
+              }
+            ],
+            "name": "Hikvision: Camera has been restarted",
+            "uuid": "4f57e1a126bf4ad3b621f037084ba6bc",
+            "expression": "last(/Hikvision camera by HTTP/hikvision_cam.uptime)<10m",
+            "priority": "INFO",
+            "description": "Uptime is less than 10 minutes."
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "name": "Templates/Video surveillance"
+      }
+    ],
+    "macros": [
+      {
+        "macro": "{$CPU.UTIL.CRIT}",
+        "type": "TEXT",
+        "value": "90"
+      },
+      {
+        "macro": "{$HIKVISION_ISAPI_HOST}",
+        "type": "TEXT",
+        "value": "",
+        "description": "The hostname or IP address of the Hikvision ISAPI host."
+      },
+      {
+        "macro": "{$HIKVISION_ISAPI_PORT}",
+        "type": "TEXT",
+        "value": "80",
+        "description": "ISAPI port on device"
+      },
+      {
+        "macro": "{$HIKVISION_MAIN_CHANNEL_ID}",
+        "type": "TEXT",
+        "value": "101",
+        "description": "Main video stream ID"
+      },
+      {
+        "macro": "{$HIKVISION_STREAM_HEIGHT}",
+        "type": "TEXT",
+        "value": "1080",
+        "description": "Main video stream image height"
+      },
+      {
+        "macro": "{$HIKVISION_STREAM_WIDTH}",
+        "type": "TEXT",
+        "value": "1920",
+        "description": "Main video stream image width"
+      },
+      {
+        "macro": "{$MEMORY.UTIL.MAX}",
+        "type": "TEXT",
+        "value": "95"
+      },
+      {
+        "macro": "{$PASSWORD}",
+        "type": "SECRET_TEXT",
+        "value": ""
+      },
+      {
+        "macro": "{$USER}",
+        "type": "TEXT",
+        "value": "admin"
+      }
+    ],
+    "tags": [
+      {
+        "tag": "class",
+        "value": "hardware"
+      },
+      {
+        "tag": "subclass",
+        "value": "monitoring"
+      },
+      {
+        "tag": "target",
+        "value": "hikvision"
+      }
+    ],
+    "name": "Hikvision camera by HTTP",
+    "uuid": "cea75cd3efec4a98bb300cad540fbb6c",
+    "template": "Hikvision camera by HTTP"
+  }
+]

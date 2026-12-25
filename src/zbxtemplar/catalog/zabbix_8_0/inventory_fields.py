@@ -1,0 +1,1 @@
+from zbxtemplar.catalog.zabbix_7_4.inventory_fields import InventoryField as InventoryField

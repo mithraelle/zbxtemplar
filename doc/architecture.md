@@ -52,16 +52,25 @@ This is a fail-fast validation model, not an atomic rollback system. See [Securi
 
 ## Versioned Catalog
 
-Zabbix ships vocabularies that drift between releases: the set of trigger functions grows, inventory fields are added, media type and user role names change. The core packages (`zbxtemplar.zabbix`, `zbxtemplar.decree`) hold only version-agnostic schema — wire-protocol enums, base classes, the DSL engine. Everything that depends on a specific Zabbix release lives under a versioned path:
+Zabbix ships vocabularies that drift between releases: the set of trigger functions grows, inventory fields are added, media type and user role names change. The core packages (`zbxtemplar.zabbix`, `zbxtemplar.decree`) hold the shared schema — wire-protocol enums, base classes, the DSL engine. The vocabulary of a specific Zabbix release lives under a versioned path:
 
 ```
-zbxtemplar.catalog.zabbix_7_4
+zbxtemplar.catalog.zabbix_X_Y       (zabbix_7_4, zabbix_8_0)
     ├── MediaType, UserRole, InventoryField
-    └── functions/      (trigger function wrappers)
+    ├── functions/      (trigger function wrappers)
+    └── templates/      (templates shipped with Zabbix)
 ```
 
-Upgrading to a later Zabbix version is a one-line change in authoring modules — swap `zabbix_7_4` for the newer path. The core code does not import from `catalog`; the dependency points one way only (catalog → core).
+To move an authoring module to a later Zabbix version, swap `zabbix_7_4` for the newer path. The paths and class names stay the same, but a constant that Zabbix renamed or removed raises `AttributeError` and has to be updated. The core code does not import from `catalog`; the dependency points one way only (catalog → core).
 
 For typed extension points (e.g. `InventoryField`), the core declares an empty placeholder `StrEnum` and the catalog ships a subclass that adds the members. Setters accept the base type and the versioned members satisfy `isinstance`, so argument signatures stay strictly typed without coupling the core to a specific release.
 
-Only **Zabbix 7.4** is shipped today. Additional versions are added as new `catalog.zabbix_X_Y` subpackages.
+**Zabbix 7.4** and **8.0** are shipped today. Additional versions are added as new `catalog.zabbix_X_Y` subpackages.
+
+When a release changes the configuration objects themselves, the module base class is versioned too. Zabbix 8.0 stores SAML certificates in its database, so a decree that sets them imports its base class from `zbxtemplar.zabbix_8_0`:
+
+```python
+from zbxtemplar.zabbix_8_0 import DecreeModule
+```
+
+`zbxtemplar.modules` remains the default for everything else. `zbxtemplar-exec` and `zbxtemplar-inquest` detect the server version themselves.
