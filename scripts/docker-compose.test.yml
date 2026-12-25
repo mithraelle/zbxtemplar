@@ -19,7 +19,7 @@ services:
       retries: 30
 
   zabbix-db-init:
-    image: zabbix/zabbix-server-mysql:alpine-7.4-latest
+    image: zabbix/zabbix-server-mysql:alpine-${ZBX_TEST_VERSION:-7.4}-latest
     command: init_db_only
     environment: &zabbix_db_env
       DB_SERVER_HOST: mysql
@@ -31,7 +31,7 @@ services:
         condition: service_healthy
 
   zabbix-server:
-    image: zabbix/zabbix-server-mysql:alpine-7.4-latest
+    image: zabbix/zabbix-server-mysql:alpine-${ZBX_TEST_VERSION:-7.4}-latest
     environment:
       <<: *zabbix_db_env
     depends_on:
@@ -39,7 +39,7 @@ services:
         condition: service_completed_successfully
 
   zabbix-web:
-    image: zabbix/zabbix-web-nginx-mysql:alpine-7.4-latest
+    image: zabbix/zabbix-web-nginx-mysql:alpine-${ZBX_TEST_VERSION:-7.4}-latest
     environment:
       <<: *zabbix_db_env
       ZBX_SERVER_HOST: zabbix-server

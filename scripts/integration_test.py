@@ -2,7 +2,7 @@
 Integration test: generate sample artifacts, apply to a clean Zabbix instance.
 
 Usage:
-    python scripts/integration_test.py [--no-docker] [--keep]
+    python scripts/integration_test.py [--version 8.0] [--no-docker] [--keep]
 
 Requires: Docker with Compose v2 plugin, zbxtemplar and zbxtemplar-exec installed.
 Generated artifacts are written to examples/ and referenced by examples/sample_scroll.yml.
@@ -134,7 +134,13 @@ def main():
                         help="Tear down the test environment and exit")
     parser.add_argument("--keep", action="store_true",
                         help="Keep the test environment running after execution")
+    parser.add_argument("--version",
+                        help="Zabbix version to start, e.g. 8.0 (default: ZBX_TEST_VERSION or 7.4); "
+                             "no effect with --no-docker")
     args = parser.parse_args()
+
+    if args.version:
+        os.environ["ZBX_TEST_VERSION"] = args.version
 
     if args.down:
         docker_down()
