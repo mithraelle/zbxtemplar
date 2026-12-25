@@ -34,6 +34,7 @@ class ItemType(StrEnum):
     SNMP_AGENT = "SNMP_AGENT"
     ITEM_TYPE_SCRIPT = "SCRIPT"
     ITEM_TYPE_BROWSER = "BROWSER"
+    TELEMETRY_QUERY = "TELEMETRY_QUERY"  # Zabbix 8.0+
 
 
 class ValueType(StrEnum):
@@ -45,6 +46,7 @@ class ValueType(StrEnum):
     UNSIGNED = "UNSIGNED"
     TEXT = "TEXT"
     BINARY = "BINARY"
+    JSON = "JSON"  # Zabbix 8.0+
 
 
 class Item(ZbxEntity, WithTags):
