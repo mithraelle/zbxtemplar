@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-from zbxtemplar.decree.UserGroup import GuiAccess, Permission, PermissionGroup, UsersStatus
+from zbxtemplar.decree.UserGroup import GuiAccess, Permission, PermissionGroup, UserGroup, UsersStatus
 from zbxtemplar.inquest import Diff, RawDiff, SchemaDiff, render
 from zbxtemplar.zabbix import HostGroup, TriggerPriority
 from zbxtemplar.modules import APIContext, Context
@@ -162,6 +162,23 @@ def test_entity_compare(show):
         "",
         LEGEND, "",
     ])
+
+
+def _undeclared_gui_access(remote_value):
+    local, remote = Context(), APIContext(api=None)
+    local._user_groups = {"Ops": UserGroup("Ops")}
+    remote._user_groups = {"Ops": UserGroup("Ops", remote_value, UsersStatus.ENABLED)}
+    return SchemaDiff().compare(local, remote)
+
+
+def test_undeclared_gui_access_at_default_is_not_drift():
+    assert _undeclared_gui_access(GuiAccess.DEFAULT) == []
+
+
+def test_undeclared_gui_access_changed_on_remote_is_drift():
+    assert _undeclared_gui_access(GuiAccess.INTERNAL) == [
+        Diff("user_group.Ops.gui_access", None, GuiAccess.INTERNAL),
+    ]
 
 
 def test_list_added_and_removed(show):

@@ -28,9 +28,10 @@ class UserGroupOperation(Executor):
         log.lookup_end("user_groups", count=len(existing))
 
         for ug in self._spec:
-            gui = ug.gui_access or GuiAccess.DEFAULT
-            params = {"name": ug.name, "gui_access": GuiAccess(gui).api}
+            params = {"name": ug.name}
 
+            if ug.gui_access is not None:
+                params["gui_access"] = GuiAccess(ug.gui_access).api
             if ug.users_status is not None:
                 params["users_status"] = UsersStatus(ug.users_status).api
 

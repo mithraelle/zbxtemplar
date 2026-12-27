@@ -66,6 +66,12 @@ def test_updates_existing_user_group():
     api.usergroup.create.assert_not_called()
 
 
+def test_undeclared_gui_access_is_not_sent():
+    api = _api(existing_ugroups=[{"usrgrpid": "99", "name": "Ops Team"}])
+    UserGroupOperation(_groups({"name": "Ops Team"}), api).execute()
+    api.usergroup.update.assert_called_once_with(usrgrpid="99")
+
+
 def test_unknown_host_group_raises():
     api = _api()
     op = UserGroupOperation(_groups({

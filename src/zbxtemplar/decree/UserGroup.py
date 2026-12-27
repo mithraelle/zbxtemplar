@@ -53,6 +53,7 @@ class UserGroup(DecreeEntity):
     gui_access: GuiAccess | None = field(
         str_type="GuiAccess",
         description="GUI access mode: DEFAULT, INTERNAL, LDAP, or DISABLED.",
+        api_default="DEFAULT",
     )
     users_status: UsersStatus | None = field(
         str_type="UsersStatus",
