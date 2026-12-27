@@ -73,6 +73,17 @@ group.link_template_group("My Templates", Permission.READ)
 
 `Permission`: `NONE`, `READ`, `READ_WRITE`. Both name strings and `HostGroup` / `TemplateGroup` objects from `--context` are accepted.
 
+`Permission.NONE` explicitly denies access to that group. It is not the same as having no permission entry.
+
+To remove all permissions, declare an empty list:
+
+```python
+group.clear_host_groups()
+group.clear_template_groups()
+```
+
+Deleting the last `link_host_group()` call is not enough: the list is then no longer declared, and Zabbix keeps the old permissions. If a loop may link nothing, call `clear_host_groups()` before it. See [how user groups are applied](./executor.md#apply-decree-user_group).
+
 ## Users, Media, Tokens
 
 ```python
@@ -107,6 +118,8 @@ user.set_token(
 ```
 
 `store_at` is required (no accidental leaks to stdout); writing to an existing file is refused unless `force=True`.
+
+On a fresh Zabbix 8.0 install, only `Super admin role` has API access by default. For any other token owner, first enable API access in the role under **Users > User roles**; otherwise the token is created but every call is rejected.
 
 ## SAML JIT Provisioning
 

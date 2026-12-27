@@ -31,6 +31,10 @@ group.link_host_group("Linux servers", Permission.READ)
 group.link_host_group(self.context.get_host_group("Prod"), Permission.READ_WRITE)
 group.link_template_group("My Templates", Permission.READ)
 # Permission: NONE, READ, READ_WRITE
+
+group.clear_host_groups()      # remove all host group permissions
+group.clear_template_groups()  # remove all template group permissions
+# nothing linked and nothing cleared: existing permissions are kept
 ```
 
 ## Users

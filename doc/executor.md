@@ -99,6 +99,30 @@ Per-host keys fully replace defaults (no merging of individual fields). A host e
 
 PSK secrets are write-only in Zabbix (the API never returns them), so PSK-mode hosts are always updated to prevent drift. Use `${ENV_VAR}` for PSK values to keep them out of committed files.
 
+#### Apply: Decree `user_group`
+
+Groups are matched by name: a missing group is created, an existing one is updated.
+
+```yaml
+user_group:
+  - name: Operations
+    gui_access: INTERNAL
+    host_groups:
+      - name: Linux servers
+        permission: READ
+    template_groups: []
+```
+
+On an existing group, only the fields you declare are changed. Permission lists are replaced as a whole:
+
+| YAML | Result in Zabbix |
+|---|---|
+| no `host_groups` key | host group permissions stay as they are |
+| `host_groups: []` | all host group permissions are removed |
+| `host_groups: [...]` | exactly these permissions remain |
+
+`template_groups` works the same way, independently of `host_groups`.
+
 #### Apply: Decree `add_user`
 
 Token provisioning is configured inside each user in the `add_user` list. To issue a token for a user the decree does not manage, use [`set_token`](#set_token) instead:
@@ -153,7 +177,7 @@ saml:
 
 During apply, the executor resolves referenced roles, user groups, and media types by name. It creates the SAML user directory when missing, updates the existing SAML directory when present, and enables SAML authentication through `authentication.update`.
 
-**Note on JIT Deprovisioning:** When SAML JIT provisioning is enabled, Zabbix requires you to specify a `disabled_user_group` where deprovisioned SAML users will be placed. You must ensure that this target Zabbix user group is actually configured with its GUI access explicitly disabled (`gui_access: DISABLED`) or its member users disabled (`users_status: DISABLED`) in order to effectively prevent logins.
+**Note on JIT Deprovisioning:** When SAML JIT provisioning is enabled, Zabbix requires you to specify a `disabled_user_group` where deprovisioned SAML users will be placed. For a real lockout, declare that group with `users_status: DISABLED`. `gui_access: DISABLED` alone blocks frontend login, but API tokens keep working.
 
 #### Apply: Scroll
 

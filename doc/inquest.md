@@ -53,6 +53,8 @@ zbxtemplar-inquest --token "$ZABBIX_TOKEN" raw decree.yml
 
 Same comparison, but quietly skips fields that the YAML doesn't set and that Zabbix has filled in with its documented default. Use this mode to focus on real drift; use `raw` when you want to see absolutely everything.
 
+A field the YAML doesn't set is still reported when its live value differs from the Zabbix default. For user groups, applying again does not clear such a difference, because `zbxtemplar-exec` leaves undeclared fields unchanged. Declare the field, either with the live value to accept it or with the value you want.
+
 ```bash
 zbxtemplar-inquest --token "$ZABBIX_TOKEN" schema decree.yml
 ```
@@ -67,6 +69,13 @@ zbxtemplar-inquest --token "$ZABBIX_TOKEN" schema decree.yml
 - host encryption
 - SAML directory
 - templates
+
+For a user group, the comparison covers `gui_access`, `users_status`, and host
+and template group permissions. Debug mode, MFA, the user directory, and tag
+filters are not compared.
+
+A user group that is only named by a user, or a template that is only linked to
+a host, is checked for existence. Its settings are not compared.
 
 For a template, the comparison covers its groups, macros, tags, and items —
 including each item's key, type, value type, history and trends, tags, and
@@ -100,7 +109,7 @@ Status tags:
 
 | Tag     | Meaning                                         |
 | ------- | ----------------------------------------------- |
-| `OK`    | Entity matches                                  |
+| `OK`    | Entity matches, or exists if it is only referenced |
 | `DIFF`  | Entity exists on both sides; some fields differ |
 | `MISS`  | Declared locally, not found on remote           |
 | `EXTRA` | Present on remote, not declared locally         |
