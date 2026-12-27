@@ -9,6 +9,7 @@ set_macro:
 apply:
   - sample_templates.yml
   - sample_hosts.yml
+  - test_mediatype.yml
 decree:
   - sample_user_group.yml
   - sample_set_user.yml

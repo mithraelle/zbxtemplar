@@ -63,6 +63,7 @@ def generate(v8):
         "--context", str(EXAMPLES / "sample_global_macro.yml"),
         "--context", str(EXAMPLES / "sample_templates.yml"),
         "--context", str(EXAMPLES / "sample_hosts.yml"),
+        "--context", str(EXAMPLES / "test_mediatype.yml"),
         "-o", str(EXAMPLES / "sample_decree.yml"),
         "--user-groups-output", str(EXAMPLES / "sample_user_group.yml"),
         "--users-output", str(EXAMPLES / "sample_set_user.yml"),

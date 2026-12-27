@@ -44,4 +44,5 @@ self.context.get_template("My Template")            # → Template
 self.context.get_host("my-host")                    # → Host
 self.context.get_macro("GLOBAL_MACRO")              # → Macro
 self.context.get_user_group("Ops Team")             # → UserGroup
+self.context.get_media_type("My Webhook")           # → str, the name itself
 ```

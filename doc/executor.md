@@ -55,7 +55,9 @@ zbxtemplar-exec apply config.yml --url ... --token ...
 
 #### Apply: Zabbix Export
 
-Imports Zabbix-native YAML through `configuration.import`.
+Imports Zabbix-native YAML through `configuration.import`: templates, hosts, their groups, and media types.
+
+`${ENV_VAR}` placeholders are not replaced in these files.
 
 #### Apply: Decree
 

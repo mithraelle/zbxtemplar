@@ -129,8 +129,9 @@ The registry exposes typed lookups that raise `ValueError` when the name is not 
 - `get_template(name)`
 - `get_host(name)`
 - `get_user_group(name)`
+- `get_media_type(name)` — returns the name itself
 
-These load rich domain objects, not plain name strings — so the returned template has its items, triggers, and groups available for inspection.
+The others load rich domain objects, not plain name strings — so the returned template has its items, triggers, and groups available for inspection.
 
 ### What Context does not validate
 
@@ -144,7 +145,7 @@ The honest framing: generation-time validation catches typos and missing referen
 
 ### Supported context YAML formats
 
-- `zabbix_export` — Zabbix-native YAML (templates, hosts, groups)
+- `zabbix_export` — Zabbix-native YAML (templates, hosts, groups, media types)
 - `set_macro` — global macros
 - `user_group` — user groups
 - `add_user` — users

@@ -85,7 +85,7 @@ description.
 Dashboards, graphs, and value maps are not compared, and neither are the
 templates a template links to. Declaring any of them is not reported as drift.
 
-Hosts are not compared.
+Hosts and media types are not compared.
 
 ## Output
 

@@ -1,0 +1,6 @@
+zabbix_export:
+  version: '7.4'
+  media_types:
+    - name: 'Test Media Type'
+      type: SCRIPT
+      script_name: do-notify

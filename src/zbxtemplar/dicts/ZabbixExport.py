@@ -39,6 +39,12 @@ class ZabbixExport(Schema):
         description="Graph definitions (raw dicts; typed deserialization pending).",
     )
 
+    media_types: list[dict] | None = field(
+        str_type="list[dict]",
+        type=list,
+        description="Media type definitions (raw dicts, imported as they are).",
+    )
+
     _OMIT_FROM_SCHEMA_DOCS = True
 
     @classmethod

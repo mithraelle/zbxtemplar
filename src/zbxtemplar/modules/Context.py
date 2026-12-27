@@ -39,6 +39,7 @@ class Context:
         self._host_groups = {}
         self._templates = {}
         self._hosts = {}
+        self._media_types: set[str] = set()
         self._user_groups = {}
         self._users: dict[str, User] = {}
         self._saml: SamlProvider | None = None
@@ -90,6 +91,12 @@ class Context:
             raise ValueError(f"Host '{name}' not found in context")
         return self._hosts[name]
 
+    def get_media_type(self, name: str) -> str:
+        """Check that a media type is in the context and return its name."""
+        if name not in self._media_types:
+            raise ValueError(f"Media type '{name}' not found in context")
+        return name
+
     def get_user_group(self, name: str) -> UserGroup:
         """Look up a user group by name."""
         if name not in self._user_groups:
@@ -137,6 +144,10 @@ class Context:
             h.groups = [self._host_groups.setdefault(g.name, g) for g in h.groups]
             h.templates = [self._reference(self._templates, tpl.name, tpl) for tpl in h.templates]
             self._upsert(self._hosts, h.name, h)
+        for m in zx.media_types or []:
+            if not isinstance(m, dict) or not m.get("name"):
+                raise ValueError("ZabbixExport.media_types: every entry needs a name")
+            self._media_types.add(m["name"])
 
     def _merge_decree(self, decree: Decree):
         for ug in decree.user_group or []:

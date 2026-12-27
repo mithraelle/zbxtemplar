@@ -28,3 +28,6 @@ add_user:
   role: User role
   groups:
   - No access to the frontend
+  medias:
+  - type: Test Media Type
+    sendto: test-recipient

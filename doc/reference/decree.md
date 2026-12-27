@@ -57,6 +57,7 @@ media.set_period("1-7,00:00-24:00")   # Zabbix time period string; default: all 
 media.set_state(False)                # disable the media; default: enabled
 
 user.add_media(MediaType.SLACK, "#alerts")
+user.add_media(self.context.get_media_type("My Webhook"), "ops-team")   # own media type from --context
 ```
 
 Common `MediaType` constants: EMAIL, SLACK, TELEGRAM, MS_TEAMS, MS_TEAMS_WORKFLOW,

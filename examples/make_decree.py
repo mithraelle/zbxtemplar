@@ -109,6 +109,7 @@ class SampleDecree(DecreeModule):
         # Built-in group, referenced but not declared: inquest must not report its settings.
         api_user = self.add_user("zbx-api", role="User role")
         api_user.link_group("No access to the frontend")
+        api_user.add_media(self.context.get_media_type("Test Media Type"), "test-recipient")
 
 
 if __name__ == "__main__":

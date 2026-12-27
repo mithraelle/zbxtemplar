@@ -174,10 +174,32 @@ class TestMultipleLoads:
         assert host.groups[0] is hg  # host still references the same object
 
 
+class TestMediaTypes:
+    def test_media_type(self, tmp_path):
+        p = tmp_path / "media.yml"
+        p.write_text("zabbix_export:\n  version: '7.4'\n  media_types:\n    - {name: Notify, type: SCRIPT}\n")
+        ctx = Context().load(str(p))
+        assert ctx.get_media_type("Notify") == "Notify"
+        with pytest.raises(ValueError, match="Media type 'Nope' not found in context"):
+            ctx.get_media_type("Nope")
+
+    def test_media_type_without_name_rejected(self, tmp_path):
+        p = tmp_path / "media.yml"
+        p.write_text("zabbix_export:\n  media_types:\n    - {type: SCRIPT}\n")
+        with pytest.raises(ValueError, match="every entry needs a name"):
+            Context().load(str(p))
+
+
 class TestUnknownFormat:
     def test_unknown_keys_rejected(self, tmp_path):
         p = tmp_path / "junk.yml"
         p.write_text("totally_bogus_key: 1\nanother_nonsense: 2\n")
+        with pytest.raises(ValueError, match="unknown format"):
+            Context().load(str(p))
+
+    def test_export_without_known_sections_rejected(self, tmp_path):
+        p = tmp_path / "empty.yml"
+        p.write_text("zabbix_export:\n  version: '7.4'\n")
         with pytest.raises(ValueError, match="unknown format"):
             Context().load(str(p))
 

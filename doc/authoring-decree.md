@@ -105,6 +105,14 @@ user.add_media(MediaType.SLACK, "#alerts")
 
 Common `MediaType` constants: `EMAIL`, `SLACK`, `TELEGRAM`, `MS_TEAMS`, `MS_TEAMS_WORKFLOW`, `PAGERDUTY`, `OPSGENIE`, `DISCORD`, `SMS`, `MATTERMOST`, `ROCKET_CHAT`, `PUSHOVER`, `VICTOROPS`. Full list in `zbxtemplar.catalog.zabbix_7_4.MediaType`.
 
+### Media types
+
+Media types have no Python API: apply their Zabbix export with `zbxtemplar-exec`.
+
+```python
+user.add_media(self.context.get_media_type("My Webhook"), "ops-team")   # from --context media_types.yml
+```
+
 ### API tokens
 
 Token provisioning has deliberate guardrails — see [Security & Safety](./security.md#token-provisioning-safety):

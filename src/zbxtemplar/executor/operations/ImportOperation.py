@@ -60,6 +60,7 @@ class ImportOperation(Executor):
         hg_ids = _ids(self._api.hostgroup, ctx._host_groups, "groupid")
         t_ids  = _ids(self._api.template, ctx._templates, "templateid")
         h_ids  = _ids(self._api.host, ctx._hosts, "hostid")
+        mt_ids = _ids(self._api.mediatype, ctx._media_types, "mediatypeid")
 
         for name in ctx._template_groups:
             log.entity_end("template_group", action="import", name=name, id=tg_ids.get(name))
@@ -69,6 +70,8 @@ class ImportOperation(Executor):
             log.entity_end("template", action="import", name=name, id=t_ids.get(name))
         for name in ctx._hosts:
             log.entity_end("host", action="import", name=name, id=h_ids.get(name))
+        for name in sorted(ctx._media_types):
+            log.entity_end("media_type", action="import", name=name, id=mt_ids.get(name))
 
     def execute(self):
         for path in self._spec:
