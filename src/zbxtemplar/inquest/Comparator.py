@@ -91,11 +91,10 @@ class Comparator:
                 lv = self._md5(lv)
             if not self._should_compare(lv, rv, field):
                 continue
-            if isinstance(lv, list):
-                if isinstance(field.policy, SubsetBy):
-                    diffs += self._compare_list_key(lv, rv, child, field.policy.key)
-                else:
-                    diffs += self._compare_list(child, lv, rv)
+            if isinstance(field.policy, SubsetBy):
+                diffs += self._compare_list_key(lv, rv, child, field.policy.key)
+            elif isinstance(lv, list):
+                diffs += self._compare_list(child, lv, rv)
             elif isinstance(lv, _SCALAR_TYPES):
                 if lv != rv:
                     diffs.append(Diff(child, lv, rv))

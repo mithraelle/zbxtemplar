@@ -181,6 +181,20 @@ def test_undeclared_gui_access_changed_on_remote_is_drift():
     ]
 
 
+def test_undeclared_permissions():
+    local, remote = Context(), APIContext(api=None)
+    local._user_groups = {"Ops": UserGroup("Ops")}
+    remote_group = UserGroup("Ops", GuiAccess.DEFAULT, UsersStatus.ENABLED)
+    remote_group.clear_host_groups().clear_template_groups()
+    remote._user_groups = {"Ops": remote_group}
+    assert SchemaDiff().compare(local, remote) == []
+
+    remote_group.link_host_group("Linux servers", Permission.READ)
+    assert SchemaDiff().compare(local, remote) == [
+        Diff("user_group.Ops.host_groups", None, ["Linux servers"]),
+    ]
+
+
 def test_list_added_and_removed(show):
     local = Context()
     local.load(str(FIXTURES_DIR / "sample_user_group.yml"))

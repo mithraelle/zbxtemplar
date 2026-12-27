@@ -35,9 +35,9 @@ class UserGroupOperation(Executor):
             if ug.users_status is not None:
                 params["users_status"] = UsersStatus(ug.users_status).api
 
-            if ug.host_groups:
+            if ug.host_groups is not None:
                 params["hostgroup_rights"] = self._resolve_rights(ug.host_groups, host_groups, "Host group")
-            if ug.template_groups:
+            if ug.template_groups is not None:
                 params["templategroup_rights"] = self._resolve_rights(ug.template_groups, template_groups, "Template group")
 
             if ug.name in existing:

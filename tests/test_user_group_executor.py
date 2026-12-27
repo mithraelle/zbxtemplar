@@ -72,6 +72,12 @@ def test_undeclared_gui_access_is_not_sent():
     api.usergroup.update.assert_called_once_with(usrgrpid="99")
 
 
+def test_empty_permissions_are_sent():
+    api = _api(existing_ugroups=[{"usrgrpid": "99", "name": "Ops Team"}])
+    UserGroupOperation(_groups({"name": "Ops Team", "host_groups": [], "template_groups": []}), api).execute()
+    api.usergroup.update.assert_called_once_with(usrgrpid="99", hostgroup_rights=[], templategroup_rights=[])
+
+
 def test_unknown_host_group_raises():
     api = _api()
     op = UserGroupOperation(_groups({

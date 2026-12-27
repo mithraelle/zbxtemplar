@@ -106,6 +106,18 @@ class EmptyDecree(DecreeModule):
         pass
 
 
+def test_cleared_permissions_are_exported():
+    assert UserGroup("Ops").to_dict() == {"name": "Ops"}
+
+    group = UserGroup("Ops").clear_host_groups().clear_template_groups()
+    group.link_template_group("Templates", Permission.READ)
+    assert group.to_dict() == {
+        "name": "Ops",
+        "host_groups": [],
+        "template_groups": [{"name": "Templates", "permission": "READ"}],
+    }
+
+
 def test_add_user_group_constructs_and_returns_user_group():
     module = EmptyDecree()
 
