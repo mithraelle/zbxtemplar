@@ -54,6 +54,7 @@ media = user.add_media(MediaType.EMAIL, "alice@example.com")
 media.set_severity([Severity.HIGH, Severity.DISASTER])
 # Severity: NOT_CLASSIFIED, INFORMATION, WARNING, AVERAGE, HIGH, DISASTER
 media.set_period("1-7,00:00-24:00")   # Zabbix time period string; default: all hours
+media.set_state(False)                # disable the media; default: enabled
 
 user.add_media(MediaType.SLACK, "#alerts")
 ```

@@ -81,6 +81,23 @@ def test_creates_user_with_medias():
     assert call["medias"][1]["sendto"] == "alerts@example.com"
 
 
+def test_media_state_is_sent():
+    api = _api()
+    api.user.create.return_value = {"userids": ["10"]}
+    UserOperation(_users({
+        "username": "zbx-service",
+        "role": "User role",
+        "medias": [
+            {"type": "PagerDuty", "sendto": "key", "active": "DISABLED"},
+            {"type": "Email", "sendto": "a@example.com", "active": "ENABLED"},
+        ],
+    }), api).execute()
+    assert api.user.create.call_args[1]["medias"] == [
+        {"mediatypeid": "5", "sendto": "key", "active": 1},
+        {"mediatypeid": "1", "sendto": "a@example.com", "active": 0},
+    ]
+
+
 def test_creates_user_with_token():
     api = _api()
     api.user.create.return_value = {"userids": ["20"]}

@@ -99,6 +99,7 @@ user.link_group(group)
 media = user.add_media(MediaType.EMAIL, "alice@example.com")
 media.set_severity([Severity.HIGH, Severity.DISASTER])
 media.set_period("1-7,00:00-24:00")
+media.set_state(False)                   # disable; media is enabled by default
 user.add_media(MediaType.SLACK, "#alerts")
 ```
 

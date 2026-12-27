@@ -18,6 +18,7 @@ add_user:
   medias:
   - type: Slack
     sendto: '1'
+    active: DISABLED
   token:
     name: monitoring-ro
     store_at: .secrets/monitoring-ro.token

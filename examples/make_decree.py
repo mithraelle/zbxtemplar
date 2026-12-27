@@ -43,7 +43,7 @@ class SampleDecree(DecreeModule):
             expires_at=Token.EXPIRES_NEVER,
             force=True,
         )
-        service.add_media(MediaType.SLACK, self.get_macro("TEMPLAR_GLOBAL_MACRO").value)
+        service.add_media(MediaType.SLACK, self.get_macro("TEMPLAR_GLOBAL_MACRO").value).set_state(False)
 
         duration_macro = self.add_macro("DEFAULT_DURATION_MACRO", "It's a time!")
 

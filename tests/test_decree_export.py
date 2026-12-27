@@ -2,7 +2,7 @@ import pytest
 import yaml
 
 from zbxtemplar.modules import DecreeModule, Context
-from zbxtemplar.decree import Token, UserGroup, GuiAccess, Permission, Severity
+from zbxtemplar.decree import Token, UserGroup, UserMedia, GuiAccess, Permission, Severity
 from zbxtemplar.catalog.zabbix_7_4 import MediaType, UserRole
 from zbxtemplar.decree.action_conditions import HostGroupCondition, HostTemplateCondition, HostMetadataCondition
 from tests.paths import REFERENCE_DIR
@@ -116,6 +116,12 @@ def test_cleared_permissions_are_exported():
         "host_groups": [],
         "template_groups": [{"name": "Templates", "permission": "READ"}],
     }
+
+
+def test_media_state_is_exported():
+    media = UserMedia("Slack", "#alerts")
+    assert media.set_state(False).to_dict() == {"type": "Slack", "sendto": "#alerts", "active": "DISABLED"}
+    assert media.set_state().to_dict() == {"type": "Slack", "sendto": "#alerts", "active": "ENABLED"}
 
 
 def test_add_user_group_constructs_and_returns_user_group():

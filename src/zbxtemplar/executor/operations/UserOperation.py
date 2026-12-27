@@ -45,6 +45,8 @@ class UserOperation(Executor):
                     if m.type not in media_types:
                         raise ValueError(f"Media type '{m.type}' not found in Zabbix")
                     media = {"mediatypeid": media_types[m.type], "sendto": m.sendto}
+                    if m.active is not None:
+                        media["active"] = m.active.api
                     if m.severity is not None:
                         media["severity"] = Severity.mask(m.severity)
                     if m.period is not None:

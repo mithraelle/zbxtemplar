@@ -69,6 +69,11 @@ class UserMedia(DecreeEntity):
         self.period = period
         return self
 
+    def set_state(self, enabled: bool = True):
+        """Enable or disable the media."""
+        self.active = ActiveStatus.ENABLED if enabled else ActiveStatus.DISABLED
+        return self
+
     def severity_to_list(self):
         return ",".join(self.severity)
 
