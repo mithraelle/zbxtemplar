@@ -106,6 +106,10 @@ class SampleDecree(DecreeModule):
         )
         host_encryption.set_psk(identity="zbxtemplar_psk", psk="${ZBX_ENCRYPTED_PSK}")
 
+        # Built-in group, referenced but not declared: inquest must not report its settings.
+        api_user = self.add_user("zbx-api", role="User role")
+        api_user.link_group("No access to the frontend")
+
 
 if __name__ == "__main__":
     import yaml

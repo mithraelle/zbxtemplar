@@ -67,6 +67,10 @@ add_user:
     store_at: .secrets/monitoring-ro.token
     expires_at: NEVER
   force_token: true
+- username: zbx-api
+  role: User role
+  groups:
+  - No access to the frontend
 actions:
 - eventsource: 0
   name: Test Action

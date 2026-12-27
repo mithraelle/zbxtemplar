@@ -44,6 +44,8 @@ class Comparator:
     def _compare_registry(self, label: str, local, remote) -> list[Diff]:
         diffs = self._compare_list(label, local.keys(), remote.keys())
         for name in local.keys() & remote.keys():
+            if getattr(local[name], "_reference_only", False):
+                continue
             diffs += self._compare_entity(local[name], remote[name], f"{label}.{name}")
         return diffs
 

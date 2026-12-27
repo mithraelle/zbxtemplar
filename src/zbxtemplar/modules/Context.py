@@ -99,9 +99,15 @@ class Context:
     @staticmethod
     def _upsert(registry: dict, key, obj):
         if key in registry:
-            registry[key].__dict__.update(obj.__dict__)
+            registry[key].__dict__.update(obj.__dict__, _reference_only=False)
         else:
             registry[key] = obj
+
+    @staticmethod
+    def _reference(registry: dict, key, obj):
+        """Register an entity known only by name, unless it is already there. Inquest checks only that it exists."""
+        obj._reference_only = True
+        return registry.setdefault(key, obj)
 
     def load(self, filename: str, api=None):
         """Load a YAML file. With ``api``, use the schema of that server's Zabbix version."""
@@ -129,7 +135,7 @@ class Context:
             self._upsert(self._templates, t.name, t)
         for h in zx.hosts or []:
             h.groups = [self._host_groups.setdefault(g.name, g) for g in h.groups]
-            h.templates = [self._templates.setdefault(tpl.name, tpl) for tpl in h.templates]
+            h.templates = [self._reference(self._templates, tpl.name, tpl) for tpl in h.templates]
             self._upsert(self._hosts, h.name, h)
 
     def _merge_decree(self, decree: Decree):
@@ -142,7 +148,7 @@ class Context:
         for u in decree.add_user or []:
             self._upsert(self._users, u.username, u)
             for name in u.groups or []:
-                self._user_groups.setdefault(name, UserGroup(name))
+                self._reference(self._user_groups, name, UserGroup(name))
         if decree.saml is not None:
             self._saml = decree.saml
         for enc in decree.encryption or []:

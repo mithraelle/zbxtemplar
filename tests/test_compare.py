@@ -7,7 +7,7 @@ from zbxtemplar.inquest import Diff, RawDiff, SchemaDiff, render
 from zbxtemplar.zabbix import HostGroup, TriggerPriority
 from zbxtemplar.modules import APIContext, Context
 
-from tests.paths import FIXTURES_DIR
+from tests.paths import FIXTURES_DIR, REFERENCE_DIR
 
 
 HEADER = "Checking declared state against zabbix.test (raw)"
@@ -192,6 +192,38 @@ def test_undeclared_permissions():
     remote_group.link_host_group("Linux servers", Permission.READ)
     assert SchemaDiff().compare(local, remote) == [
         Diff("user_group.Ops.host_groups", None, ["Linux servers"]),
+    ]
+
+
+def test_referenced_only_entities_are_checked_for_existence_only():
+    # The users file names the group, the hosts file links the template; neither declares it.
+    local = Context()
+    local.load(str(FIXTURES_DIR / "sample_set_user.yml"))
+    local.load(str(REFERENCE_DIR / "hosts.yml"))
+    full = Context()
+    full.load(str(FIXTURES_DIR / "sample_user_group.yml"))
+    full.load(str(REFERENCE_DIR / "templates.yml"))
+    remote = _mirror(local)
+    remote._user_groups = {"Templar Users": full.get_user_group("Templar Users")}
+    remote._templates = {"Test Template": full.get_template("Test Template")}
+    assert SchemaDiff().compare(local, remote) == []
+
+    remote._user_groups = {}
+    remote._templates = {}
+    assert SchemaDiff().compare(local, remote) == [
+        Diff("user_group", ["Templar Users"], None),
+        Diff("template", ["Test Template"], None),
+    ]
+
+
+def test_group_declared_after_reference_is_compared():
+    local = Context()
+    local.load(str(FIXTURES_DIR / "sample_set_user.yml"))
+    local.load(str(FIXTURES_DIR / "sample_user_group.yml"))
+    remote = _mirror(local)
+    remote._user_groups["Templar Users"].gui_access = GuiAccess.DISABLED
+    assert SchemaDiff().compare(local, remote) == [
+        Diff("user_group.Templar Users.gui_access", GuiAccess.INTERNAL, GuiAccess.DISABLED),
     ]
 
 
