@@ -37,6 +37,7 @@ The two module types exist because Zabbix mixes declarative and live-state objec
 ```python
 from zbxtemplar.modules import TemplarModule
 from zbxtemplar.zabbix import TriggerPriority, TemplateGroup, HostGroup, AgentInterface
+from zbxtemplar.zabbix.Item import ValueType
 from zbxtemplar.catalog.zabbix_7_4 import functions
 
 
@@ -49,7 +50,7 @@ class MyModule(TemplarModule):
         )
         threshold_macro = template.add_macro("THRESHOLD", alert_threshold, "Alert threshold")
 
-        item = template.add_item("CPU Usage", "system.cpu.util")
+        item = template.add_item("CPU Usage", "system.cpu.util", value_type=ValueType.FLOAT)
         template.add_trigger(
             name="High CPU",
             expression=functions.history.Last(item) > threshold_macro,
@@ -80,7 +81,7 @@ zbxtemplar-exec apply monitoring.yml \
 Install:
 
 ```bash
-pip install .
+pip install zbxtemplar
 ```
 
 Python 3.11+ is required. The install includes the generator (`zbxtemplar`), the executor (`zbxtemplar-exec`), and the inquest CLI (`zbxtemplar-inquest`).

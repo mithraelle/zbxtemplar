@@ -11,7 +11,7 @@ It is read-only — no changes are made to Zabbix.
 `zbxtemplar-inquest` ships with the base install:
 
 ```bash
-pip install .
+pip install zbxtemplar
 ```
 
 ## Authentication

@@ -3,7 +3,7 @@
 ## Installation
 
 ```bash
-pip install .
+pip install zbxtemplar
 ```
 
 `zbxtemplar` requires Python 3.11 or newer. The install provides both the generator (`zbxtemplar`) and the executor (`zbxtemplar-exec`).
@@ -15,6 +15,7 @@ Create a Python file with a `TemplarModule` subclass:
 ```python
 from zbxtemplar.modules import TemplarModule
 from zbxtemplar.zabbix import TriggerPriority, InventoryMode, TemplateGroup, HostGroup, AgentInterface
+from zbxtemplar.zabbix.Item import ValueType
 from zbxtemplar.catalog.zabbix_7_4 import functions, InventoryField
 
 
@@ -27,14 +28,14 @@ class MyModule(TemplarModule):
         )
         threshold_macro = template.add_macro("THRESHOLD", alert_threshold, "Alert threshold")
 
-        item = template.add_item("CPU Usage", "system.cpu.util")
+        item = template.add_item("CPU Usage", "system.cpu.util", value_type=ValueType.FLOAT)
         template.add_trigger(
             name="High CPU",
             expression=functions.history.Last(item) > threshold_macro,
             priority=TriggerPriority.HIGH,
         )
 
-        os_item = template.add_item("OS version", "system.sw.os")
+        os_item = template.add_item("OS version", "system.sw.os", value_type=ValueType.CHAR)
         os_item.set_inventory_link(InventoryField.OS)
 
         host = self.add_host("My Server", groups=[HostGroup("Linux Servers")])

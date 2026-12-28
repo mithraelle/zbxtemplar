@@ -14,7 +14,7 @@ It handles two broad cases:
 The executor ships with the base install:
 
 ```bash
-pip install .
+pip install zbxtemplar
 ```
 
 ## Authentication

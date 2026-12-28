@@ -20,6 +20,7 @@ The Zabbix UI is fine for a handful of hosts. The problem starts when monitoring
 ```python
 from zbxtemplar.modules import TemplarModule
 from zbxtemplar.zabbix import TriggerPriority, InventoryMode, TemplateGroup, HostGroup, AgentInterface
+from zbxtemplar.zabbix.Item import ValueType
 from zbxtemplar.catalog.zabbix_7_4 import functions, InventoryField
 
 
@@ -32,7 +33,7 @@ class MyModule(TemplarModule):
         )
         threshold = template.add_macro("THRESHOLD", alert_threshold, "Alert threshold")
 
-        cpu = template.add_item("CPU Usage", "system.cpu.util")
+        cpu = template.add_item("CPU Usage", "system.cpu.util", value_type=ValueType.FLOAT)
         template.add_trigger(
             name="High CPU",
             expression=functions.history.Last(cpu) > threshold,
@@ -199,12 +200,13 @@ Zabbix host inventory is a fixed set of ~70 asset-tracking fields (OS, hardware,
 
 ```python
 from zbxtemplar.zabbix import InventoryMode
+from zbxtemplar.zabbix.Item import ValueType
 from zbxtemplar.catalog.zabbix_7_4 import InventoryField
 
 host.set_inventory_mode(InventoryMode.AUTOMATIC)
 host.set_inventory(InventoryField.LOCATION, "DC1 Rack 12")
 
-os_item = template.add_item("OS version", "system.sw.os")
+os_item = template.add_item("OS version", "system.sw.os", value_type=ValueType.CHAR)
 os_item.set_inventory_link(InventoryField.OS)   # populated automatically
 ```
 
