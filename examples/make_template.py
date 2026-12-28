@@ -38,6 +38,7 @@ class SampleTemplate(TemplarModule):
         item2 = (template.add_item("Item 2", "item.test[2]", type=ItemType.ZABBIX_ACTIVE)
                  .add_tag("Service", "Testing 2"))
         item2.link_value_map(value_map)
+        item2.set_inventory_link(InventoryField.ASSET_TAG)
 
         item3 = (template.add_item("Item 3", "item.test[3]", type=ItemType.TRAP)
                  .add_tag("Service", "Testing 3"))

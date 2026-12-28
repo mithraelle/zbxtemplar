@@ -110,7 +110,7 @@ class Item(ZbxEntity, WithTags):
 
     def set_inventory_link(self, field: InventoryField) -> Self:
         """Use this item value to populate a host inventory field in automatic mode. Pass an `InventoryField` member from a versioned catalog."""
-        self.inventory_link = str(field)
+        self.inventory_link = str(field).upper()
         return self
 
     def set_delay(self, delay: str) -> Self:

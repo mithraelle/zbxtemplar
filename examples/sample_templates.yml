@@ -43,6 +43,7 @@ zabbix_export:
       trends: 365d
       valuemap:
         name: Test Map
+      inventory_link: ASSET_TAG
     - tags:
       - tag: Service
         value: Testing 3
