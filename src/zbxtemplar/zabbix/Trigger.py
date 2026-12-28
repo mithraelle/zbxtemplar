@@ -1,4 +1,4 @@
-from zbxtemplar.dicts.Schema import ApiStrEnum
+from zbxtemplar.dicts.Schema import ApiStrEnum, SchemaField
 from zbxtemplar.zabbix.ZbxEntity import ZbxEntity, WithTags
 from zbxtemplar.zabbix.trigger_expression import TriggerExpr
 
@@ -15,6 +15,17 @@ class TriggerPriority(ApiStrEnum):
 
 
 class Trigger(ZbxEntity, WithTags):
+    # Drives Comparator only; other declared fields are compared through _extra.
+    _SCHEMA = [
+        SchemaField("name", type=str),
+        SchemaField("expression", type=str),
+        SchemaField("priority", type=TriggerPriority),
+        SchemaField("description", type=str, api_default=""),
+        SchemaField("tags"),
+        SchemaField("status", type=str, api_default="ENABLED"),
+        SchemaField("recovery_mode", type=str, api_default="EXPRESSION"),
+    ]
+
     def __init__(self, name: str, expression: TriggerExpr,
                  priority: TriggerPriority = TriggerPriority.NOT_CLASSIFIED,
                  description: str | None = None, host: str = ""):
@@ -36,6 +47,7 @@ class Trigger(ZbxEntity, WithTags):
         obj.description = data.get("description")
         for t in data.get("tags", []):
             obj.add_tag(t["tag"], t.get("value", ""))
+        obj._load_rest(data)
         return obj
 
 

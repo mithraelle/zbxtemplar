@@ -66,9 +66,12 @@ class Item(ZbxEntity, WithTags):
         SchemaField("history", type=str),
         SchemaField("trends", type=str),
         SchemaField("inventory_link", type=str),
+        SchemaField("delay", type=str, api_default="1m"),
+        SchemaField("units", type=str, api_default=""),
+        SchemaField("description", type=str, api_default=""),
+        SchemaField("status", type=str, api_default="ENABLED"),
         SchemaField("tags"),
         SchemaField("triggers", policy=SubsetBy("name")),
-        SchemaField("valuemap", policy=FieldPolicy.IGNORE),
         SchemaField("interface_ref", policy=FieldPolicy.IGNORE),
     ]
 
@@ -147,6 +150,7 @@ class Item(ZbxEntity, WithTags):
             item.triggers.append(Trigger.from_dict(tr, host=host))
         if "inventory_link" in data:
             item.inventory_link = str(data["inventory_link"])
+        item._load_rest(data)
         return item
 
 

@@ -52,6 +52,18 @@ class ZbxEntity:
         self.name = name
         self.uuid = _make_uuid(uuid_seed or name)
 
+    def _load_rest(self, data: dict):
+        """Read the fields ``from_dict()`` did not: the ones in _SCHEMA as attributes, others into ``_extra`` for inquest."""
+        known = {f.key for f in self._SCHEMA}
+        self._extra = {}
+        for key, value in data.items():
+            if key in vars(self):
+                continue
+            if key in known:
+                setattr(self, key, value)
+            else:
+                self._extra[key] = value
+
     def to_dict(self, skip_uuid=False) -> dict[str, Any]:
         # Attributes starting with _ are internal-only (e.g. _host) and skipped here
         result = {}

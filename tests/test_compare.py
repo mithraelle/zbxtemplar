@@ -435,6 +435,57 @@ def test_template_multi_item_trigger_drift(show):
     ]
 
 
+def _template_with(item=None, trigger=None):
+    """A template read from an export, as both sides of inquest are."""
+    from zbxtemplar.zabbix.Template import Template
+
+    return Template.from_dict({
+        "name": "T", "template": "T", "groups": [{"name": "G"}],
+        "items": [{"name": "I", "key": "k", **(item or {}),
+                   "triggers": [{"name": "Tr", "expression": "last(/T/k)=1", **(trigger or {})}]}],
+    })
+
+
+_STEP = {"type": "MULTIPLIER", "parameters": ["8"]}
+
+
+@pytest.mark.parametrize("local, remote, field, values", [
+    ({}, {"item": {"delay": "5m"}}, "delay", (None, "5m")),
+    ({"item": {"delay": "30s"}}, {}, "delay", ("30s", "1m")),
+    ({"item": {"preprocessing": [_STEP]}}, {}, "preprocessing", ([_STEP], None)),
+    ({"item": {"valuemap": {"name": "A"}}}, {"item": {"valuemap": {"name": "B"}}},
+     "valuemap", ({"name": "A"}, {"name": "B"})),
+    ({}, {"trigger": {"status": "DISABLED"}}, "triggers[Tr].status", (None, "DISABLED")),
+    ({"trigger": {"manual_close": "YES"}}, {}, "triggers[Tr].manual_close", ("YES", None)),
+])
+def test_template_field_drift(local, remote, field, values):
+    ctx, api_ctx = _templates(_template_with(**local), _template_with(**remote))
+    expected = [Diff(f"template.T.items[k].{field}", *values)]
+    assert SchemaDiff().compare(ctx, api_ctx) == expected
+    assert RawDiff().compare(ctx, api_ctx) == expected
+
+
+@pytest.mark.parametrize("local, remote", [
+    ({"item": {"delay": "1m", "status": "ENABLED"}}, {}),  # an export leaves defaults out
+    ({"item": {"description": "a\nb\n"}}, {"item": {"description": "a\nb"}}),  # Zabbix trims text
+])
+def test_template_field_without_drift(local, remote):
+    ctx, api_ctx = _templates(_template_with(**local), _template_with(**remote))
+    assert SchemaDiff().compare(ctx, api_ctx) == []
+    assert RawDiff().compare(ctx, api_ctx) == []
+
+
+@pytest.mark.parametrize("local, remote", [
+    ({}, {"timeout": "5s"}),
+    ({"preprocessing": [{"type": "CHANGE_PER_SECOND"}]},
+     {"preprocessing": [{"type": "CHANGE_PER_SECOND", "error_handler": "DISCARD_VALUE"}]}),
+])
+def test_undeclared_field_without_known_default_is_reported_in_raw_only(local, remote):
+    ctx, api_ctx = _templates(_template_with(local), _template_with(remote))
+    assert SchemaDiff().compare(ctx, api_ctx) == []
+    assert len(RawDiff().compare(ctx, api_ctx)) == 1
+
+
 def test_action_filter_equal_all_shapes():
     from zbxtemplar.decree.Action import AutoregistrationAction
     from zbxtemplar.decree.action_conditions import (

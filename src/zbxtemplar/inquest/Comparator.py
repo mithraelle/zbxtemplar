@@ -8,6 +8,17 @@ from zbxtemplar.modules import Context, APIContext
 _SCALAR_TYPES = (str, int, float, bool, bytes, Enum, type(None))
 
 
+def _trim(value):
+    """Strip strings at any depth: Zabbix trims text on import."""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, dict):
+        return {k: _trim(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_trim(v) for v in value]
+    return value
+
+
 class Comparator:
     def _registries(self, ctx: Context, api_ctx: APIContext):
         return [
@@ -89,6 +100,8 @@ class Comparator:
             lv = local[key] if isinstance(local, dict) else getattr(local, key, None)
             rv = remote[key] if isinstance(remote, dict) else getattr(remote, key, None)
             child = f"{path}.{key}"
+            if rv is None and lv is not None:
+                rv = field.api_default  # an export leaves default values out
             if field.policy == FieldPolicy.MD5 and lv:
                 lv = self._md5(lv)
             if not self._should_compare(lv, rv, field):
@@ -98,11 +111,21 @@ class Comparator:
             elif isinstance(lv, list):
                 diffs += self._compare_list(child, lv, rv)
             elif isinstance(lv, _SCALAR_TYPES):
-                if lv != rv:
+                if _trim(lv) != _trim(rv):
                     diffs.append(Diff(child, lv, rv))
             else:
                 diffs += self._compare_entity(lv, rv, child)
+
+        l_extra, r_extra = getattr(local, "_extra", {}), getattr(remote, "_extra", {})
+        for key in sorted(l_extra.keys() | r_extra.keys()):
+            lv, rv = l_extra.get(key), r_extra.get(key)
+            if not self._same_extra(lv, rv):
+                diffs.append(Diff(f"{path}.{key}", lv, rv))
         return diffs
+
+    def _same_extra(self, local, remote) -> bool:
+        """Compare a field that has no SchemaField, so its Zabbix default is unknown."""
+        raise NotImplementedError
 
     @staticmethod
     def _md5(value: str) -> str:
@@ -121,6 +144,9 @@ class RawDiff(Comparator):
     def _should_compare(self, local, remote, field: SchemaField) -> bool:
         return True
 
+    def _same_extra(self, local, remote) -> bool:
+        return _trim(local) == _trim(remote)
+
 
 class SchemaDiff(Comparator):
     def _should_compare(self, local, remote, field: SchemaField) -> bool:
@@ -135,3 +161,13 @@ class SchemaDiff(Comparator):
             return False
         return True
 
+    def _same_extra(self, local, remote) -> bool:
+        """Only what is declared locally counts, at any depth."""
+        if local is None:
+            return True
+        if isinstance(local, dict):
+            return isinstance(remote, dict) and all(self._same_extra(v, remote.get(k)) for k, v in local.items())
+        if isinstance(local, list):
+            return (isinstance(remote, list) and len(local) == len(remote)
+                    and all(map(self._same_extra, local, remote)))
+        return _trim(local) == _trim(remote)

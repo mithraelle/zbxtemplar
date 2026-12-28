@@ -77,12 +77,12 @@ filters are not compared.
 A user group that is only named by a user, or a template that is only linked to
 a host, is checked for existence. Its settings are not compared.
 
-For a template, the comparison covers its groups, macros, tags, and items —
-including each item's key, type, value type, history and trends, tags, and
-triggers. Triggers are compared by name, on their expression, severity, and
-description.
+For a template, the comparison covers its groups, macros, tags, items, and
+triggers, including the fields you set as plain attributes, such as
+`preprocessing` or `snmp_oid`. In `schema` mode, such a field is compared only
+if you declare it; `raw` also reports the ones that are set only in Zabbix.
 
-Dashboards, graphs, and value maps are not compared, and neither are the
+Dashboards, graphs, and value map definitions are not compared, and neither are the
 templates a template links to. Declaring any of them is not reported as drift.
 
 Hosts and media types are not compared.
