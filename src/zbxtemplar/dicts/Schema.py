@@ -426,7 +426,8 @@ class Schema:
 
         if "zabbix_export" in data:
             inner = data["zabbix_export"]
-            if isinstance(inner, dict) and {"hosts", "templates", "media_types"} & set(inner):
+            sections = {"hosts", "templates", "host_groups", "template_groups", "media_types"}
+            if isinstance(inner, dict) and sections & set(inner):
                 return ZabbixExport
 
         keys = set(data)

@@ -174,6 +174,17 @@ class TestMultipleLoads:
         assert host.groups[0] is hg  # host still references the same object
 
 
+class TestGroupsOnly:
+    @pytest.mark.parametrize("section, lookup", [
+        ("host_groups", "get_host_group"),
+        ("template_groups", "get_template_group"),
+    ])
+    def test_export_with_only_groups(self, tmp_path, section, lookup):
+        p = tmp_path / "groups.yml"
+        p.write_text(f"zabbix_export:\n  version: '7.4'\n  {section}:\n    - {{name: Prod}}\n")
+        assert getattr(Context().load(str(p)), lookup)("Prod").name == "Prod"
+
+
 class TestMediaTypes:
     def test_media_type(self, tmp_path):
         p = tmp_path / "media.yml"
