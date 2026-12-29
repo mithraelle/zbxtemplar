@@ -6,12 +6,13 @@
 ---
 
 ## Scroll
-Ordered deployment scroll: bootstrap, global macros, imports, and decree.
+Ordered deployment scroll: bootstrap, global macros, imports, decree, and tokens.
 
 * `set_super_admin` (Optional, *SuperAdmin*): Super admin update — password and/or username. Requires current_password when changing password.
 * `set_macro` (Optional, *list[Macro]*): Global macro definition, list of definitions, or path to a macro YAML file.
 * `apply` (Optional, *str | list[str]*): Zabbix-native YAML file path or paths to import.
 * `decree` (Optional, *Decree*): Inline decree data, merged decree data list, or decree YAML path.
+* `set_token` (Optional, *list[UserToken]*): API tokens to issue for existing users. Runs after decree.
 
 ## SuperAdmin
 Super admin credentials update for the authenticated user.
@@ -35,16 +36,16 @@ Decree YAML contents: user groups, SAML, users, actions, and host encryption.
 * `saml` (Optional, *SamlProvider*): SAML userdirectory definition to create or update after user groups.
 * `add_user` (Optional, *list[User]*): User definitions to create or update.
 * `actions` (Optional, *list[dict]*): Zabbix action definitions to create or update.
-* `encryption` (Optional, *list[EncryptionDecree]*): Host encryption settings with host_defaults and hosts entries.
+* `encryption` (Optional, *EncryptionDecree | list[EncryptionDecree]*): Encryption settings with host_defaults, hosts, and autoregistration entries.
 
 ## UserGroup
 Zabbix user group and permission mapping managed by decree YAML.
 
 * `name` (**Required**, *str*): Zabbix user group name.
-* `gui_access` (Optional, *str*): GUI access mode: DEFAULT, INTERNAL, LDAP, or DISABLED.
-* `users_status` (Optional, *str*): Member users status: ENABLED or DISABLED.
-* `host_groups` (Optional, *list[dict]*): Host group permission entries with name and permission.
-* `template_groups` (Optional, *list[dict]*): Template group permission entries with name and permission.
+* `gui_access` (Optional, *GuiAccess*): GUI access mode: DEFAULT, INTERNAL, LDAP, or DISABLED.
+* `users_status` (Optional, *UsersStatus*): Member users status: ENABLED or DISABLED.
+* `host_groups` (Optional, *list[PermissionGroup]*): Host group permission entries with name and permission.
+* `template_groups` (Optional, *list[PermissionGroup]*): Template group permission entries with name and permission.
 
 ## SamlProvider
 Zabbix SAML userdirectory entry managed by decree YAML.
@@ -71,6 +72,12 @@ Zabbix SAML userdirectory entry managed by decree YAML.
 * `provision_media` (Optional, *list[SamlProvisionMedia]*): SAML attribute to Zabbix media mappings.
 * `scim_status` (Optional, *ScimStatus*): SCIM provisioning status: DISABLED or ENABLED.
 * `saml_case_sensitive` (Optional, *YES or NO*): SAML case-sensitive login flag applied via authentication.update.
+
+Zabbix 8.0 and later:
+
+* `idp_certificate` (Optional, *str*): Identity provider certificate (PEM text).
+* `sp_certificate` (Optional, *str*): Service provider certificate (PEM text). Zabbix requires it when any signing or encryption flag is on.
+* `sp_private_key` (Optional, *str*): Service provider private key (PEM text). Zabbix requires it when any signing or encryption flag is on.
 
 ## SamlProvisionGroup
 SAML JIT provisioning group mapping managed by decree YAML.
@@ -113,14 +120,15 @@ Notification media configuration for a managed user.
 API token provisioning settings for a managed user.
 
 * `name` (**Required**, *str*): API token name.
-* `store_at` (**Required**, *str*): Output sink for the generated token secret: a file path or STDOUT.
+* `store_at` (**Required**, *str | STDOUT*): Output sink for the generated token secret: a file path or STDOUT.
 * `expires_at` (Optional, *int | NEVER*): Token expiration as a future Unix timestamp, or NEVER for a non-expiring token.
 
 ## EncryptionDecree
-Host encryption block: shared host_defaults plus per-host entries.
+Encryption block: shared host_defaults, per-host entries, and autoregistration.
 
 * `host_defaults` (Optional, *Encryption*): Default encryption settings merged into each host entry.
-* `hosts` (**Required**, *list[HostEncryption]*): Per-host encryption settings to apply.
+* `hosts` (Optional, *list[HostEncryption]*): Per-host encryption settings to apply. Required unless autoregistration is set.
+* `autoregistration` (Optional, *AutoregistrationEncryption*): Server-wide encryption settings for active agent autoregistration.
 
 ## Encryption
 Zabbix host-communication encryption settings: modes plus PSK/CERT credentials.
@@ -135,10 +143,30 @@ Zabbix host-communication encryption settings: modes plus PSK/CERT credentials.
 ## HostEncryption
 Host-level encryption settings applied through the Zabbix API.
 
-* `host` (**Required**, *str*): Zabbix host technical name to update.
 * `connect` (Optional, *str*): Comma-separated encryption modes used for outbound connections: UNENCRYPTED, PSK, or CERT.
 * `accept` (Optional, *str*): Comma-separated encryption modes accepted by the host: UNENCRYPTED, PSK, or CERT.
 * `psk_identity` (Optional, *str*): PSK identity required when PSK mode is enabled.
 * `psk` (Optional, *str*): PSK secret required when PSK mode is enabled.
 * `issuer` (Optional, *str*): TLS certificate issuer required with subject when CERT mode is enabled.
 * `subject` (Optional, *str*): TLS certificate subject required with issuer when CERT mode is enabled.
+* `host` (**Required**, *str*): Zabbix host technical name to update.
+
+## AutoregistrationEncryption
+Server-wide encryption settings for active agent autoregistration.
+
+* `accept` (**Required**, *str*): Comma-separated encryption modes accepted for autoregistration: UNENCRYPTED or PSK.
+* `psk_identity` (Optional, *str*): PSK identity required when PSK mode is enabled.
+* `psk` (Optional, *str*): PSK secret required when PSK mode is enabled, at least 32 hex digits.
+
+## PermissionGroup
+Host or template group permission entry on a UserGroup.
+
+* `name` (**Required**, *str*): Host or template group name.
+* `permission` (**Required**, *Permission*): Permission level: NONE, READ, or READ_WRITE.
+
+## UserToken
+API token for an existing Zabbix user. The user itself is not created or changed.
+
+* `username` (**Required**, *str*): Existing Zabbix username that owns the token.
+* `token` (**Required**, *Token*): API token provisioning configuration.
+* `force_token` (Optional, *bool*): Update and re-generate an existing token with the same name.

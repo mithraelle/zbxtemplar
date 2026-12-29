@@ -9,6 +9,7 @@ sys.path.insert(0, src_dir)
 
 from zbxtemplar.dicts.Schema import Schema
 import zbxtemplar
+from zbxtemplar import zabbix_8_0
 
 
 REFERENCE_ORDER = {
@@ -59,6 +60,13 @@ def reference_sort_key(cls):
     return REFERENCE_ORDER.get(cls.__name__, 1000), cls.__name__
 
 
+def field_line(field):
+    req_str = "Optional" if field.optional else "**Required**"
+    type_str = f"*{field.str_type}*" if field.str_type else ""
+    desc = f": {field.description}" if field.description else ""
+    return f"* `{field.key}` ({req_str}, {type_str}){desc}"
+
+
 def generate():
     load_all_modules()
     
@@ -83,6 +91,8 @@ def generate():
     for cls in subclasses:
         if cls.__dict__.get("_OMIT_FROM_SCHEMA_DOCS", False):
             continue
+        if cls.__base__.__name__ == cls.__name__:
+            continue  # version variant: documented in its base class section
 
         schema = getattr(cls, "_SCHEMA", [])
         if not schema:
@@ -98,16 +108,17 @@ def generate():
         else:
             print(f"  [WARNING] Class '{cls.__name__}' is missing a docstring!")
             
-        for field in schema:
+        variant = getattr(zabbix_8_0, cls.__name__, cls)
+        for field in variant._SCHEMA:
             if not field.description:
                 print(f"  [WARNING] Field '{cls.__name__}.{field.key}' is missing a description!")
-                
-            req_str = "Optional" if field.optional else "**Required**"
-            type_str = f"*{field.str_type}*" if field.str_type else ""
-            desc = f": {field.description}" if field.description else ""
-            
-            lines.append(f"* `{field.key}` ({req_str}, {type_str}){desc}")
-            
+
+        base_lines = [field_line(field) for field in schema]
+        lines += base_lines
+        changed = [line for line in map(field_line, variant._SCHEMA) if line not in base_lines]
+        if changed:
+            lines += ["", "Zabbix 8.0 and later:", "", *changed]
+
         lines.append("")
         
     with open(out_file, "w", encoding="utf-8") as f:
