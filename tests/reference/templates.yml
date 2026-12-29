@@ -23,7 +23,7 @@ zabbix_export:
       key: item.test[1]
       type: ZABBIX_PASSIVE
       value_type: UNSIGNED
-      history: 90d
+      history: 31d
       trends: 365d
       triggers:
       - name: Simple trigger
@@ -39,7 +39,7 @@ zabbix_export:
       key: item.test[2]
       type: ZABBIX_ACTIVE
       value_type: UNSIGNED
-      history: 90d
+      history: 31d
       trends: 365d
       valuemap:
         name: Test Map
@@ -51,7 +51,7 @@ zabbix_export:
       key: item.test[3]
       type: TRAP
       value_type: UNSIGNED
-      history: 90d
+      history: 31d
       trends: 365d
     groups:
     - name: Templar Templates

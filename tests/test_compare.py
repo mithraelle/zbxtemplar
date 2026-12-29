@@ -454,6 +454,7 @@ _STEP = {"type": "MULTIPLIER", "parameters": ["8"]}
 @pytest.mark.parametrize("local, remote, field, values", [
     ({}, {"item": {"delay": "5m"}}, "delay", (None, "5m")),
     ({"item": {"delay": "30s"}}, {}, "delay", ("30s", "1m")),
+    ({"item": {"history": "90d"}}, {}, "history", ("90d", "31d")),
     ({"item": {"preprocessing": [_STEP]}}, {}, "preprocessing", ([_STEP], None)),
     ({"item": {"valuemap": {"name": "A"}}}, {"item": {"valuemap": {"name": "B"}}},
      "valuemap", ({"name": "A"}, {"name": "B"})),
@@ -469,6 +470,7 @@ def test_template_field_drift(local, remote, field, values):
 
 @pytest.mark.parametrize("local, remote", [
     ({"item": {"delay": "1m", "status": "ENABLED"}}, {}),  # an export leaves defaults out
+    ({"item": {"history": "31d", "trends": "365d"}}, {}),
     ({"item": {"description": "a\nb\n"}}, {"item": {"description": "a\nb"}}),  # Zabbix trims text
 ])
 def test_template_field_without_drift(local, remote):

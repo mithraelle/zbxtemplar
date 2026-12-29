@@ -18,7 +18,7 @@ zabbix_export:
       key: item.test[own]
       type: ZABBIX_PASSIVE
       value_type: UNSIGNED
-      history: 90d
+      history: 31d
       trends: 365d
       triggers:
       - name: Host Simple trigger
@@ -60,7 +60,7 @@ zabbix_export:
       key: item.test[super]
       type: ZABBIX_PASSIVE
       value_type: UNSIGNED
-      history: 90d
+      history: 31d
       trends: 365d
       triggers:
       - name: Global Macro Test

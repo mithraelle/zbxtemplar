@@ -78,7 +78,7 @@ class Item(ZbxEntity, WithTags):
     def __init__(self, name: str, key: str, host: str = "",
                  type: ItemType = ItemType.ZABBIX_PASSIVE,
                  value_type: ValueType = ValueType.UNSIGNED,
-                 history: str = "90d", trends: str = "365d"):
+                 history: str = "31d", trends: str = "365d"):
         """
         Args:
             name: Display name.
@@ -141,7 +141,7 @@ class Item(ZbxEntity, WithTags):
             host=host,
             type=ItemType(data.get("type", "ZABBIX_PASSIVE")),
             value_type=ValueType(data.get("value_type", "UNSIGNED")),
-            history=data.get("history", "90d"),
+            history=data.get("history", "31d"),
             trends=data.get("trends", "365d"),
         )
         for t in data.get("tags", []):
@@ -162,7 +162,7 @@ class WithItems:
     def add_item(self, name: str, key: str,
                  type: ItemType = ItemType.ZABBIX_PASSIVE,
                  value_type: ValueType = ValueType.UNSIGNED,
-                 history: str = "90d", trends: str = "365d") -> Item:
+                 history: str = "31d", trends: str = "365d") -> Item:
         """Create, register and return an Item owned by this entity. Raises on duplicate key."""
         if any(i.key == key for i in self.items):
             raise ValueError(
