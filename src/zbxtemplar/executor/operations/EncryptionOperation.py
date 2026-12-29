@@ -2,7 +2,7 @@ import copy
 
 from zabbix_utils import APIRequestError
 
-from zbxtemplar.decree.Encryption import HostEncryption, EncryptionMode
+from zbxtemplar.decree.Encryption import AutoregistrationEncryption, HostEncryption, EncryptionMode
 from zbxtemplar.dicts.Decree import EncryptionDecree
 from zbxtemplar.executor.Executor import Executor
 from zbxtemplar.executor.exceptions import ExecutorApiError
@@ -43,15 +43,39 @@ class EncryptionOperation(Executor):
         return entry
 
     def action_info(self):
-        return {"items": len(self._entries)}
+        return {"items": len(self._entries) + (self._autoregistration is not None)}
 
     def _validate(self):
         self._entries = []
+        self._autoregistration: AutoregistrationEncryption | None = None
         for node in self._spec:
             for host in node.hosts or []:
                 self._entries.append(self._merge_defaults(node.host_defaults, host))
+            if node.autoregistration is not None:
+                node.autoregistration.check()
+                self._autoregistration = node.autoregistration
+
+    def _update_autoregistration(self, entry: AutoregistrationEncryption):
+        params = {"tls_accept": self._compute_bitmap(entry.accept)}
+        has_psk = EncryptionMode.PSK in entry.accept
+        if has_psk:
+            # PSK fields are write-only, so always update.
+            params["tls_psk_identity"] = entry.psk_identity
+            params["tls_psk"] = entry.psk
+        elif int(self._api.autoregistration.get(output=["tls_accept"])["tls_accept"]) == params["tls_accept"]:
+            return
+
+        try:
+            self._api.autoregistration.update(**params)
+        except APIRequestError as e:
+            raise ExecutorApiError(f"Failed to update autoregistration encryption: {e}") from e
+        reason = "psk_write_only_enforced" if has_psk else None
+        log.entity_end("autoregistration_encryption", action="update", reason=reason)
 
     def execute(self):
+        if self._autoregistration is not None:
+            self._update_autoregistration(self._autoregistration)
+
         if not self._entries:
             return
 

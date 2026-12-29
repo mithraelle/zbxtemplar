@@ -2,23 +2,30 @@ from typing import Self, get_origin
 
 from zbxtemplar.decree import UserGroup, User
 from zbxtemplar.decree.Action import Action
-from zbxtemplar.decree.Encryption import Encryption, HostEncryption
+from zbxtemplar.decree.Encryption import AutoregistrationEncryption, Encryption, HostEncryption
 from zbxtemplar.decree.saml import SamlProvider
 from zbxtemplar.dicts.Schema import Schema, field
 
 
 class EncryptionDecree(Schema):
-    """Host encryption block: shared host_defaults plus per-host entries."""
+    """Encryption block: shared host_defaults, per-host entries, and autoregistration."""
 
     host_defaults: Encryption | None = field(
         str_type="Encryption",
         description="Default encryption settings merged into each host entry.",
     )
-    hosts: list[HostEncryption] = field(
-        optional=False,
+    hosts: list[HostEncryption] | None = field(
         str_type="list[HostEncryption]",
-        description="Per-host encryption settings to apply.",
+        description="Per-host encryption settings to apply. Required unless autoregistration is set.",
     )
+    autoregistration: AutoregistrationEncryption | None = field(
+        str_type="AutoregistrationEncryption",
+        description="Server-wide encryption settings for active agent autoregistration.",
+    )
+
+    def _check(self) -> None:
+        if self.hosts is None and self.autoregistration is None:
+            raise ValueError("EncryptionDecree: 'hosts' or 'autoregistration' is required")
 
 
 class Decree(Schema):
@@ -42,7 +49,7 @@ class Decree(Schema):
     )
     encryption: list[EncryptionDecree] | None = field(
         str_type="EncryptionDecree | list[EncryptionDecree]",
-        description="Host encryption settings with host_defaults and hosts entries.",
+        description="Encryption settings with host_defaults, hosts, and autoregistration entries.",
     )
 
     @classmethod

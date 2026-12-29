@@ -1,5 +1,5 @@
 from zbxtemplar.decree.Action import Action, AutoregistrationAction, TriggerAction
-from zbxtemplar.decree.Encryption import Encryption, HostEncryption
+from zbxtemplar.decree.Encryption import AutoregistrationEncryption, Encryption, HostEncryption
 from zbxtemplar.decree.saml import SamlProvider
 from zbxtemplar.decree.User import User
 from zbxtemplar.decree.UserGroup import GuiAccess, UserGroup, UsersStatus
@@ -26,6 +26,7 @@ class DecreeModule(BaseModule):
         self.actions: list[Action] = []
         self.encryption_defaults: Encryption | None = None
         self.encryptions: list[HostEncryption] = []
+        self.autoregistration_encryption: AutoregistrationEncryption | None = None
         super().__init__(**kwargs)
 
     def add_user_group(
@@ -159,6 +160,19 @@ class DecreeModule(BaseModule):
         self.encryptions.append(encryption)
         return encryption
 
+    def set_autoregistration_encryption(self, accept_unencrypted: bool = False) -> AutoregistrationEncryption:
+        """Set the server-wide encryption for active agent autoregistration. Raises ValueError if already set.
+
+        Args:
+            accept_unencrypted: Accept unencrypted autoregistration requests.
+        """
+        if self.autoregistration_encryption is not None:
+            raise ValueError(
+                f"{type(self).__name__}: autoregistration encryption already configured"
+            )
+        self.autoregistration_encryption = AutoregistrationEncryption(accept_unencrypted)
+        return self.autoregistration_encryption
+
     def export_user_groups(self) -> dict:
         if not self.user_groups:
             return {}
@@ -180,13 +194,15 @@ class DecreeModule(BaseModule):
         return {"actions": [a.to_dict() for a in self.actions]}
 
     def export_encryption(self) -> dict:
-        if not self.encryptions and not self.encryption_defaults:
+        if not self.encryptions and not self.encryption_defaults and not self.autoregistration_encryption:
             return {}
         enc = {}
         if self.encryption_defaults:
             enc["host_defaults"] = self.encryption_defaults.to_dict()
         if self.encryptions:
             enc["hosts"] = [e.to_dict() for e in self.encryptions]
+        if self.autoregistration_encryption:
+            enc["autoregistration"] = self.autoregistration_encryption.to_dict()
         return {"encryption": enc}
 
     def to_export(self) -> dict:

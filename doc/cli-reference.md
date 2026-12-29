@@ -183,6 +183,7 @@ Builder helpers construct, register, and return decree objects:
 - `add_autoregistration_action(name)` returns an `AutoregistrationAction`
 - `set_encryption_defaults(connect_unencrypted=False, accept_unencrypted=False)` returns an `Encryption`
 - `add_host_encryption(host, connect_unencrypted=False, accept_unencrypted=False)` returns a `HostEncryption`
+- `set_autoregistration_encryption(accept_unencrypted=False)` returns an `AutoregistrationEncryption`
 
 Mutate the returned object to add permissions, groups, media, SAML provisioning rules, action operations, or encryption credentials. Duplicate user groups, users, SAML providers, actions, and host encryption entries raise `ValueError`.
 

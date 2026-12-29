@@ -3,7 +3,7 @@ import json
 from zbxtemplar.decree.Action import (
     Action, AutoregistrationAction, CONDITION_RESOLVERS, OP_LIST_TARGETS, OP_DICT_TARGETS,
 )
-from zbxtemplar.decree.Encryption import HostEncryption
+from zbxtemplar.decree.Encryption import AutoregistrationEncryption, HostEncryption
 from zbxtemplar.decree.saml import SamlProvider
 from zbxtemplar.decree.Token import Token
 from zbxtemplar.decree.User import User
@@ -27,6 +27,7 @@ class APIContext:
         self._users: dict[str, User] = {}
         self._saml: SamlProvider | None = None
         self._host_encryptions: dict[str, HostEncryption] = {}
+        self._autoregistration: dict[str, AutoregistrationEncryption] = {}
         self._actions: dict[str, Action] = {}
         self._templates: dict[str, Template] = {}
         self._host_groups: dict[str, HostGroup] = {}
@@ -45,6 +46,8 @@ class APIContext:
             api_ctx.pull_saml(type(ctx._saml))
         if ctx._host_encryptions:
             api_ctx.pull_host_encryption(list(ctx._host_encryptions))
+        if ctx._autoregistration:
+            api_ctx.pull_autoregistration_encryption()
         if ctx._actions:
             api_ctx.pull_actions(list(ctx._actions))
         if ctx._templates:
@@ -219,6 +222,12 @@ class APIContext:
                     payload[dst] = value
             entry = HostEncryption.from_dict(payload)
             self._host_encryptions[entry.host] = entry
+        return self
+
+    def pull_autoregistration_encryption(self):
+        # The API returns only tls_accept; the PSK fields are write-only.
+        raw = self._api.autoregistration.get(output=["tls_accept"])
+        self._autoregistration["encryption"] = AutoregistrationEncryption.from_dict({"accept": raw["tls_accept"]})
         return self
 
     def get_host_encryption(self, host: str) -> HostEncryption:

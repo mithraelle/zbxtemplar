@@ -1,8 +1,10 @@
 from copy import deepcopy
+from unittest.mock import MagicMock
 
 import pytest
 
 from zbxtemplar.decree.UserGroup import GuiAccess, Permission, PermissionGroup, UserGroup, UsersStatus
+from zbxtemplar.dicts.Decree import Decree
 from zbxtemplar.inquest import Diff, RawDiff, SchemaDiff, render
 from zbxtemplar.zabbix import HostGroup, TriggerPriority
 from zbxtemplar.modules import APIContext, Context
@@ -723,3 +725,18 @@ def test_action_op_grouping_pairing_tails(show):
         "",
         LEGEND, "",
     ])
+
+
+@pytest.mark.parametrize("tls_accept, expected", [
+    ("2", []),
+    ("3", [Diff("autoregistration.encryption.accept", None, ["UNENCRYPTED"])]),
+])
+def test_autoregistration_encryption(tls_accept, expected):
+    local = Context()
+    local._merge_decree(Decree.from_data({"encryption": {"autoregistration": {
+        "accept": "PSK", "psk_identity": "autoreg", "psk": "${AUTOREG_PSK}",
+    }}}))
+    api = MagicMock()
+    api.autoregistration.get.return_value = {"tls_accept": tls_accept}
+    diffs = SchemaDiff().compare(local, APIContext.from_context(local, api))
+    assert diffs == expected

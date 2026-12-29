@@ -5,7 +5,7 @@ import yaml
 from zbxtemplar.decree.Action import Action
 from zbxtemplar.decree.UserGroup import UserGroup
 from zbxtemplar.decree.User import User
-from zbxtemplar.decree.Encryption import HostEncryption
+from zbxtemplar.decree.Encryption import AutoregistrationEncryption, HostEncryption
 from zbxtemplar.decree.saml import SamlProvider
 from zbxtemplar.zabbix.macro import Macro
 from zbxtemplar.zabbix.Graph import Graph
@@ -44,6 +44,7 @@ class Context:
         self._users: dict[str, User] = {}
         self._saml: SamlProvider | None = None
         self._host_encryptions: dict[str, HostEncryption] = {}
+        self._autoregistration: dict[str, AutoregistrationEncryption] = {}
         self._actions: dict[str, Action] = {}
 
     def get_macro(self, name: str) -> Macro:
@@ -165,6 +166,8 @@ class Context:
         for enc in decree.encryption or []:
             for host in enc.hosts or []:
                 self._upsert(self._host_encryptions, host.host, host)
+            if enc.autoregistration is not None:
+                self._autoregistration["encryption"] = enc.autoregistration
         for action in decree.actions or []:
             self._upsert(self._actions, action.name, action)
 

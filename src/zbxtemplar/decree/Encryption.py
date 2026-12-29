@@ -146,3 +146,52 @@ class HostEncryption(Encryption):
 
     def _label(self) -> str:
         return f"Host '{self.host}'"
+
+
+class AutoregistrationEncryption(Schema):
+    """Server-wide encryption settings for active agent autoregistration."""
+
+    accept: list[EncryptionMode] = field(
+        optional=False,
+        description="Comma-separated encryption modes accepted for autoregistration: UNENCRYPTED or PSK.",
+    )
+    psk_identity: str | None = field(
+        description="PSK identity required when PSK mode is enabled.",
+        policy=FieldPolicy.IGNORE,
+    )
+    psk: str | None = field(
+        description="PSK secret required when PSK mode is enabled, at least 32 hex digits.",
+        policy=FieldPolicy.IGNORE,
+    )
+
+    def __init__(self, accept_unencrypted: bool = False):
+        self.accept = [EncryptionMode.UNENCRYPTED] if accept_unencrypted else []
+
+    def set_psk(self, identity: str, psk: str):
+        """Accept PSK connections. Both identity and psk are required.
+
+        Args:
+            identity: PSK identity string.
+            psk: PSK secret value, at least 32 hex digits.
+        """
+        if not identity or not psk:
+            raise ValueError("set_psk requires both 'identity' and 'psk'.")
+        if EncryptionMode.PSK not in self.accept:
+            self.accept.append(EncryptionMode.PSK)
+        self.psk_identity = identity
+        self.psk = psk
+        return self
+
+    def accept_to_list(self):
+        return Encryption._modes_to_string(self.accept)
+
+    def check(self) -> None:
+        if not self.accept:
+            raise ValueError("Autoregistration encryption: no accept mode configured.")
+        if EncryptionMode.CERT in self.accept:
+            raise ValueError("Autoregistration encryption: CERT is not supported, use UNENCRYPTED or PSK.")
+        if EncryptionMode.PSK in self.accept:
+            if not self.psk_identity or not self.psk:
+                raise ValueError("Autoregistration encryption: 'psk_identity' and 'psk' are required when PSK mode is enabled.")
+        elif self.psk_identity is not None or self.psk is not None:
+            raise ValueError("Autoregistration encryption: PSK credentials provided but PSK not enabled in accept.")

@@ -25,6 +25,7 @@ class Comparator:
             ("user_group",  ctx._user_groups,       api_ctx._user_groups),
             ("user",        ctx._users,             api_ctx._users),
             ("encryption",  ctx._host_encryptions,  api_ctx._host_encryptions),
+            ("autoregistration", ctx._autoregistration, api_ctx._autoregistration),
             ("action",      ctx._actions,           api_ctx._actions),
             ("template",    ctx._templates,         api_ctx._templates),
             ("host_group",  ctx._host_groups,       api_ctx._host_groups),

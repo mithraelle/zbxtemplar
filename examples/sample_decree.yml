@@ -240,3 +240,7 @@ encryption:
     psk_identity: zbxtemplar_psk
     psk: ${ZBX_ENCRYPTED_PSK}
     host: Templar Host
+  autoregistration:
+    accept: PSK
+    psk_identity: zbxtemplar_autoreg
+    psk: ${ZBX_AUTOREG_PSK}

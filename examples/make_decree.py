@@ -106,6 +106,10 @@ class SampleDecree(DecreeModule):
         )
         host_encryption.set_psk(identity="zbxtemplar_psk", psk="${ZBX_ENCRYPTED_PSK}")
 
+        self.set_autoregistration_encryption(accept_unencrypted=False).set_psk(
+            identity="zbxtemplar_autoreg", psk="${ZBX_AUTOREG_PSK}",
+        )
+
         # Built-in group, referenced but not declared: inquest must not report its settings.
         api_user = self.add_user("zbx-api", role="User role")
         api_user.link_group("No access to the frontend")

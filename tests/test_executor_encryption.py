@@ -208,3 +208,46 @@ def test_decree_host_inherits_defaults(api_mock):
         tls_accept=3,  # 1 | 2
         tls_psk_identity="shared_id", tls_psk="shared_secret"
     )
+
+
+PSK = "0123456789abcdef" * 2
+
+
+def test_autoregistration_psk_always_updated(api_mock):
+    _run_decree(api_mock, {"encryption": [{"autoregistration": {
+        "accept": "UNENCRYPTED, PSK", "psk_identity": "autoreg", "psk": PSK,
+    }}]})
+
+    api_mock.autoregistration.update.assert_called_once_with(
+        tls_accept=3, tls_psk_identity="autoreg", tls_psk=PSK
+    )
+    api_mock.host.get.assert_not_called()
+
+
+def test_autoregistration_unencrypted_updated_on_change(api_mock):
+    api_mock.autoregistration.get.return_value = {"tls_accept": "3"}
+    _run_decree(api_mock, {"encryption": [{"autoregistration": {"accept": "UNENCRYPTED"}}]})
+    api_mock.autoregistration.update.assert_called_once_with(tls_accept=1)
+
+
+def test_autoregistration_unencrypted_no_update_needed(api_mock):
+    api_mock.autoregistration.get.return_value = {"tls_accept": "1"}
+    _run_decree(api_mock, {"encryption": [{"autoregistration": {"accept": "UNENCRYPTED"}}]})
+    api_mock.autoregistration.update.assert_not_called()
+
+
+def test_autoregistration_checked_before_api_calls(api_mock):
+    with pytest.raises(ValueError, match="CERT is not supported"):
+        _run_decree(api_mock, {"encryption": [{"autoregistration": {"accept": "CERT"}}]})
+    assert api_mock.mock_calls == []
+
+
+def test_hosts_only_leaves_autoregistration_alone(api_mock):
+    api_mock.host.get.return_value = [{
+        "hostid": "1", "host": "h", "tls_connect": "1", "tls_accept": "1",
+    }]
+    _run_decree(api_mock, {"encryption": [{
+        "hosts": [{"host": "h", "connect": "UNENCRYPTED", "accept": "UNENCRYPTED"}],
+    }]})
+    api_mock.autoregistration.get.assert_not_called()
+    api_mock.autoregistration.update.assert_not_called()

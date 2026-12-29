@@ -112,3 +112,12 @@ enc.set_cert(connect=True, accept=True, issuer="CN=CA", subject="CN=my-host")
 PSK requires both `identity` and `psk`.
 Cert requires at least one of `issuer` or `subject`.
 `EncryptionMode` values: UNENCRYPTED, PSK, CERT.
+
+## Autoregistration encryption
+
+Server-wide setting for active agent autoregistration. Accepts unencrypted, PSK, or both.
+
+```python
+autoreg = self.set_autoregistration_encryption(accept_unencrypted=False)
+autoreg.set_psk(identity="autoreg", psk="${ZBX_AUTOREG_PSK}")   # at least 32 hex digits
+```

@@ -2,7 +2,8 @@ import pytest
 import yaml
 
 from zbxtemplar.modules.DecreeModule import DecreeModule
-from zbxtemplar.decree.Encryption import EncryptionMode, HostEncryption
+from zbxtemplar.decree.Encryption import AutoregistrationEncryption, EncryptionMode, HostEncryption
+from zbxtemplar.dicts.Decree import Decree
 
 
 class EmptyDecree(DecreeModule):
@@ -112,3 +113,34 @@ def test_decree_module_export():
         "accept": "CERT",
         "subject": "CN=app-01",
     }]
+
+
+@pytest.mark.parametrize("data, error", [
+    ({"accept": "CERT"}, "CERT is not supported"),
+    ({"accept": "PSK", "psk_identity": "id"}, "are required when PSK mode is enabled"),
+    ({"accept": "UNENCRYPTED", "psk": "stray"}, "PSK not enabled in accept"),
+    ({"accept": []}, "no accept mode configured"),
+])
+def test_autoregistration_rejects_invalid(data, error):
+    entry = AutoregistrationEncryption.from_dict(data)
+    with pytest.raises(ValueError, match=error):
+        entry.check()
+
+
+def test_encryption_block_needs_hosts_or_autoregistration():
+    with pytest.raises(ValueError, match="'hosts' or 'autoregistration' is required"):
+        Decree.from_data({"encryption": {}})
+
+
+def test_decree_module_exports_autoregistration():
+    module = EmptyDecree()
+    module.set_autoregistration_encryption(accept_unencrypted=True).set_psk("autoreg", "${AUTOREG_PSK}")
+
+    export = module.to_export()
+    assert export == {"encryption": {"autoregistration": {
+        "accept": "UNENCRYPTED, PSK", "psk_identity": "autoreg", "psk": "${AUTOREG_PSK}",
+    }}}
+    assert Decree.from_data(export).encryption[0].autoregistration.to_dict() == export["encryption"]["autoregistration"]
+
+    with pytest.raises(ValueError, match="already configured"):
+        module.set_autoregistration_encryption()

@@ -67,6 +67,7 @@ zbxtemplar-inquest --token "$ZABBIX_TOKEN" schema decree.yml
 - users
 - actions
 - host encryption
+- autoregistration encryption
 - SAML directory
 - templates
 
@@ -76,6 +77,9 @@ filters are not compared.
 
 A user group that is only named by a user, or a template that is only linked to
 a host, is checked for existence. Its settings are not compared.
+
+For autoregistration encryption, only the accepted modes are compared. Zabbix
+does not return the PSK identity or the PSK, so a wrong key is not reported.
 
 For a template, the comparison covers its groups, macros, tags, items, and
 triggers, including the fields you set as plain attributes, such as

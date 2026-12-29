@@ -230,6 +230,14 @@ enc.set_cert(connect=True, accept=True, issuer="CN=CA", subject="CN=my-host")
 
 PSK secrets are write-only in Zabbix (the API never reads them back), so PSK-mode hosts are always updated on apply to prevent drift. Always pass PSK values through `${ENV_VAR}` to keep them out of git. See [Security & Safety — Host Encryption](./security.md#host-encryption).
 
+The server-wide encryption for active agent autoregistration is set separately, once per module:
+
+```python
+self.set_autoregistration_encryption(accept_unencrypted=True).set_psk(
+    identity="autoreg", psk="${ZBX_AUTOREG_PSK}",
+)
+```
+
 ## Module-Level Macros
 
 `DecreeModule` (and `TemplarModule`) support global macros. They become `set_macro` entries in the output and are applied as Zabbix global macros:

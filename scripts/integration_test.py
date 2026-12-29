@@ -30,6 +30,7 @@ ZBX_URL = f"http://127.0.0.1:{os.environ.get('ZBX_TEST_HTTP_PORT', '8888')}"
 os.environ.setdefault("ZBX_ADMIN_PASSWORD", "TestSuper1234!")
 os.environ.setdefault("ZBX_SERVICE_PASSWORD", "TestService1234!")
 os.environ.setdefault("ZBX_ENCRYPTED_PSK", "0123456789abcdef" * 4)
+os.environ.setdefault("ZBX_AUTOREG_PSK", "fedcba9876543210" * 4)
 os.environ.setdefault("ZBX_DB_PASSWORD", "TestMySQL1234!")
 # Zabbix 8 only accepts valid PEM here. Throwaway self-signed pair, used for tests only.
 os.environ.setdefault("SAML_IDP_CERT", (FIXTURES / "saml_test_cert.pem").read_text())

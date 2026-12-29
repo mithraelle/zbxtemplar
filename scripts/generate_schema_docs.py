@@ -26,6 +26,7 @@ REFERENCE_ORDER = {
     "EncryptionDecree": 70,
     "Encryption": 71,
     "HostEncryption": 72,
+    "AutoregistrationEncryption": 73,
 }
 
 

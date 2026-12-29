@@ -101,6 +101,20 @@ Per-host keys fully replace defaults (no merging of individual fields). A host e
 
 PSK secrets are write-only in Zabbix (the API never returns them), so PSK-mode hosts are always updated to prevent drift. Use `${ENV_VAR}` for PSK values to keep them out of committed files.
 
+`autoregistration` sets the server-wide encryption for active agent autoregistration, with or without `hosts`:
+
+```yaml
+encryption:
+  autoregistration:
+    accept: UNENCRYPTED, PSK
+    psk_identity: autoreg
+    psk: ${ZBX_AUTOREG_PSK}
+```
+
+`accept` takes `UNENCRYPTED`, `PSK`, or both; certificates are not supported by Zabbix here. The PSK must be at least 32 hex digits. With PSK enabled, the setting is updated on every apply. Accepting only `UNENCRYPTED` clears the stored PSK.
+
+Zabbix allows one PSK per identity across autoregistration, hosts, and proxies. To change the key, use a new identity as well.
+
 #### Apply: Decree `user_group`
 
 Groups are matched by name: a missing group is created, an existing one is updated.
