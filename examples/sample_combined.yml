@@ -31,6 +31,7 @@ zabbix_export:
         expression: min(/Test Template/item.test[1],10) > {$MY_MACRO}
         priority: HIGH
         description: A single item trigger
+      delay: 1m;10s/{$WORK_HOURS};0/7,00:00-24:00;wd1,3h9,23m30
     - tags:
       - tag: Service
         value: Testing 2
@@ -61,6 +62,9 @@ zabbix_export:
       type: TEXT
       value: '1'
       description: Testing The Things
+    - macro: '{$WORK_HOURS}'
+      type: TEXT
+      value: 1-5,09:00-18:00
     tags:
     - tag: Service
       value: Testing
@@ -239,6 +243,7 @@ zabbix_export:
       value_type: UNSIGNED
       history: 31d
       trends: 365d
+      delay: 0;m0,5,10,15,20,25,30,35,40,45,50,55
     groups:
     - name: Templar Templates
     name: Second Template

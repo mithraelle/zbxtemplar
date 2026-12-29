@@ -7,13 +7,13 @@ from zbxtemplar.zabbix.ZbxEntity import YesNo
 from zbxtemplar.zabbix import TriggerPriority, Graph, YAxisType, YAxisSide, HostGroup
 from zbxtemplar.catalog.zabbix_7_4 import functions
 from zbxtemplar.zabbix.Host import AgentInterface
-from zbxtemplar.zabbix.Template import TemplateGroup
+from zbxtemplar.zabbix.Template import Template, TemplateGroup
 from zbxtemplar.zabbix.Dashboard import ItemPattern, _WidgetRefCounter
 from zbxtemplar.zabbix.DashboardWidget import Graph as dashGraph
 from zbxtemplar.zabbix.DashboardWidget import ClassicGraph
 from zbxtemplar.zabbix.DashboardWidget.ItemHistory import ItemHistory, ItemHistoryHeader
 from zbxtemplar.zabbix.DashboardWidget.SimpleGraph import SimpleGraph
-from zbxtemplar.zabbix.Item import Item, ItemType
+from zbxtemplar.zabbix.Item import Item, ItemType, TimePeriod, Weekday
 from zbxtemplar.zabbix.Template import ValueMapType
 from tests.paths import REFERENCE_DIR
 
@@ -337,6 +337,59 @@ def test_item_setters_export_fields():
 
     assert (data["delay"], data["units"], data["description"], data["status"]) == ("30s", "%", "Load average", "DISABLED")
     assert enabled.to_dict()["status"] == "ENABLED"
+
+
+def test_flexible_intervals_follow_delay():
+    item = Item("CPU", "cpu")
+    item.add_flexible_interval("10s", TimePeriod(Weekday.MONDAY, Weekday.FRIDAY, "09:00", "18:00"))
+    item.add_flexible_interval("0", TimePeriod(Weekday.SUNDAY))
+    item.set_delay("5m")
+
+    assert item.to_dict()["delay"] == "5m;10s/1-5,09:00-18:00;0/7,00:00-24:00"
+
+
+def test_flexible_interval_without_delay_uses_zabbix_default():
+    item = Item("CPU", "cpu").add_flexible_interval("10s", TimePeriod(Weekday.MONDAY))
+
+    assert item.to_dict()["delay"] == "1m;10s/1,00:00-24:00"
+
+
+def test_intervals_accept_macros():
+    template = Template("T", groups=[TemplateGroup("G")])
+    delay, fast = template.add_macro("DELAY", "1m"), template.add_macro("FAST", "10s")
+    hours = template.add_macro("WORK_HOURS", TimePeriod(Weekday.MONDAY, Weekday.FRIDAY, "09:00", "18:00"))
+    item = template.add_item("CPU", "cpu").set_delay(delay).add_flexible_interval(fast, hours)
+
+    assert hours.value == "1-5,09:00-18:00"
+    assert item.to_dict()["delay"] == "{$DELAY};{$FAST}/{$WORK_HOURS}"
+
+
+@pytest.mark.parametrize("times", [
+    {"time_from": "banana"}, {"time_from": "09:60"}, {"time_to": "25:00"}, {"time_to": "24:01"},
+])
+def test_time_period_rejects_invalid_time(times):
+    with pytest.raises(ValueError, match="Invalid time"):
+        TimePeriod(Weekday.MONDAY, **times)
+
+
+@pytest.mark.parametrize("args, expected", [
+    ({"weekdays": [Weekday.MONDAY, Weekday.WEDNESDAY], "hours": [9, 23], "minutes": 30}, "wd1,3h9,23m30"),
+    ({"month_days": 1, "hours": 0, "seconds": 5}, "md1h0s5"),
+    ({"minutes": range(0, 60, 15)}, "m0,15,30,45"),
+])
+def test_scheduling_interval(args, expected):
+    item = Item("CPU", "cpu").set_delay("0").add_scheduling_interval(**args)
+
+    assert item.to_dict()["delay"] == f"0;{expected}"
+
+
+@pytest.mark.parametrize("args, error", [
+    ({}, "is empty"), ({"hours": 24}, "invalid hours"),
+    ({"hours": "9-11"}, "invalid hours"), ({"weekdays": []}, "invalid weekdays"),
+])
+def test_scheduling_interval_rejects_invalid_values(args, error):
+    with pytest.raises(ValueError, match=error):
+        Item("CPU", "cpu").add_scheduling_interval(**args)
 
 
 def test_get_item_pattern_matches_own_and_linked_items():

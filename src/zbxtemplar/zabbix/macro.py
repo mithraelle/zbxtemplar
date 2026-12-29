@@ -1,8 +1,12 @@
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from zbxtemplar.dicts.Schema import Schema, SchemaField
 from zbxtemplar.zabbix.trigger_expression import TriggerExpr
+
+if TYPE_CHECKING:
+    from zbxtemplar.zabbix.Item import TimePeriod
 
 
 class MacroType(StrEnum):
@@ -74,7 +78,7 @@ class WithMacros():
         super().__init__()
         self.macros: dict[str, Macro] = {}
 
-    def add_macro(self, name: str, value: str | int, description: str | None = None, type: MacroType = MacroType.TEXT) -> Macro:
+    def add_macro(self, name: str, value: "str | int | TimePeriod", description: str | None = None, type: MacroType = MacroType.TEXT) -> Macro:
         """Define a macro. Name may include or omit ``{$...}`` braces. Returns the Macro object."""
         clean_name = name.replace("{$", "").replace("}", "")
         self.macros[clean_name] = Macro(name=clean_name, value=str(value), description=description, type=type)

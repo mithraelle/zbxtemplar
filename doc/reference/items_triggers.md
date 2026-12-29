@@ -5,7 +5,7 @@ Items and triggers are built inside `compose()` and added to a `Template` or `Ho
 ## Imports
 
 ```python
-from zbxtemplar.zabbix.Item import ItemType, ValueType
+from zbxtemplar.zabbix.Item import ItemType, TimePeriod, ValueType, Weekday
 from zbxtemplar.zabbix.Trigger import TriggerPriority
 from zbxtemplar.catalog.zabbix_7_4 import functions, InventoryField
 ```
@@ -41,6 +41,46 @@ item.set_state(enabled=False)      # disable the item
 ```
 
 All setters return the item, so they chain.
+
+### Flexible intervals
+
+Use a different update interval during a time period.
+
+```python
+work_hours = TimePeriod(Weekday.MONDAY, Weekday.FRIDAY, "09:00", "18:00")
+
+item.set_delay("1m")                                         # the rest of the time
+item.add_flexible_interval("10s", work_hours)
+item.add_flexible_interval("0", TimePeriod(Weekday.SUNDAY))  # no polling on Sunday
+```
+
+`TimePeriod(day_from, day_to, time_from, time_to)` covers one day if `day_to` is left out, and
+the whole day if the times are left out. Where periods overlap, Zabbix uses the smallest interval.
+
+Both arguments can be macros, so that a host can override them:
+
+```python
+macro = template.add_macro("WORK_HOURS", work_hours)
+item.add_flexible_interval("10s", macro)
+```
+
+### Scheduling intervals
+
+Check at exact times, in addition to the update interval. Each argument takes one number or
+several.
+
+```python
+# Monday and Wednesday at 9:30 and 23:30
+item.add_scheduling_interval(weekdays=[Weekday.MONDAY, Weekday.WEDNESDAY], hours=[9, 23], minutes=30)
+
+# the 1st of every month at 3:00
+item.add_scheduling_interval(month_days=1, hours=3)
+
+# every 5 minutes, on the clock: 9:00, 9:05, 9:10, ...
+item.add_scheduling_interval(minutes=range(0, 60, 5))
+```
+
+To check only at these times, turn the update interval off with `item.set_delay("0")`.
 
 ### Other item fields
 

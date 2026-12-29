@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from enum import StrEnum
+import re
+from collections.abc import Iterable
+from enum import IntEnum, StrEnum
 from typing import Self, TYPE_CHECKING
 
 from zbxtemplar.dicts.Schema import FieldPolicy, SchemaField, SubsetBy
@@ -11,6 +13,10 @@ from zbxtemplar.zabbix.Inventory import InventoryField
 if TYPE_CHECKING:
     from zbxtemplar.zabbix.Template import ValueMap
     from zbxtemplar.zabbix.Host import HostInterface
+    from zbxtemplar.zabbix.macro import Macro
+
+
+_TIME = re.compile(r"([01]?\d|2[0-3]):[0-5]\d|24:00")
 
 
 class ItemType(StrEnum):
@@ -47,6 +53,43 @@ class ValueType(StrEnum):
     TEXT = "TEXT"
     BINARY = "BINARY"
     JSON = "JSON"  # Zabbix 8.0+
+
+
+class Weekday(IntEnum):
+    """Day of the week, numbered as in Zabbix."""
+
+    MONDAY = 1
+    TUESDAY = 2
+    WEDNESDAY = 3
+    THURSDAY = 4
+    FRIDAY = 5
+    SATURDAY = 6
+    SUNDAY = 7
+
+
+class TimePeriod:
+    """Days of the week and hours. Can also be the value of a macro."""
+
+    def __init__(self, day_from: Weekday | int, day_to: Weekday | int | None = None,
+                 time_from: str = "00:00", time_to: str = "24:00"):
+        """
+        Args:
+            day_from: First day, e.g. ``Weekday.MONDAY``.
+            day_to: Last day; defaults to ``day_from`` only.
+            time_from: Start time, e.g. ``"09:00"``.
+            time_to: End time, e.g. ``"18:00"``.
+        """
+        for time in (time_from, time_to):
+            if not _TIME.fullmatch(time):
+                raise ValueError(f"Invalid time '{time}', expected HH:MM")
+        self.day_from = day_from
+        self.day_to = day_to
+        self.time_from = time_from
+        self.time_to = time_to
+
+    def __str__(self):
+        days = self.day_from if self.day_to is None else f"{self.day_from}-{self.day_to}"
+        return f"{days},{self.time_from}-{self.time_to}"
 
 
 class Item(ZbxEntity, WithTags):
@@ -97,6 +140,7 @@ class Item(ZbxEntity, WithTags):
         self.history = history
         self.trends = trends
         self.triggers: list[Trigger] = []
+        self._intervals: list[str] = []
 
     def link_interface(self, interface: HostInterface) -> Self:
         """Bind item to a specific host interface. Required for SNMP/IPMI items."""
@@ -113,9 +157,56 @@ class Item(ZbxEntity, WithTags):
         self.inventory_link = str(field).upper()
         return self
 
-    def set_delay(self, delay: str) -> Self:
+    def set_delay(self, delay: str | Macro) -> Self:
         """Set the update interval, e.g. ``"30s"``, ``"5m"`` or ``"{$POLL_INTERVAL}"``. Zabbix defaults to ``1m``."""
-        self.delay = delay
+        self.delay = str(delay)
+        return self
+
+    def add_flexible_interval(self, interval: str | Macro, period: TimePeriod | Macro) -> Self:
+        """Use a different update interval during a time period. Can be called several times.
+
+        Args:
+            interval: Update interval for this period, e.g. ``"10s"``; ``"0"`` stops polling.
+            period: Days and hours when it applies, or a macro that holds them.
+        """
+        self._intervals.append(f"{interval}/{period}")
+        return self
+
+    def add_scheduling_interval(self, *, month_days: int | Iterable[int] | None = None,
+                                weekdays: Weekday | int | Iterable[int] | None = None,
+                                hours: int | Iterable[int] | None = None,
+                                minutes: int | Iterable[int] | None = None,
+                                seconds: int | Iterable[int] | None = None) -> Self:
+        """Also check at exact times, in addition to the update interval. Can be called several times.
+
+        Each argument is one number or several, e.g. ``hours=9``, ``hours=[9, 23]`` or
+        ``minutes=range(0, 60, 5)``.
+
+        Args:
+            month_days: Days of the month, 1 to 31.
+            weekdays: Days of the week, e.g. ``Weekday.MONDAY``.
+            hours: Hours, 0 to 23.
+            minutes: Minutes, 0 to 59.
+            seconds: Seconds, 0 to 59.
+        """
+        schedule = ""
+        for prefix, name, values, allowed in (
+            ("md", "month_days", month_days, range(1, 32)),
+            ("wd", "weekdays", weekdays, range(1, 8)),
+            ("h", "hours", hours, range(24)),
+            ("m", "minutes", minutes, range(60)),
+            ("s", "seconds", seconds, range(60)),
+        ):
+            if values is None:
+                continue
+            values = [values] if isinstance(values, int) else list(values)
+            if not values or any(v not in allowed for v in values):
+                raise ValueError(f"Item '{self.key}': invalid {name} {values}, "
+                                 f"expected {allowed[0]} to {allowed[-1]}")
+            schedule += prefix + ",".join(map(str, values))
+        if not schedule:
+            raise ValueError(f"Item '{self.key}': scheduling interval is empty")
+        self._intervals.append(schedule)
         return self
 
     def set_units(self, units: str) -> Self:
@@ -132,6 +223,12 @@ class Item(ZbxEntity, WithTags):
         """Enable or disable the item."""
         self.status = "ENABLED" if enabled else "DISABLED"
         return self
+
+    def to_dict(self, skip_uuid=False):
+        result = super().to_dict(skip_uuid)
+        if self._intervals:
+            result["delay"] = ";".join([result.get("delay", "1m"), *self._intervals])
+        return result
 
     @classmethod
     def from_dict(cls, data: dict, host: str = ""):

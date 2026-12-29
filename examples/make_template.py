@@ -6,7 +6,7 @@ from zbxtemplar.zabbix.DashboardWidget import ClassicGraph
 from zbxtemplar.zabbix.DashboardWidget import Graph as dashGraph
 from zbxtemplar.zabbix.DashboardWidget.ItemHistory import ItemHistory, ItemHistoryHeader
 from zbxtemplar.zabbix.DashboardWidget.SimpleGraph import SimpleGraph
-from zbxtemplar.zabbix.Item import ItemType
+from zbxtemplar.zabbix.Item import ItemType, TimePeriod, Weekday
 from zbxtemplar.zabbix import TemplateGroup, HostGroup, AgentInterface
 from zbxtemplar.zabbix.Template import ValueMapType
 from zbxtemplar.catalog.zabbix_7_4 import functions, InventoryField
@@ -31,6 +31,11 @@ class SampleTemplate(TemplarModule):
                      .add_mapping("0", "DOWN", ValueMapType.EQUAL))
 
         item1 = template.add_item("Item 1", "item.test[1]").add_tag("Service", "Testing 1")
+        item1.set_delay("1m")
+        work_hours = template.add_macro("WORK_HOURS", TimePeriod(Weekday.MONDAY, Weekday.FRIDAY, "09:00", "18:00"))
+        item1.add_flexible_interval("10s", work_hours)
+        item1.add_flexible_interval("0", TimePeriod(Weekday.SUNDAY))
+        item1.add_scheduling_interval(weekdays=[Weekday.MONDAY, Weekday.WEDNESDAY], hours=[9, 23], minutes=30)
         template.add_trigger(name="Simple trigger",
                              expression=functions.aggregate.Min(item1, "10") > template_macro,
                              priority=TriggerPriority.HIGH, description="A single item trigger")
@@ -110,6 +115,7 @@ class SampleTemplate(TemplarModule):
         second_template = self.add_template("Second Template", groups=[template_group])
         second_item1 = second_template.add_item("Second Item 1", "item.second[1]")
         second_item2 = second_template.add_item("Second Item 2", "item.second[2]")
+        second_item2.set_delay("0").add_scheduling_interval(minutes=range(0, 60, 5))
         second_graph = second_template.add_graph("Second Graph")
         second_graph.link_item(second_item1, "1A7C11").link_item(second_item2, "274482")
 
