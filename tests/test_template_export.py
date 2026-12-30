@@ -6,7 +6,10 @@ from zbxtemplar.modules import TemplarModule
 from zbxtemplar.zabbix.ZbxEntity import YesNo
 from zbxtemplar.zabbix import TriggerPriority, Graph, YAxisType, YAxisSide, HostGroup
 from zbxtemplar.catalog.zabbix_7_4 import functions
-from zbxtemplar.zabbix.Host import AgentInterface
+from zbxtemplar.zabbix.Host import (
+    AgentInterface, Host, IpmiInterface, JmxInterface, SnmpAuthProtocol, SnmpPrivacyProtocol,
+    SnmpV1Interface, SnmpV2Interface, SnmpV3Interface,
+)
 from zbxtemplar.zabbix.Template import Template, TemplateGroup
 from zbxtemplar.zabbix.Dashboard import ItemPattern, _WidgetRefCounter
 from zbxtemplar.zabbix.DashboardWidget import Graph as dashGraph
@@ -438,3 +441,45 @@ def test_hosts_export_matches_reference(module):
         expected = yaml.safe_load(f)
 
     assert generated == expected
+
+
+def test_interface_types_and_default_per_type():
+    host = Host("Interface Host", groups=[HostGroup("Templar Hosts")])
+    for interface in (AgentInterface(), IpmiInterface(), JmxInterface(),
+                      SnmpV2Interface("public"), SnmpV1Interface("public", port="1161")):
+        host.link_interface(interface)
+
+    interfaces = [(i["type"], i["port"], i["default"]) for i in host.to_dict()["interfaces"]]
+
+    assert interfaces == [("ZABBIX", "10050", "YES"), ("IPMI", "623", "YES"), ("JMX", "12345", "YES"),
+                          ("SNMP", "161", "YES"), ("SNMP", "1161", "NO")]
+
+
+def test_snmp_details_export_only_what_was_set():
+    v2 = SnmpV2Interface("public")
+    v3 = SnmpV3Interface("user")
+    auth = SnmpV3Interface("user").set_auth(SnmpAuthProtocol.SHA256, "")
+    full = (SnmpV3Interface("user").set_auth(SnmpAuthProtocol.SHA256, "auth")
+            .set_privacy(SnmpPrivacyProtocol.AES128, "priv").set_context("")
+            .set_max_repetitions(20).set_bulk(False))
+
+    assert v2.to_dict()["details"] == {"version": "SNMPV2", "community": "public"}
+    assert v3.to_dict()["details"] == {"version": "SNMPV3", "securityname": "user"}
+    assert auth.to_dict()["details"] == {"version": "SNMPV3", "securityname": "user", "securitylevel": "AUTHNOPRIV",
+                                         "authprotocol": "SHA256", "authpassphrase": ""}
+    assert full.to_dict()["details"] == {"version": "SNMPV3", "securityname": "user", "securitylevel": "AUTHPRIV",
+                                         "authprotocol": "SHA256", "authpassphrase": "auth",
+                                         "privprotocol": "AES128", "privpassphrase": "priv",
+                                         "contextname": "", "max_repetitions": "20", "bulk": "NO"}
+
+
+def test_interface_rejects_invalid_setup():
+    cases = [
+        ("without ip", lambda: AgentInterface(dns="host.example.com")),
+        ("community is empty", lambda: SnmpV2Interface("")),
+        ("community is None", lambda: SnmpV2Interface(None)),
+        ("needs set_auth", lambda: SnmpV3Interface("user").set_privacy(SnmpPrivacyProtocol.DES, "priv")),
+    ]
+    for message, build in cases:
+        with pytest.raises(ValueError, match=message):
+            build()

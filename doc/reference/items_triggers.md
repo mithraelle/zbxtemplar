@@ -104,7 +104,7 @@ item.link_value_map(value_map)   # ValueMap object defined on the same template
 ### Interface (hosts only)
 
 ```python
-item.link_interface(iface)   # AgentInterface assigned to the host
+item.link_interface(iface)   # any interface linked to the host
 ```
 
 ### Inventory link

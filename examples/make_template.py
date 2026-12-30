@@ -7,7 +7,7 @@ from zbxtemplar.zabbix.DashboardWidget import Graph as dashGraph
 from zbxtemplar.zabbix.DashboardWidget.ItemHistory import ItemHistory, ItemHistoryHeader
 from zbxtemplar.zabbix.DashboardWidget.SimpleGraph import SimpleGraph
 from zbxtemplar.zabbix.Item import ItemType, TimePeriod, Weekday
-from zbxtemplar.zabbix import TemplateGroup, HostGroup, AgentInterface
+from zbxtemplar.zabbix import TemplateGroup, HostGroup, AgentInterface, SnmpV2Interface
 from zbxtemplar.zabbix.Template import ValueMapType
 from zbxtemplar.catalog.zabbix_7_4 import functions, InventoryField
 from zbxtemplar.zabbix.Inventory import InventoryMode
@@ -101,6 +101,10 @@ class SampleTemplate(TemplarModule):
         host_if1 = AgentInterface()
         host.link_interface(host_if1)
         host_item.link_interface(host_if1)
+        snmp_interface = SnmpV2Interface("{$SNMP_COMMUNITY}", ip="192.168.1.11")
+        host.link_interface(snmp_interface)
+        snmp_item = host.add_item("SNMP Uptime", "snmp.uptime", type=ItemType.SNMP_AGENT).link_interface(snmp_interface)
+        snmp_item.snmp_oid = "1.3.6.1.2.1.1.3.0"
         host.add_trigger(name="Host Simple trigger", expression=functions.aggregate.Min(host_item, 10) > host_macro,
                          priority=TriggerPriority.HIGH, description="A single host item trigger")
 

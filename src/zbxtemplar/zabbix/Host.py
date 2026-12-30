@@ -1,4 +1,7 @@
-from abc import ABC, abstractmethod
+from __future__ import annotations
+
+from enum import StrEnum
+from typing import Self
 
 from zbxtemplar.zabbix.ZbxEntity import ZbxEntity, YesNo, WithTags, WithGroups
 from zbxtemplar.zabbix.macro import Macro, WithMacros
@@ -23,8 +26,22 @@ class HostGroup(ZbxEntity):
 _interface_counter = 0
 
 
-class HostInterface(ABC):
-    def __init__(self, ip: str = "127.0.0.1", dns: str = "", port: str = "10050", useip: bool = True):
+class HostInterface:
+    type: str
+    default_port: str
+
+    def __init__(self, ip: str | None = None, dns: str = "", port: str | None = None, useip: bool = True):
+        """
+        Args:
+            ip: IP address; used when ``useip`` is True. 127.0.0.1 when neither ip nor dns is given.
+            dns: DNS name; used when ``useip`` is False.
+            port: Port number; when not given, the standard port of the interface type.
+            useip: Connect by IP address (True) or by DNS name (False).
+        """
+        if ip is None:
+            if useip and dns:
+                raise ValueError(f"dns '{dns}' is given without ip: add useip=False to connect by DNS name")
+            ip = "127.0.0.1"
         if useip and not ip:
             raise ValueError("ip is required when useip=True")
         if not useip and not dns:
@@ -34,26 +51,149 @@ class HostInterface(ABC):
         self.interface_ref = f"if{_interface_counter}"
         self.ip = ip
         self.dns = dns
-        self.port = port
+        self.port = self.default_port if port is None else port
         self.useip = YesNo.YES if useip else YesNo.NO
-
-    @abstractmethod
-    def to_dict(self) -> dict:
-        pass
-
-
-class AgentInterface(HostInterface):
-    """Zabbix agent (passive or active) monitoring interface."""
 
     def to_dict(self) -> dict:
         return {
-            "type": "ZABBIX",
+            "type": self.type,
             "useip": self.useip.value,
             "ip": self.ip,
             "dns": self.dns,
             "port": self.port,
             "interface_ref": self.interface_ref,
         }
+
+
+class AgentInterface(HostInterface):
+    """Zabbix agent (passive or active) monitoring interface. Default port 10050."""
+
+    type = "ZABBIX"
+    default_port = "10050"
+
+
+class IpmiInterface(HostInterface):
+    """IPMI monitoring interface. Default port 623."""
+
+    type = "IPMI"
+    default_port = "623"
+
+
+class JmxInterface(HostInterface):
+    """JMX monitoring interface. Default port 12345."""
+
+    type = "JMX"
+    default_port = "12345"
+
+
+class SnmpAuthProtocol(StrEnum):
+    """SNMPv3 authentication protocol."""
+
+    MD5 = "MD5"
+    SHA1 = "SHA1"
+    SHA224 = "SHA224"
+    SHA256 = "SHA256"
+    SHA384 = "SHA384"
+    SHA512 = "SHA512"
+
+
+class SnmpPrivacyProtocol(StrEnum):
+    """SNMPv3 privacy (encryption) protocol."""
+
+    DES = "DES"
+    AES128 = "AES128"
+    AES192 = "AES192"
+    AES256 = "AES256"
+    AES192C = "AES192C"
+    AES256C = "AES256C"
+
+
+class _SnmpInterface(HostInterface):
+    type = "SNMP"
+    default_port = "161"
+    version: str
+
+    def __init__(self, *address):
+        super().__init__(*address)
+        self._details: dict[str, str] = {"version": self.version}
+
+    def _set(self, **fields) -> Self:
+        for name, value in fields.items():
+            if value is None:
+                raise ValueError(f"SNMP {name} is None")
+            self._details[name] = str(value)
+        return self
+
+    def set_bulk(self, enabled: bool = True) -> Self:
+        """Enable or disable combined requests. Zabbix enables them by default."""
+        return self._set(bulk=YesNo.YES if enabled else YesNo.NO)
+
+    def to_dict(self) -> dict:
+        return {**super().to_dict(), "details": dict(self._details)}
+
+
+class SnmpV1Interface(_SnmpInterface):
+    """SNMPv1 monitoring interface. Default port 161."""
+
+    version = "SNMPV1"
+
+    def __init__(self, community: str | Macro, ip: str | None = None, dns: str = "",
+                 port: str | None = None, useip: bool = True):
+        """
+        Args:
+            community: SNMP community, e.g. ``"{$SNMP_COMMUNITY}"``.
+            ip, dns, port, useip: See HostInterface.
+        """
+        super().__init__(ip, dns, port, useip)
+        if community == "":
+            raise ValueError("SNMP community is empty")
+        self._set(community=community)
+
+
+class SnmpV2Interface(SnmpV1Interface):
+    """SNMPv2c monitoring interface. Default port 161."""
+
+    version = "SNMPV2"
+
+    def set_max_repetitions(self, count: int) -> Self:
+        """Set the max repetition count of bulk requests. Zabbix defaults to 10."""
+        return self._set(max_repetitions=count)
+
+
+class SnmpV3Interface(_SnmpInterface):
+    """SNMPv3 monitoring interface. Default port 161."""
+
+    version = "SNMPV3"
+
+    def __init__(self, security_name: str | Macro, ip: str | None = None, dns: str = "",
+                 port: str | None = None, useip: bool = True):
+        """
+        Args:
+            security_name: SNMPv3 user name.
+            ip, dns, port, useip: See HostInterface.
+        """
+        super().__init__(ip, dns, port, useip)
+        self._set(securityname=security_name)
+
+    def set_auth(self, protocol: SnmpAuthProtocol, passphrase: str | Macro) -> Self:
+        """Authenticate the user."""
+        self._set(authprotocol=protocol, authpassphrase=passphrase)
+        self._details.setdefault("securitylevel", "AUTHNOPRIV")
+        return self
+
+    def set_privacy(self, protocol: SnmpPrivacyProtocol, passphrase: str | Macro) -> Self:
+        """Encrypt the traffic. Needs ``set_auth()`` first."""
+        if "authprotocol" not in self._details:
+            raise ValueError("SNMP privacy needs set_auth() first")
+        return self._set(privprotocol=protocol, privpassphrase=passphrase, securitylevel="AUTHPRIV")
+
+    def set_context(self, name: str | Macro) -> Self:
+        """Set the context name."""
+        return self._set(contextname=name)
+
+    def set_max_repetitions(self, count: int) -> Self:
+        """Set the max repetition count of bulk requests. Zabbix defaults to 10."""
+        return self._set(max_repetitions=count)
 
 
 class Host(ZbxEntity, WithTags, WithMacros, WithGroups, WithTriggers, WithGraphs, WithTemplates, WithItems, WithValueMaps, WithInventory):
@@ -64,27 +204,27 @@ class Host(ZbxEntity, WithTags, WithMacros, WithGroups, WithTriggers, WithGraphs
         self.host = name
         self.interfaces: list[HostInterface] = []
         self.groups = groups
-        self._default_interface: HostInterface | None = None
+        self._default_interfaces: dict[str, HostInterface] = {}
 
     def link_interface(self, interface: HostInterface, default: bool = False):
-        """Link a monitoring interface to this host. The first linked becomes the default unless overridden.
+        """Link a monitoring interface to this host. The first linked of each type becomes the default of that type unless overridden.
 
         Args:
             interface: AgentInterface or other HostInterface subclass.
-            default: Force this interface to be the default.
+            default: Force this interface to be the default of its type.
         """
         if any(i.interface_ref == interface.interface_ref for i in self.interfaces):
             raise ValueError(
                 f"Duplicate interface ref '{interface.interface_ref}' on host '{self.name}'"
             )
         self.interfaces.append(interface)
-        if default or self._default_interface is None:
-            self._default_interface = interface
+        if default or interface.type not in self._default_interfaces:
+            self._default_interfaces[interface.type] = interface
         return self
 
     def interfaces_to_list(self):
         return [
-            {**iface.to_dict(), "default": YesNo.YES.value if iface is self._default_interface else YesNo.NO.value}
+            {**iface.to_dict(), "default": YesNo.YES.value if iface is self._default_interfaces[iface.type] else YesNo.NO.value}
             for iface in self.interfaces
         ]
 

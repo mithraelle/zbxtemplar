@@ -83,8 +83,28 @@ Raises `ValueError` on duplicate name within the module.
 
 ```python
 iface = AgentInterface(ip="192.168.1.10", port="10050")  # defaults: 127.0.0.1:10050
-host.link_interface(iface)   # first added becomes the default interface
+host.link_interface(iface)   # first added of each type becomes the default of that type
 ```
+
+To connect by DNS name, pass `dns="..."` and `useip=False`.
+
+`IpmiInterface` (port 623) and `JmxInterface` (port 12345) take the same arguments. SNMP has one
+class per version (port 161), with the community or user name as the first argument:
+
+```python
+from zbxtemplar.zabbix import SnmpV2Interface, SnmpV3Interface, SnmpAuthProtocol, SnmpPrivacyProtocol
+
+host.link_interface(SnmpV2Interface("{$SNMP_COMMUNITY}", ip="192.168.1.1"))   # or SnmpV1Interface
+
+snmp_v3 = SnmpV3Interface("monitoring", ip="192.168.1.2")
+snmp_v3.set_auth(SnmpAuthProtocol.SHA256, "{$SNMP_AUTH}")            # optional
+snmp_v3.set_privacy(SnmpPrivacyProtocol.AES128, "{$SNMP_PRIVACY}")   # optional, after set_auth()
+host.link_interface(snmp_v3)
+```
+
+The security level follows from `set_auth()` and `set_privacy()`. Also available: `set_bulk()`,
+`set_max_repetitions()` (v2 and v3) and `set_context()` (v3). A setting you do not set is left out
+of the export, so Zabbix uses its default; an empty string is exported as empty.
 
 ### Macros on hosts
 
