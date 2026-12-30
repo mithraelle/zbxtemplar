@@ -1,4 +1,8 @@
 from zbxtemplar.zabbix.Item import Item
+from zbxtemplar.zabbix.ItemSource import (
+    SnmpAgent, Dependent, Calculated, HttpAgent, HttpMethod, HttpBodyType, HttpAuthType, HttpRetrieveMode,
+    Odbc, Ssh, Telnet, Script, Browser, Jmx, Ipmi,
+)
 from zbxtemplar.zabbix.Template import Template, TemplateGroup
 from zbxtemplar.zabbix.Host import (
     Host, HostGroup, AgentInterface, IpmiInterface, JmxInterface,

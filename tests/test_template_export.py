@@ -17,6 +17,10 @@ from zbxtemplar.zabbix.DashboardWidget import ClassicGraph
 from zbxtemplar.zabbix.DashboardWidget.ItemHistory import ItemHistory, ItemHistoryHeader
 from zbxtemplar.zabbix.DashboardWidget.SimpleGraph import SimpleGraph
 from zbxtemplar.zabbix.Item import Item, ItemType, TimePeriod, Weekday
+from zbxtemplar.zabbix.ItemSource import (
+    Browser, Calculated, Dependent, HttpAgent, HttpAuthType, HttpBodyType, HttpMethod, HttpRetrieveMode,
+    Ipmi, Jmx, Odbc, Script, SnmpAgent, Ssh, Telnet,
+)
 from zbxtemplar.zabbix.Template import ValueMapType
 from tests.paths import REFERENCE_DIR
 
@@ -482,4 +486,99 @@ def test_interface_rejects_invalid_setup():
     ]
     for message, build in cases:
         with pytest.raises(ValueError, match=message):
+            build()
+
+
+def source_fields(source):
+    data = Item("Name", "key", host="Own", type=source).to_dict()
+    return {k: v for k, v in data.items() if k not in Item("Name", "key").to_dict() or k == "type"}
+
+
+def test_http_agent_exports_only_what_was_set():
+    full = (HttpAgent("http://app").set_method(HttpMethod.POST).add_query_field("full").add_query_field("n", "1")
+            .add_header("Accept", "text/plain").set_body("", HttpBodyType.JSON)
+            .set_auth(HttpAuthType.BASIC, "user", "").set_status_codes("").set_follow_redirects(False)
+            .set_retrieve_mode(HttpRetrieveMode.BOTH).set_convert_to_json().set_proxy("proxy").set_verify(host=False)
+            .set_client_cert("cert").set_client_key("key").set_client_key_password(""))
+
+    assert source_fields(HttpAgent("http://app")) == {"type": "HTTP_AGENT", "url": "http://app"}
+    assert source_fields(full) == {
+        "type": "HTTP_AGENT", "url": "http://app", "request_method": "POST",
+        "query_fields": [{"name": "full"}, {"name": "n", "value": "1"}],
+        "headers": [{"name": "Accept", "value": "text/plain"}], "posts": "", "post_type": "JSON",
+        "authtype": "BASIC", "username": "user", "password": "", "status_codes": "", "follow_redirects": "NO",
+        "retrieve_mode": "BOTH", "output_format": "JSON", "http_proxy": "proxy", "verify_peer": "YES", "verify_host": "NO",
+        "ssl_cert_file": "cert", "ssl_key_file": "key", "ssl_key_password": "",
+    }
+
+
+@pytest.mark.parametrize("source, expected", [
+    (SnmpAgent("1.3.6"), {"type": "SNMP_AGENT", "snmp_oid": "1.3.6"}),
+    (Dependent(Item("Master", "master")), {"type": "DEPENDENT", "master_item": {"key": "master"}}),
+    (Odbc("select 1").set_auth("user", ""), {"type": "ODBC", "params": "select 1", "username": "user", "password": ""}),
+    (Telnet("ls", "user").set_password("pw"), {"type": "TELNET", "params": "ls", "username": "user", "password": "pw"}),
+    (Ssh("ls", "user").set_key("pub", "priv"),
+     {"type": "SSH", "params": "ls", "username": "user", "authtype": "PUBLIC_KEY", "publickey": "pub", "privatekey": "priv"}),
+    (Script("js").add_parameter("b").add_parameter("a", "1"),
+     {"type": "SCRIPT", "params": "js", "parameters": [{"name": "a", "value": "1"}, {"name": "b"}]}),
+    (Browser("js"), {"type": "BROWSER", "params": "js"}),
+    (Jmx().set_auth("user", "pw"),
+     {"type": "JMX", "jmx_endpoint": "service:jmx:rmi:///jndi/rmi://{HOST.CONN}:{HOST.PORT}/jmxrmi",
+      "username": "user", "password": "pw"}),
+    (Ipmi("fan"), {"type": "IPMI", "ipmi_sensor": "fan"}),
+])
+def test_item_source_exports_zabbix_fields(source, expected):
+    assert source_fields(source) == expected
+
+
+def test_snmp_interface_accepts_macro():
+    macro = Template("T", groups=[TemplateGroup("G")]).add_macro("M", "value")
+
+    assert SnmpV2Interface(macro).to_dict()["details"]["community"] == "{$M}"
+
+
+def test_item_source_accepts_macros():
+    macro = Template("T", groups=[TemplateGroup("G")]).add_macro("M", "value")
+
+    assert source_fields(HttpAgent(macro).add_query_field("n", macro).add_header("h", macro)) == {
+        "type": "HTTP_AGENT", "url": "{$M}", "query_fields": [{"name": "n", "value": "{$M}"}],
+        "headers": [{"name": "h", "value": "{$M}"}]}
+
+
+def test_reused_item_source_does_not_change_earlier_items():
+    source = HttpAgent("http://app").set_status_codes("200").add_header("a", "1")
+    first = Item("First", "first", type=source)
+    second = Item("Second", "second", type=source.set_status_codes("404").add_header("b", "2"))
+
+    assert (first.status_codes, first.headers) == ("200", [{"name": "a", "value": "1"}])
+    assert (second.status_codes, len(second.headers)) == ("404", 2)
+
+
+def test_dependent_item_needs_master_of_same_owner():
+    template, parent = (Template(n, groups=[TemplateGroup("G")]) for n in ("T", "Parent"))
+    template.link_template(parent)
+
+    template.add_item("A", "a", type=Dependent(template.add_item("Status", "status")))
+    with pytest.raises(ValueError, match="'status' not owned by 'T'"):
+        template.add_item("B", "b", type=Dependent(parent.add_item("Status", "status")))
+
+
+def test_calculated_formula_drops_own_host_name():
+    own, other = Item("Own", "a[/Own/]", host="Own"), Item("Other", "b", host="Other")
+    formula = functions.history.Last(own) + functions.history.Last(other)
+
+    assert source_fields(Calculated(formula)) == {"type": "CALCULATED", "params": "(last(//a[/Own/]) + last(/Other/b))"}
+    assert source_fields(Calculated("last(/Own/a)"))["params"] == "last(/Own/a)"
+
+
+def test_item_source_rejects_missing_values():
+    cases = [
+        ("oid is empty", lambda: SnmpAgent("")),
+        ("status_codes is None", lambda: HttpAgent("http://app").set_status_codes(None)),
+        ("header 'Accept' is None", lambda: HttpAgent("http://app").add_header("Accept", None)),
+        ("query_fields 'n' is None", lambda: HttpAgent("http://app").add_query_field("n", None)),
+        ("formula is empty", lambda: Calculated("")),
+    ]
+    for error, build in cases:
+        with pytest.raises(ValueError, match=error):
             build()

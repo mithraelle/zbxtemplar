@@ -244,6 +244,39 @@ zabbix_export:
       history: 31d
       trends: 365d
       delay: 0;m0,5,10,15,20,25,30,35,40,45,50,55
+    - name: App status
+      uuid: 8086d65ba50f4965969da7dcd6449d18
+      key: app.status
+      type: HTTP_AGENT
+      value_type: TEXT
+      history: 31d
+      trends: 365d
+      url: http://{HOST.CONN}/status
+      headers:
+      - name: Accept
+        value: application/json
+      status_codes: 200-299
+    - name: App workers
+      uuid: 2768e8f5e9974fa08506d56686085f65
+      key: app.workers
+      type: DEPENDENT
+      value_type: UNSIGNED
+      history: 31d
+      trends: 365d
+      master_item:
+        key: app.status
+      preprocessing:
+      - type: JSONPATH
+        parameters:
+        - $.workers
+    - name: Second Items Sum
+      uuid: 7eca0abf11cc43539c8a826f19d417a5
+      key: item.second.sum
+      type: CALCULATED
+      value_type: UNSIGNED
+      history: 31d
+      trends: 365d
+      params: (last(//item.second[1]) + last(//item.second[2]))
     groups:
     - name: Templar Templates
     name: Second Template

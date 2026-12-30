@@ -9,6 +9,7 @@ from zbxtemplar.dicts.Schema import FieldPolicy, SchemaField, SubsetBy
 from zbxtemplar.zabbix.ZbxEntity import ZbxEntity, WithTags
 from zbxtemplar.zabbix.Trigger import Trigger, TriggerPriority
 from zbxtemplar.zabbix.Inventory import InventoryField
+from zbxtemplar.zabbix.ItemSource import Dependent, ItemSource, ItemType
 
 if TYPE_CHECKING:
     from zbxtemplar.zabbix.Template import ValueMap
@@ -17,30 +18,6 @@ if TYPE_CHECKING:
 
 
 _TIME = re.compile(r"([01]?\d|2[0-3]):[0-5]\d|24:00")
-
-
-class ItemType(StrEnum):
-    """Item collection method (how Zabbix gathers the value)."""
-
-    ZABBIX_PASSIVE = "ZABBIX_PASSIVE"
-    TRAP = "TRAP"
-    SIMPLE = "SIMPLE"
-    INTERNAL = "INTERNAL"
-    ZABBIX_ACTIVE = "ZABBIX_ACTIVE"
-    EXTERNAL = "EXTERNAL"
-    ODBC = "ODBC"
-    IPMI = "IPMI"
-    SSH = "SSH"
-    TELNET = "TELNET"
-    CALCULATED = "CALCULATED"
-    JMX = "JMX"
-    SNMP_TRAP = "SNMP_TRAP"
-    DEPENDENT = "DEPENDENT"
-    HTTP_AGENT = "HTTP_AGENT"
-    SNMP_AGENT = "SNMP_AGENT"
-    ITEM_TYPE_SCRIPT = "SCRIPT"
-    ITEM_TYPE_BROWSER = "BROWSER"
-    TELEMETRY_QUERY = "TELEMETRY_QUERY"  # Zabbix 8.0+
 
 
 class ValueType(StrEnum):
@@ -116,10 +93,25 @@ class Item(ZbxEntity, WithTags):
         SchemaField("tags"),
         SchemaField("triggers", policy=SubsetBy("name")),
         SchemaField("interface_ref", policy=FieldPolicy.IGNORE),
+        SchemaField("request_method", type=str, api_default="GET"),
+        SchemaField("posts", type=str, api_default=""),
+        SchemaField("post_type", type=str, api_default="RAW"),
+        SchemaField("username", type=str, api_default=""),
+        SchemaField("password", type=str, api_default=""),
+        SchemaField("status_codes", type=str, api_default="200"),
+        SchemaField("follow_redirects", type=str, api_default="YES"),
+        SchemaField("retrieve_mode", type=str, api_default="BODY"),
+        SchemaField("output_format", type=str, api_default="RAW"),
+        SchemaField("http_proxy", type=str, api_default=""),
+        SchemaField("verify_peer", type=str, api_default="NO"),
+        SchemaField("verify_host", type=str, api_default="NO"),
+        SchemaField("ssl_cert_file", type=str, api_default=""),
+        SchemaField("ssl_key_file", type=str, api_default=""),
+        SchemaField("ssl_key_password", type=str, api_default=""),
     ]
 
     def __init__(self, name: str, key: str, host: str = "",
-                 type: ItemType = ItemType.ZABBIX_PASSIVE,
+                 type: ItemType | ItemSource = ItemType.ZABBIX_PASSIVE,
                  value_type: ValueType = ValueType.UNSIGNED,
                  history: str = "31d", trends: str = "365d"):
         """
@@ -127,7 +119,7 @@ class Item(ZbxEntity, WithTags):
             name: Display name.
             key: Zabbix item key, e.g. ``system.cpu.util[,,avg1]``. Used with host as UUID seed.
             host: Owner template or host technical name. Set automatically by add_item().
-            type: Collection method; defaults to ZABBIX_PASSIVE.
+            type: Collection method: an ItemType, or an object with its settings, e.g. ``SnmpAgent(oid)``.
             value_type: Data type of collected value; defaults to UNSIGNED.
             history: History retention period, e.g. ``"90d"``.
             trends: Trend retention period, e.g. ``"365d"``.
@@ -141,6 +133,10 @@ class Item(ZbxEntity, WithTags):
         self.trends = trends
         self.triggers: list[Trigger] = []
         self._intervals: list[str] = []
+        if isinstance(type, ItemSource):
+            self.type = type.type
+            for field, value in type.to_dict(host).items():
+                setattr(self, field, value)
 
     def link_interface(self, interface: HostInterface) -> Self:
         """Bind item to a specific host interface. Required for SNMP/IPMI items."""
@@ -257,13 +253,17 @@ class WithItems:
         self.items: list[Item] = []
 
     def add_item(self, name: str, key: str,
-                 type: ItemType = ItemType.ZABBIX_PASSIVE,
+                 type: ItemType | ItemSource = ItemType.ZABBIX_PASSIVE,
                  value_type: ValueType = ValueType.UNSIGNED,
                  history: str = "31d", trends: str = "365d") -> Item:
         """Create, register and return an Item owned by this entity. Raises on duplicate key."""
         if any(i.key == key for i in self.items):
             raise ValueError(
                 f"Duplicate item key '{key}' on '{self.name}'"
+            )
+        if isinstance(type, Dependent) and not any(i is type.master for i in self.items):
+            raise ValueError(
+                f"Item '{key}' depends on item '{type.master.key}' not owned by '{self.name}'"
             )
         item = Item(name, key, host=self.name, type=type,
                     value_type=value_type, history=history, trends=trends)

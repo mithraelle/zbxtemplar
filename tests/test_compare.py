@@ -471,6 +471,7 @@ def test_template_field_drift(local, remote, field, values):
 @pytest.mark.parametrize("local, remote", [
     ({"item": {"delay": "1m", "status": "ENABLED"}}, {}),  # an export leaves defaults out
     ({"item": {"history": "31d", "trends": "365d"}}, {}),
+    ({"item": {"status_codes": "200", "follow_redirects": "YES", "posts": ""}}, {}),
     ({"item": {"description": "a\nb\n"}}, {"item": {"description": "a\nb"}}),  # Zabbix trims text
 ])
 def test_template_field_without_drift(local, remote):

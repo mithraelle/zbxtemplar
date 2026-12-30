@@ -31,6 +31,67 @@ ITEM_TYPE_SCRIPT, ITEM_TYPE_BROWSER
 
 **ValueType:** UNSIGNED (default), FLOAT, CHAR, LOG, TEXT, BINARY
 
+### Item types with settings
+
+These item types take an object as `type`. Required settings are arguments; optional ones are
+setters, which chain.
+
+| Item type | Object | Optional setters |
+|---|---|---|
+| SNMP agent | `SnmpAgent(oid)` | |
+| Dependent | `Dependent(master_item)` | |
+| Calculated | `Calculated(formula)` | |
+| HTTP agent | `HttpAgent(url)` | see below |
+| Database monitor | `Odbc(query)` | `set_auth(username, password)` |
+| SSH | `Ssh(script, username)` | `set_password()`, `set_key(public_file, private_file)` |
+| Telnet | `Telnet(script, username)` | `set_password()` |
+| Script | `Script(script)` | `add_parameter(name, value)` |
+| Browser | `Browser(script)` | `add_parameter(name, value)` |
+| JMX | `Jmx()` or `Jmx(endpoint)` | `set_auth(username, password)` |
+| IPMI | `Ipmi(sensor)` | |
+
+All of them are imported from `zbxtemplar.zabbix`. Other types need no settings: use `ItemType`,
+e.g. `type=ItemType.TRAP`. The `ipmi.get` key has no sensor, so it takes `ItemType.IPMI`.
+
+```python
+from zbxtemplar.zabbix import SnmpAgent, Dependent, Calculated, HttpAgent, HttpMethod, HttpBodyType, HttpAuthType
+
+template.add_item("Uptime", "snmp.uptime", type=SnmpAgent("1.3.6.1.2.1.1.3.0"))
+
+status = template.add_item("Status", "app.status", type=HttpAgent("{$APP_URL}/status"), value_type=ValueType.TEXT)
+template.add_item("Workers", "app.workers", type=Dependent(status))
+
+used_percent = functions.history.Last(used) / functions.history.Last(total) * 100
+template.add_item("Memory used", "mem.pused", type=Calculated(used_percent), value_type=ValueType.FLOAT)
+```
+
+`HttpAgent` setters:
+
+```python
+search = (HttpAgent("{$APP_URL}/search")
+          .set_method(HttpMethod.POST)                        # default GET
+          .add_query_field("limit", "10")
+          .add_header("Accept", "application/json")
+          .set_body('{"query": "*"}', HttpBodyType.JSON)      # RAW (default), JSON, XML
+          .set_auth(HttpAuthType.BASIC, "{$USER}", "{$PASSWORD}")   # BASIC, NTLM, KERBEROS, DIGEST
+          .set_status_codes("200-299")                        # default 200
+          .set_verify())                                      # check the TLS certificate; off by default
+# also: set_follow_redirects(), set_retrieve_mode(), set_convert_to_json(), set_proxy(),
+#       set_client_cert(), set_client_key(), set_client_key_password()
+```
+
+A setting that is not set is left out of the YAML, and Zabbix uses its default. An empty string is
+written as is: `set_status_codes("")` accepts any status code, while without the call only 200 is
+accepted. `None` raises an error.
+
+The master of a `Dependent` item must be on the same template or host; any other item raises an error.
+Zabbix finds an inherited master only if it is already on the server, not when both templates are first
+imported together. If it is already there, use `type=ItemType.DEPENDENT` and `item.master_item = {"key": "app.status"}`.
+
+In a `Calculated` expression, items of the same template or host are written as `//key`, so the
+formula works on every host the template is linked to. A string formula is written unchanged; use
+it to refer to an item inherited from a linked template: `Calculated("last(//item.key) * 8")`.
+
 ### Common settings
 
 ```python
@@ -88,9 +149,8 @@ Fields without a setter can be set as plain attributes, using their Zabbix expor
 are written to the YAML unchanged:
 
 ```python
-snmp = template.add_item("Load", "snmp.load", type=ItemType.SNMP_AGENT)
-snmp.snmp_oid = "1.3.6.1.4.1.2021.10.1.3.1"
-snmp.preprocessing = [{"type": "MULTIPLIER", "parameters": ["100"]}]
+item.timeout = "10s"
+item.preprocessing = [{"type": "MULTIPLIER", "parameters": ["100"]}]
 ```
 
 A misspelled field name is rejected by Zabbix on import.

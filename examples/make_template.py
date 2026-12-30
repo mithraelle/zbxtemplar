@@ -6,7 +6,8 @@ from zbxtemplar.zabbix.DashboardWidget import ClassicGraph
 from zbxtemplar.zabbix.DashboardWidget import Graph as dashGraph
 from zbxtemplar.zabbix.DashboardWidget.ItemHistory import ItemHistory, ItemHistoryHeader
 from zbxtemplar.zabbix.DashboardWidget.SimpleGraph import SimpleGraph
-from zbxtemplar.zabbix.Item import ItemType, TimePeriod, Weekday
+from zbxtemplar.zabbix.Item import ItemType, TimePeriod, ValueType, Weekday
+from zbxtemplar.zabbix.ItemSource import Calculated, Dependent, HttpAgent, SnmpAgent
 from zbxtemplar.zabbix import TemplateGroup, HostGroup, AgentInterface, SnmpV2Interface
 from zbxtemplar.zabbix.Template import ValueMapType
 from zbxtemplar.catalog.zabbix_7_4 import functions, InventoryField
@@ -103,8 +104,8 @@ class SampleTemplate(TemplarModule):
         host_item.link_interface(host_if1)
         snmp_interface = SnmpV2Interface("{$SNMP_COMMUNITY}", ip="192.168.1.11")
         host.link_interface(snmp_interface)
-        snmp_item = host.add_item("SNMP Uptime", "snmp.uptime", type=ItemType.SNMP_AGENT).link_interface(snmp_interface)
-        snmp_item.snmp_oid = "1.3.6.1.2.1.1.3.0"
+        snmp_item = host.add_item("SNMP Uptime", "snmp.uptime", type=SnmpAgent("1.3.6.1.2.1.1.3.0"))
+        snmp_item.link_interface(snmp_interface)
         host.add_trigger(name="Host Simple trigger", expression=functions.aggregate.Min(host_item, 10) > host_macro,
                          priority=TriggerPriority.HIGH, description="A single host item trigger")
 
@@ -120,6 +121,15 @@ class SampleTemplate(TemplarModule):
         second_item1 = second_template.add_item("Second Item 1", "item.second[1]")
         second_item2 = second_template.add_item("Second Item 2", "item.second[2]")
         second_item2.set_delay("0").add_scheduling_interval(minutes=range(0, 60, 5))
+        # One HTTP request collects a JSON document, the dependent item takes a value out of it.
+        status_request = (HttpAgent("http://{HOST.CONN}/status")
+                          .add_header("Accept", "application/json")
+                          .set_status_codes("200-299"))
+        status = second_template.add_item("App status", "app.status", type=status_request, value_type=ValueType.TEXT)
+        workers = second_template.add_item("App workers", "app.workers", type=Dependent(status))
+        workers.preprocessing = [{"type": "JSONPATH", "parameters": ["$.workers"]}]
+        second_template.add_item("Second Items Sum", "item.second.sum", type=Calculated(
+            functions.history.Last(second_item1) + functions.history.Last(second_item2)))
         second_graph = second_template.add_graph("Second Graph")
         second_graph.link_item(second_item1, "1A7C11").link_item(second_item2, "274482")
 

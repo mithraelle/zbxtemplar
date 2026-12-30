@@ -120,6 +120,9 @@ item.add_tag("Service", "monitoring")
 
 Hosts expose the same `host.add_item(...)` API.
 
+Item types with their own settings take an object instead of an `ItemType`, e.g.
+`type=SnmpAgent("1.3.6.1.2.1.1.3.0")`. See [Item types with settings](reference/items_triggers.md#item-types-with-settings).
+
 **Item types:** `ZABBIX_PASSIVE`, `ZABBIX_ACTIVE`, `TRAP`, `SIMPLE`, `INTERNAL`, `EXTERNAL`, `ODBC`, `IPMI`, `SSH`, `TELNET`, `CALCULATED`, `JMX`, `SNMP_TRAP`, `SNMP_AGENT`, `DEPENDENT`, `HTTP_AGENT`, `ITEM_TYPE_SCRIPT`, `ITEM_TYPE_BROWSER`.
 
 **Value types:** `UNSIGNED` (default), `FLOAT`, `CHAR`, `LOG`, `TEXT`, `BINARY`.
