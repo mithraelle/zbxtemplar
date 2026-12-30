@@ -30,7 +30,7 @@ class HostInterface:
     type: str
     default_port: str
 
-    def __init__(self, ip: str | None = None, dns: str = "", port: str | None = None, useip: bool = True):
+    def __init__(self, ip: str | Macro | None = None, dns: str | Macro = "", port: str | Macro | None = None, useip: bool = True):
         """
         Args:
             ip: IP address; used when ``useip`` is True. 127.0.0.1 when neither ip nor dns is given.
@@ -38,10 +38,12 @@ class HostInterface:
             port: Port number; when not given, the standard port of the interface type.
             useip: Connect by IP address (True) or by DNS name (False).
         """
+        dns = str(dns)
         if ip is None:
             if useip and dns:
                 raise ValueError(f"dns '{dns}' is given without ip: add useip=False to connect by DNS name")
             ip = "127.0.0.1"
+        ip = str(ip)
         if useip and not ip:
             raise ValueError("ip is required when useip=True")
         if not useip and not dns:
@@ -51,7 +53,7 @@ class HostInterface:
         self.interface_ref = f"if{_interface_counter}"
         self.ip = ip
         self.dns = dns
-        self.port = self.default_port if port is None else port
+        self.port = self.default_port if port is None else str(port)
         self.useip = YesNo.YES if useip else YesNo.NO
 
     def to_dict(self) -> dict:
@@ -137,15 +139,15 @@ class SnmpV1Interface(_SnmpInterface):
 
     version = "SNMPV1"
 
-    def __init__(self, community: str | Macro, ip: str | None = None, dns: str = "",
-                 port: str | None = None, useip: bool = True):
+    def __init__(self, community: str | Macro, ip: str | Macro | None = None, dns: str | Macro = "",
+                 port: str | Macro | None = None, useip: bool = True):
         """
         Args:
             community: SNMP community, e.g. ``"{$SNMP_COMMUNITY}"``.
             ip, dns, port, useip: See HostInterface.
         """
         super().__init__(ip, dns, port, useip)
-        if community == "":
+        if str(community) == "":
             raise ValueError("SNMP community is empty")
         self._set(community=community)
 
@@ -165,8 +167,8 @@ class SnmpV3Interface(_SnmpInterface):
 
     version = "SNMPV3"
 
-    def __init__(self, security_name: str | Macro, ip: str | None = None, dns: str = "",
-                 port: str | None = None, useip: bool = True):
+    def __init__(self, security_name: str | Macro, ip: str | Macro | None = None, dns: str | Macro = "",
+                 port: str | Macro | None = None, useip: bool = True):
         """
         Args:
             security_name: SNMPv3 user name.

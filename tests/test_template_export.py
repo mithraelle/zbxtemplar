@@ -531,6 +531,21 @@ def test_item_source_exports_zabbix_fields(source, expected):
     assert source_fields(source) == expected
 
 
+def test_interface_address_accepts_macros():
+    macro = Template("T", groups=[TemplateGroup("G")]).add_macro("M", "value")
+
+    by_ip = AgentInterface(ip=macro, port=macro).to_dict()
+    assert (by_ip["ip"], by_ip["port"]) == ("{$M}", "{$M}")
+    assert AgentInterface(dns=macro, useip=False).to_dict()["dns"] == "{$M}"
+
+
+def test_item_storage_periods_accept_macros():
+    macro = Template("T", groups=[TemplateGroup("G")]).add_macro("M", "value")
+
+    data = Item("Name", "key", history=macro, trends=macro).to_dict()
+    assert (data["history"], data["trends"]) == ("{$M}", "{$M}")
+
+
 def test_snmp_interface_accepts_macro():
     macro = Template("T", groups=[TemplateGroup("G")]).add_macro("M", "value")
 
